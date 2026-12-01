@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import tailwindcss from '@tailwindcss/postcss';
 import vinext from 'vinext';
 import { defineConfig } from 'vite';
@@ -10,5 +11,15 @@ export default defineConfig({
   server: isCodexSeatbeltSandbox
     ? { watch: { useFsEvents: false, usePolling: true } }
     : undefined,
-  plugins: [vinext()],
+  plugins: [
+    vinext({
+      images: {
+        optimizer: {
+          adapter: fileURLToPath(
+            new URL('./lib/sharp-image-optimizer.ts', import.meta.url),
+          ),
+        },
+      },
+    }),
+  ],
 });

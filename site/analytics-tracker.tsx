@@ -77,9 +77,21 @@ function linkEvent(anchor: HTMLAnchorElement) {
   }
 }
 
-function loadGoogleAnalytics() {
+function injectGoogleScript() {
   if (document.getElementById(GOOGLE_SCRIPT_ID)) return;
+  const script = document.createElement('script');
+  script.id = GOOGLE_SCRIPT_ID;
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+  document.head.append(script);
+}
+
+let gaInitialized = false;
+
+function loadGoogleAnalytics() {
+  if (gaInitialized || document.getElementById(GOOGLE_SCRIPT_ID)) return;
   if (!window.location.hostname.endsWith('isaaac.me')) return;
+  gaInitialized = true;
 
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () {
@@ -93,11 +105,17 @@ function loadGoogleAnalytics() {
     allow_google_signals: false,
   });
 
-  const script = document.createElement('script');
-  script.id = GOOGLE_SCRIPT_ID;
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
-  document.head.append(script);
+  // Defer the 160KB gtag.js payload until after load + idle; the dataLayer
+  // stub above queues any events pushed in the meantime.
+  const injectWhenIdle = () => {
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(injectGoogleScript, { timeout: 3000 });
+    } else {
+      window.setTimeout(injectGoogleScript, 1500);
+    }
+  };
+  if (document.readyState === 'complete') injectWhenIdle();
+  else window.addEventListener('load', injectWhenIdle, { once: true });
 }
 
 export function AnalyticsTracker() {
