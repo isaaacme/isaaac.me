@@ -1979,7 +1979,7 @@ a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
   display: grid;
   place-items: center;
   background: #fdfdfd;
-  animation: ki-out 0.7s cubic-bezier(0.7, 0, 0.3, 1) 2.3s forwards;
+  animation: ki-out 0.45s cubic-bezier(0.7, 0, 0.3, 1) 1.25s forwards;
 }
 @keyframes ki-out {
   to { transform: translateY(-101%); visibility: hidden; }
@@ -1996,8 +1996,8 @@ a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
   line-height: 1;
   color: #141414;
   opacity: 0;
-  animation: ki-word 2.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  animation-delay: calc(var(--i) * 0.62s);
+  animation: ki-word 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(var(--i) * 0.34s);
 }
 .kinetic-intro__word:last-of-type { color: var(--accent); }
 @keyframes ki-word {
@@ -2014,7 +2014,7 @@ a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
   font-size: 26px;
   color: #141414;
   opacity: 0;
-  animation: ki-mark 0.5s ease-out 2.05s forwards;
+  animation: ki-mark 0.3s ease-out 1.1s forwards;
   direction: ltr;
 }
 @keyframes ki-mark { to { opacity: 1; } }
@@ -2025,7 +2025,7 @@ a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
   height: 4px;
   background: var(--accent);
   transform: scaleX(0);
-  animation: ki-bar 2.2s linear forwards;
+  animation: ki-bar 1.2s linear forwards;
 }
 [dir='ltr'] .kinetic-intro__bar { transform-origin: left; }
 [dir='rtl'] .kinetic-intro__bar { transform-origin: right; }

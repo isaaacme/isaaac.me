@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 
-const TOTAL_MS = 2900;
+const TOTAL_MS = 1700;
 
 export function KineticIntro({ words, mark }: { words: readonly string[]; mark: string }) {
   const [done, setDone] = useState(false);
