@@ -186,6 +186,7 @@ a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
     rgb(253 253 253 / 52%);
   -webkit-backdrop-filter: blur(20px) saturate(1.8) brightness(1.07);
   backdrop-filter: blur(20px) saturate(1.8) brightness(1.07);
+  backdrop-filter: url(#liquid-glass) blur(8px) saturate(1.7) brightness(1.06);
   border: 1px solid rgb(255 255 255 / 55%);
   border-radius: 999px;
   box-shadow:

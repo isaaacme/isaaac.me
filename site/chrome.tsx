@@ -8,6 +8,13 @@ import { MobileNav } from './mobile-nav';
 export function SiteHeader({ locale, copy }: { locale: Locale; copy: Copy }) {
   return (
     <header className="site-header">
+      <svg aria-hidden="true" width="0" height="0" style={{ position: 'absolute' }} focusable="false">
+        <filter id="liquid-glass" x="-20%" y="-20%" width="140%" height="140%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="7" result="noise" />
+          <feGaussianBlur in="noise" stdDeviation="5" result="warp" />
+          <feDisplacementMap in="SourceGraphic" in2="warp" scale="14" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </svg>
       <Link className="site-header__logo" href={localePath(locale, '/')} aria-label={copy.chrome.logoLabel}>
         isaaac/ai <sup>©</sup>
       </Link>
