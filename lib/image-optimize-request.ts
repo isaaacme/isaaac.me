@@ -5,7 +5,6 @@ import {
   DEFAULT_IMAGE_SIZES,
   IMAGE_CACHE_CONTROL,
   isSafeImageContentType,
-  negotiateImageFormat,
   parseImageParams,
 } from 'vinext/server/image-optimization';
 import sharpImageOptimizer from './sharp-image-optimizer';
@@ -72,12 +71,9 @@ export async function serveOptimizedImage(request: Request): Promise<Response> {
   const source = await readSource(params.imageUrl);
   if (!source) return new Response('Image not found', { status: 404 });
 
-  // vinext's negotiation only knows avif/webp and falls back to jpeg; honor an
-  // explicit png preference so the adapter's png branch stays reachable.
-  const accept = request.headers.get('Accept');
-  let format = negotiateImageFormat(accept);
-  if (format === 'image/jpeg' && accept?.includes('image/png'))
-    format = 'image/png';
+  // Always WebP (universal browser support): one representation per URL, so the
+  // Cloudflare edge cache (which ignores Vary: Accept on this plan) stays correct.
+  const format = 'image/webp';
   let transformed: Response;
   try {
     transformed = await optimizer().transformImage(new Response(source).body!, {
@@ -92,7 +88,6 @@ export async function serveOptimizedImage(request: Request): Promise<Response> {
   }
 
   const headers = new Headers(transformed.headers);
-  headers.set('Vary', 'Accept');
   headers.set('Cache-Control', IMAGE_CACHE_CONTROL);
   headers.set(
     'Content-Security-Policy',
