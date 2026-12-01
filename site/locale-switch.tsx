@@ -12,7 +12,7 @@ export function LocaleSwitch({ locale }: { locale: Locale }) {
       className="site-header__locale"
       href={localizedPathname(pathname, target)}
       hrefLang={localeMeta[target].lang}
-      aria-label={locale === 'he' ? 'Switch to English' : 'מעבר לעברית'}
+      aria-label={`${localeMeta[locale].label} / ${localeMeta[target].label} — ${locale === 'he' ? 'מעבר לאנגלית' : 'Switch to Hebrew'}`}
     >
       <span className="is-current">{localeMeta[locale].label}</span>
       <span className="site-header__locale__sep" aria-hidden="true">/</span>

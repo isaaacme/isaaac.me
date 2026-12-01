@@ -159,7 +159,7 @@ export function HeroFloats({ floats, shots }: { floats: FloatCopy; shots: Shot[]
                         <span
                           key={avatar.initials}
                           className="hero-task__avatar"
-                          style={{ background: avatar.hue }}
+                          style={{ backgroundColor: avatar.hue }}
                         >
                           {avatar.initials}
                         </span>

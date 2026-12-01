@@ -53,7 +53,10 @@ const articles: Article[] = Object.entries(files)
       description: data.description ?? '',
       date: data.date ?? '',
       kind: data.kind ?? '',
-      html: marked.parse(body, { async: false }),
+      html: (marked.parse(body, { async: false }) as string).replace(
+        /<pre(?=[\s>])/g,
+        '<pre tabindex="0"',
+      ),
     };
   })
   .filter((a): a is Article => a !== null);
