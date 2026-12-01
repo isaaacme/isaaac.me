@@ -50,7 +50,7 @@ export function ProjectPage({
             width={featured.width ?? 1600}
             height={featured.height ?? 900}
             sizes="(max-width: 760px) 100vw, 56vw"
-            priority
+            preload
           />
         </figure>
         <div className="project-hero__details">

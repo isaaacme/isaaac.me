@@ -87,7 +87,7 @@ export function HomePage({ locale, copy }: { locale: Locale; copy: Copy }) {
                 alt=""
                 width={104}
                 height={104}
-                priority
+                preload
               />
               isaaac/ai
             </div>
