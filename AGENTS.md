@@ -1,0 +1,52 @@
+# Repository workflow
+
+Bilingual (Hebrew default, RTL / English under `/en`) portfolio for isaaac.me, built on vinext (Next.js App Router API on Vite) and served by Node.
+
+## Source of truth & deploy
+
+- Production repo: `isaaacme/isaaac.me` (git remote `prod`), branch `main`. `origin` (`vikod3/orange-horse-studio`) is read-only for this account.
+- Local branch `rebuild-isaaac-me` tracks `prod/main`. Deploy = push:
+  `git push prod rebuild-isaaac-me:main`
+  (a plain `git push` is refused by git's default `push.default=simple` because the branch names differ).
+- The push triggers a Dokploy webhook build (Dockerfile build type, container port `3000`, health check `GET /api/health`).
+- Dokploy app `orange-horse-studio` (applicationId `5VMdGfWC2g0_-1Dg_M-Kd`) serves `isaaac.me` and `rebuild.isaaac.me`. The previous site ("main site", `-sJ7gsBDG4Gss54OJ_stu`) is kept deployed without a domain as a rollback target.
+- `www.isaaac.me` is 301-redirected to the apex by a Cloudflare Redirect Rule (zone-level, not in this repo).
+- Production env vars live in Dokploy, never in Git: `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, optional `CONTACT_FROM_EMAIL`.
+
+## Commands
+
+- `npm run dev` — vinext dev server (loads `.env`).
+- `npm run build` — emits `dist/standalone/` (`output: 'standalone'`).
+- `npm start` — `node dist/standalone/server.js`. Standalone does not load `.env`; env comes from the host.
+- `npm run lint` — oxlint. Run lint + build before pushing.
+
+## Cloudflare zone gotchas
+
+- Rocket Loader must stay OFF — it rewrites scripts and breaks React hydration / the vinext client router.
+- `robots.txt` gets a Cloudflare "Managed Content" (AI crawl control) block injected at the edge; `app/robots.ts` only owns our rules.
+- `beacon.min.js` ERR_BLOCKED_BY_CLIENT in the console is an adblocker vs Cloudflare Web Analytics — cosmetic.
+
+## Routing & SEO
+
+- Legacy URL map (308s, incl. `#work` fragments and renamed post slugs) and 410 rewrites (`/greenhouse`, `/adventure(s)` → `/gone`) live in `next.config.ts`. Don't remove them; they carry the old site's search equity.
+- vinext can't serve `.html` from `public/`; the Search Console token `google9c88bbf1b336b3c3.html` is a `beforeFiles` rewrite to `app/gsc-verification/route.ts`.
+- `app/sitemap.ts` emits apex URLs with hreflang alternates; canonicals/OG/JSON-LD come from the seo helper.
+
+## Analytics
+
+- GA4 `G-D63XWMXRE0` via `lib/analytics.ts` + `site/analytics-tracker.tsx`; only fires on `*.isaaac.me` hostnames (never on localhost).
+- Consent cookie `isaaac_analytics_consent` (same name as the old site, so returning visitors keep their state); notice in `site/cookie-notice.tsx`, hidden on `/contact`.
+
+## Accessibility (WCAG 2.2 AA)
+
+Last audited with axe-core (wcag2a/2aa/21a/21aa + best-practice) via Playwright: 0 violations on all real routes, desktop 1440px, mobile 390px, and reduced-motion passes.
+
+- Color tokens: `--accent: #f03017` is for fills, borders, and large display type only. Small text uses `--accent-deep: #c22a10` on light surfaces (≥5:1) and `--accent-bright: #ff7a5c` on the dark `--bg` (≥6.5:1). White text sits on `--accent-deep` or darker, never on `--accent`.
+- The locale switch's `aria-label` must contain its visible text (WCAG 2.5.3).
+- Article `<pre>` blocks get `tabindex="0"` in `content/articles.ts` so they're keyboard-scrollable.
+- Known gap: fully unmatched URLs render vinext's default document shell (no `lang`, no `<main>`); `app/not-found.tsx` supplies the branded content and title. In-segment 404s are fully correct.
+- axe can flag `.kinetic-intro__word` mid-animation; that's a false positive — it's large display type that passes 3:1 at rest.
+
+## Design notes
+
+- Header is a 740px centered glass pill: layered translucent gradients + `backdrop-filter: url(#liquid-glass) …` (SVG displacement defined in `site/chrome.tsx`), with a plain blur declaration before it as the fallback for browsers without SVG backdrop filters. Keep the pill's base opacity high enough for text contrast.
