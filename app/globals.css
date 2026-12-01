@@ -493,8 +493,13 @@ a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
   animation: hero-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   animation-delay: var(--d, 0s);
 }
-.hero-in--title { animation-delay: 0.2s; animation-duration: 0.8s; }
-.hero-in--desc { animation-delay: 0.4s; }
+/* LCP text: slide only, never fade — Chrome doesn't count text toward LCP until it's fully opaque */
+@keyframes hero-rise {
+  from { transform: translate3d(0, var(--dy, 20px), 0); }
+  to { transform: none; }
+}
+.hero-in--title { animation-name: hero-rise; animation-delay: 0.2s; animation-duration: 0.8s; }
+.hero-in--desc { animation-name: hero-rise; animation-delay: 0.4s; }
 .hero-in--cta { --s0: 0.95; animation-delay: 0.6s; }
 /* skeuomorphic buttons (orange variants) */
 .btn {
