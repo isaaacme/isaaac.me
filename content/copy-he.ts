@@ -363,6 +363,14 @@ export const he = {
     "heroAria": "פרויקטים",
     "listAria": "כל הפרויקטים",
     "read": "לסיפור המקרה"
+  },
+  "cookie": {
+    "label": "הודעת פרטיות ועוגיות",
+    "strong": "עוגיות ואנליטיקה.",
+    "textBefore": "בשימוש באתר אתם מאשרים שימוש ב־Google Analytics. פרטים ב",
+    "privacyLink": "מדיניות הפרטיות",
+    "textAfter": ".",
+    "acknowledge": "הבנתי"
   }
 } as const;
 

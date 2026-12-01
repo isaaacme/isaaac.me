@@ -4,7 +4,9 @@ import '@fontsource/instrument-serif/400.css';
 import '@fontsource/jetbrains-mono/400.css';
 import '@/app/globals.css';
 import { getCopy } from '@/content/copy';
+import { AnalyticsTracker } from '@/site/analytics-tracker';
 import { SiteFooter, SiteHeader } from '@/site/chrome';
+import { CookieNotice } from '@/site/cookie-notice';
 import { ScrollFx } from '@/site/scroll-fx';
 
 const copy = getCopy('he');
@@ -30,6 +32,8 @@ export default function HeLayout({
         <main id="main" className="site-stage">{children}</main>
         <ScrollFx />
         <SiteFooter locale="he" copy={copy} />
+        <AnalyticsTracker />
+        <CookieNotice locale="he" copy={copy.cookie} />
       </body>
     </html>
   );

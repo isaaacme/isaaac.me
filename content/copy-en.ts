@@ -363,6 +363,14 @@ export const en = {
     "heroAria": "Projects",
     "listAria": "All projects",
     "read": "Read the case"
+  },
+  "cookie": {
+    "label": "Privacy and cookies notice",
+    "strong": "Cookies & analytics.",
+    "textBefore": "By using this site you consent to Google Analytics. Details in the ",
+    "privacyLink": "privacy policy",
+    "textAfter": ".",
+    "acknowledge": "Got it"
   }
 } as const;
 
