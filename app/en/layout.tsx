@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { preload } from 'react-dom';
 import '@fontsource/anton/400.css';
 import '@fontsource/instrument-serif/400.css';
 import '@fontsource/jetbrains-mono/400.css';
@@ -24,6 +25,7 @@ export const metadata: Metadata = {
 export default function EnLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  preload('/fonts/Heebo-latin.woff2', { as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' });
   return (
     <html lang="en" dir="ltr">
       <body>
