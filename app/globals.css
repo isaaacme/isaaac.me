@@ -1,4 +1,8 @@
-@import 'tailwindcss';
+@import 'tailwindcss' source(none);
+@source '../site';
+@source '../app';
+@source '../content';
+@source '../lib';
 
 /* ---------- fonts ---------- */
 @font-face {
@@ -1990,7 +1994,7 @@ a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
   animation: ki-out 0.45s cubic-bezier(0.7, 0, 0.3, 1) 1.25s forwards;
 }
 @keyframes ki-out {
-  to { transform: translateY(-101%); visibility: hidden; }
+  to { transform: translateY(-101%); }
 }
 .kinetic-intro__stack {
   display: grid;
