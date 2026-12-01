@@ -1,0 +1,39 @@
+export const locales = ['he', 'en'] as const;
+export type Locale = (typeof locales)[number];
+export const defaultLocale: Locale = 'he';
+
+export function isLocale(value: string): value is Locale {
+  return (locales as readonly string[]).includes(value);
+}
+
+export function otherLocale(locale: Locale): Locale {
+  return locale === 'he' ? 'en' : 'he';
+}
+
+/**
+ * URL path for a page in the given locale.
+ * Hebrew is the default and lives at the root; English is prefixed with /en.
+ */
+export function localePath(locale: Locale, path: string): string {
+  const clean = path.startsWith('/') ? path : `/${path}`;
+  if (locale === 'he') return clean;
+  return clean === '/' ? '/en' : `/en${clean}`;
+}
+
+/**
+ * Map a concrete pathname ("/contact" or "/en/contact") to the equivalent
+ * path in the target locale.
+ */
+export function localizedPathname(pathname: string, target: Locale): string {
+  const fromEn = pathname === '/en' || pathname.startsWith('/en/');
+  const base = fromEn ? pathname.slice(3) || '/' : pathname;
+  return localePath(target, base);
+}
+
+export const localeMeta: Record<
+  Locale,
+  { lang: string; dir: 'rtl' | 'ltr'; label: string; switchLabel: string }
+> = {
+  he: { lang: 'he', dir: 'rtl', label: 'עברית', switchLabel: 'EN' },
+  en: { lang: 'en', dir: 'ltr', label: 'English', switchLabel: 'עב' },
+};

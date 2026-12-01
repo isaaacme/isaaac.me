@@ -1,0 +1,10 @@
+node_modules
+dist
+.next
+.git
+.env*
+.openai
+.wrangler
+.impeccable
+*.log
+.DS_Store

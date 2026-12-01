@@ -1,0 +1,195 @@
+'use client';
+
+import Image from 'next/image';
+import Link from 'next/link';
+import {
+  Fragment,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from 'react';
+
+export type GalleryItem = {
+  src: string;
+  alt: string;
+  name: string;
+  subtitle: string;
+  href: string;
+  aspectRatio: number;
+};
+
+const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
+
+export function WorkGallery({
+  items,
+  ariaLabel,
+  navLabel,
+}: {
+  items: GalleryItem[];
+  ariaLabel: string;
+  navLabel: string;
+}) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [paginationVisible, setPaginationVisible] = useState(false);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const cards = Array.from(section.querySelectorAll<HTMLElement>('[data-gallery-card]'));
+    const anchors = Array.from(section.querySelectorAll<HTMLElement>('[data-gallery-anchor]'));
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let frameId = 0;
+
+    const update = () => {
+      frameId = 0;
+      const sectionBounds = section.getBoundingClientRect();
+      const sectionTop = sectionBounds.top + window.scrollY;
+      const stickyTop = window.innerHeight * (window.innerWidth <= 760 ? 0.12 : 0.04);
+      let nextActiveIndex = 0;
+
+      const nextPaginationVisible =
+        sectionBounds.top <= 1 && sectionBounds.bottom > window.innerHeight + 1;
+      setPaginationVisible((current) =>
+        current === nextPaginationVisible ? current : nextPaginationVisible,
+      );
+
+      anchors.forEach((anchor, index) => {
+        const anchorTop = anchor.getBoundingClientRect().top + window.scrollY;
+        const cardStart = Math.max(sectionTop, anchorTop) - stickyTop;
+        if (window.scrollY >= cardStart - 1) nextActiveIndex = index;
+      });
+
+      if (reducedMotion.matches) {
+        cards.forEach((card) => {
+          card.style.removeProperty('--gallery-scale');
+          card.style.removeProperty('--gallery-rotate');
+        });
+        setActiveIndex((current) =>
+          current === nextActiveIndex ? current : nextActiveIndex,
+        );
+        return;
+      }
+
+      const animationDistance = 10000;
+
+      cards.forEach((card, index) => {
+        const anchor = anchors[index];
+        if (!anchor) return;
+        const anchorTop = anchor.getBoundingClientRect().top + window.scrollY;
+        const cardStart = Math.max(sectionTop, anchorTop) - stickyTop;
+        const progress = clamp01((window.scrollY - cardStart) / animationDistance);
+        const rotation = progress * 100;
+        card.style.setProperty('--gallery-scale', String(1 - progress));
+        card.style.setProperty('--gallery-rotate', `${rotation}deg`);
+      });
+
+      setActiveIndex((current) =>
+        current === nextActiveIndex ? current : nextActiveIndex,
+      );
+    };
+
+    const scheduleUpdate = () => {
+      if (frameId) return;
+      frameId = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+    reducedMotion.addEventListener('change', scheduleUpdate);
+
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+      reducedMotion.removeEventListener('change', scheduleUpdate);
+    };
+  }, []);
+
+  const scrollToProject = (index: number) => {
+    const anchor = sectionRef.current?.querySelectorAll<HTMLElement>(
+      '[data-gallery-anchor]',
+    )[index];
+    if (!anchor) return;
+    const targetY =
+      anchor.getBoundingClientRect().top +
+      window.scrollY -
+      window.innerHeight * (window.innerWidth <= 760 ? 0.12 : 0.04);
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: targetY, behavior: reducedMotion ? 'auto' : 'smooth' });
+  };
+
+  return (
+    <section
+      ref={sectionRef}
+      id="work"
+      className="site-screen site-screen--orange sticky-gallery"
+      aria-label={ariaLabel}
+    >
+      <div
+        className="sticky-gallery__pagination-rail"
+        data-visible={paginationVisible ? 'true' : 'false'}
+      >
+        <nav className="sticky-gallery__pagination" aria-label={navLabel}>
+          <ol>
+            {items.map((item, index) => (
+              <li key={item.href}>
+                <button
+                  type="button"
+                  className="sticky-gallery__page"
+                  aria-current={activeIndex === index ? 'step' : undefined}
+                  onClick={() => scrollToProject(index)}
+                >
+                  <span className="sticky-gallery__page-line" aria-hidden="true" />
+                  <span className="sticky-gallery__page-label">
+                    <span className="sticky-gallery__page-number">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>{' '}
+                    {item.name}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </div>
+
+      <div className="sticky-gallery__stack">
+        {items.map((item, index) => (
+          <Fragment key={item.href}>
+            <span className="sticky-gallery__anchor" data-gallery-anchor aria-hidden="true" />
+            <article
+              className="sticky-gallery__card"
+              data-gallery-card
+              style={
+                {
+                  zIndex: index + 1,
+                  '--gallery-aspect-ratio': item.aspectRatio,
+                } as CSSProperties
+              }
+            >
+              <Link href={item.href} className="sticky-gallery__link">
+                <div className="sticky-gallery__visual">
+                  <Image
+                    className="sticky-gallery__image"
+                    src={item.src}
+                    alt={item.alt}
+                    fill
+                    sizes="(max-width: 760px) calc(100vw - 32px), 720px"
+                  />
+                </div>
+                <div className="sticky-gallery__meta">
+                  <p className="sticky-gallery__name">{item.name}</p>
+                  <p className="sticky-gallery__subtitle">{item.subtitle}</p>
+                </div>
+              </Link>
+            </article>
+          </Fragment>
+        ))}
+      </div>
+    </section>
+  );
+}
