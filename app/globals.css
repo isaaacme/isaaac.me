@@ -169,6 +169,8 @@ a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
   position: fixed;
   top: 10px;
   inset-inline: 10px;
+  max-width: 740px;
+  margin-inline: auto;
   z-index: 100;
   display: flex;
   align-items: center;
