@@ -51,35 +51,35 @@ export const projects: Project[] = [
         "height": 793
       },
       {
-        "src": "/images/projects/alchemiq/0-1024x768.jpg",
+        "src": "/images/projects/alchemiq/0.jpg",
         "alt": "Alchemiq, 1",
         "role": "gallery",
         "width": null,
         "height": null
       },
       {
-        "src": "/images/projects/alchemiq/Slide-16_9-10-1024x576.jpg",
+        "src": "/images/projects/alchemiq/Slide-16_9-10.jpg",
         "alt": "Alchemiq, 2",
         "role": "gallery",
         "width": null,
         "height": null
       },
       {
-        "src": "/images/projects/alchemiq/Slide-16_9-12-1024x576.jpg",
+        "src": "/images/projects/alchemiq/Slide-16_9-12.jpg",
         "alt": "Alchemiq, 3",
         "role": "gallery",
         "width": null,
         "height": null
       },
       {
-        "src": "/images/projects/alchemiq/Slide-16_9-16-1024x576.jpg",
+        "src": "/images/projects/alchemiq/Slide-16_9-16.jpg",
         "alt": "Alchemiq, 4",
         "role": "gallery",
         "width": null,
         "height": null
       },
       {
-        "src": "/images/projects/alchemiq/Slide-16_9-17-1024x576.jpg",
+        "src": "/images/projects/alchemiq/Slide-16_9-17.jpg",
         "alt": "Alchemiq, 5",
         "role": "gallery",
         "width": null,
@@ -134,21 +134,21 @@ export const projects: Project[] = [
         "height": null
       },
       {
-        "src": "/images/projects/cheetah-restaurant/total-orders-scaled-11-1-1024x576.webp",
+        "src": "/images/projects/cheetah-restaurant/total-orders-scaled-11-1.webp",
         "alt": "Cheetah Restaurant, 4",
         "role": "gallery",
         "width": null,
         "height": null
       },
       {
-        "src": "/images/projects/cheetah-restaurant/total-items-count-scaled-2-1-1024x576.webp",
+        "src": "/images/projects/cheetah-restaurant/total-items-count-scaled-2-1.webp",
         "alt": "Cheetah Restaurant, 5",
         "role": "gallery",
         "width": null,
         "height": null
       },
       {
-        "src": "/images/projects/cheetah-restaurant/total-spent-scaled-1-1-1024x576.webp",
+        "src": "/images/projects/cheetah-restaurant/total-spent-scaled-1-1.webp",
         "alt": "Cheetah Restaurant, 6",
         "role": "gallery",
         "width": null,
@@ -238,21 +238,21 @@ export const projects: Project[] = [
         "height": 1786
       },
       {
-        "src": "/images/projects/douglas-bloomberg/dab03-2048x1366-1-1-1024x683.webp",
+        "src": "/images/projects/douglas-bloomberg/dab03-2048x1366-1-1.webp",
         "alt": "Douglas &amp; Bloomberg, 1",
         "role": "gallery",
         "width": null,
         "height": null
       },
       {
-        "src": "/images/projects/douglas-bloomberg/Earthcolor_-1-1024x968.webp",
+        "src": "/images/projects/douglas-bloomberg/Earthcolor_-1.webp",
         "alt": "Douglas &amp; Bloomberg, 2",
         "role": "gallery",
         "width": null,
         "height": null
       },
       {
-        "src": "/images/projects/douglas-bloomberg/dab2-2048x1863-1-1-1024x932.webp",
+        "src": "/images/projects/douglas-bloomberg/dab2-2048x1863-1-1.webp",
         "alt": "Douglas &amp; Bloomberg, 3",
         "role": "gallery",
         "width": null,
@@ -290,14 +290,14 @@ export const projects: Project[] = [
         "height": 1905
       },
       {
-        "src": "/images/projects/enhance/Poster-1024x768.webp",
+        "src": "/images/projects/enhance/Poster.webp",
         "alt": "Enhance, 1",
         "role": "gallery",
         "width": null,
         "height": null
       },
       {
-        "src": "/images/projects/enhance/Letter-Poster-1024x768.webp",
+        "src": "/images/projects/enhance/Letter-Poster.webp",
         "alt": "Enhance, 2",
         "role": "gallery",
         "width": null,
@@ -392,7 +392,7 @@ export const projects: Project[] = [
         "height": null
       },
       {
-        "src": "/images/projects/trek-market/screencapture-trekmarket-co-il-product-hoka-bondi-8-2023-01-16-20_17_25-1-1-958x1024.webp",
+        "src": "/images/projects/trek-market/screencapture-trekmarket-co-il-product-hoka-bondi-8-2023-01-16-20_17_25-1-1.webp",
         "alt": "Trek Market, 2",
         "role": "gallery",
         "width": null,
