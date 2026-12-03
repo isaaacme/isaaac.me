@@ -5,8 +5,8 @@ import { ContactForm } from './contact-form';
 export function ContactPage({ locale, copy }: { locale: Locale; copy: Copy }) {
   const c = copy.contact;
   return (
-    <>
-      <section className="site-screen site-screen--dark page-hero">
+    <div className="contact-page">
+      <section className="site-screen site-screen--dark page-hero contact-page__intro">
         <p className="page-hero__eyebrow">{c.eyebrow}</p>
         <h1 className="page-hero__title">
           <span>{c.titleLine1}</span>
@@ -15,7 +15,7 @@ export function ContactPage({ locale, copy }: { locale: Locale; copy: Copy }) {
         <p className="page-hero__lead">{c.lead}</p>
         <ul className="page-hero__facts">
           {c.facts.map((fact) => (
-            <li key={fact}>{fact}</li>
+            <li key={fact}><span className="contact-page__check" aria-hidden="true">&#10003;</span><span>{fact}</span></li>
           ))}
         </ul>
       </section>
@@ -26,6 +26,6 @@ export function ContactPage({ locale, copy }: { locale: Locale; copy: Copy }) {
           <ContactForm locale={locale} copy={copy} />
         </div>
       </section>
-    </>
+    </div>
   );
 }

@@ -1668,7 +1668,7 @@ a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
 }
 .project-gallery {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(12px, 2vw, 24px);
   max-width: 1240px;
   margin: clamp(40px, 6vw, 80px) auto 0;
@@ -1733,6 +1733,35 @@ a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
 }
 
 /* ---------- contact ---------- */
+.contact-page__intro {
+  min-height: 0;
+  justify-content: flex-start;
+  padding-block: 104px 32px;
+}
+.contact-page__intro .page-hero__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 850px;
+}
+.contact-page__intro .page-hero__facts li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  font-size: 16px;
+  letter-spacing: normal;
+}
+.contact-page__check { font-weight: 700; }
+@media (max-width: 640px) {
+  .contact-page__intro { padding-block: 96px 28px; }
+  .contact-page__intro .page-hero__facts { gap: 12px; }
+  .contact-page__intro .page-hero__facts li { grid-template-columns: minmax(0, 1fr); gap: 4px; font-size: 14px; }
+}
 .contact-section {
   padding: clamp(48px, 7svh, 110px) clamp(16px, 4vw, 72px);
   display: grid;
