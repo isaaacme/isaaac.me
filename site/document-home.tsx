@@ -13,10 +13,13 @@ export function DocumentHome({ locale, copy }: { locale: Locale; copy: Copy }) {
 
   return (
     <div className="document-home">
-      <section aria-labelledby="document-title">
-        <h1 id="document-title">{home.hero.title1}</h1>
-        <p>{home.hero.lead}</p>
-        <p><ContactModal locale={locale} f={copy.extra.form} label={home.hero.cta} variant="document-button" />{' '}<a href="#work">{home.hero.secondary}</a></p>
+      <section className="document-hero" aria-labelledby="document-title">
+        <Image className="document-hero__portrait" src="/images/isaac/portrait.webp" alt={home.hero.portraitAlt} width={480} height={640} sizes="220px" loading="eager" />
+        <div>
+          <h1 id="document-title">{home.hero.title1}</h1>
+          <p>{home.hero.lead}</p>
+          <p><ContactModal locale={locale} f={copy.extra.form} label={home.hero.cta} variant="document-button" />{' '}<a href="#work">{home.hero.secondary}</a></p>
+        </div>
       </section>
       <section id="work" aria-labelledby="document-work-title">
         <h2 id="document-work-title">{home.works.label}</h2>

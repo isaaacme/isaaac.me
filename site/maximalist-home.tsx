@@ -5,6 +5,7 @@ import type { Copy } from '@/content/copy';
 import { projects } from '@/content/projects';
 import { localePath, type Locale } from '@/lib/locale';
 import { ContactModal } from './contact-modal';
+import { RibbonMarquee } from './ribbon-marquee';
 
 function Arrow({ className }: { className?: string }) {
   return <svg className={className} viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M8 40 40 8M8 8h32v32" stroke="currentColor" strokeWidth="3" /></svg>;
@@ -49,7 +50,9 @@ export function MaximalistHome({ locale, copy }: { locale: Locale; copy: Copy })
             <span className="max-collage__tape" aria-hidden="true">DESIGN / BUILD / REPEAT</span>
           </div>
         </div>
-        <div className="max-ribbon" aria-hidden="true"><div>{Array.from({ length: 4 }, (_, index) => <span key={index}>{home.intro.words.join(' / ')}<Arrow /></span>)}</div></div>
+        <RibbonMarquee hebrew={locale === 'he'}>
+          <span dir={locale === 'he' ? 'rtl' : 'ltr'}>{home.intro.words.join(' / ')}<Arrow /></span>
+        </RibbonMarquee>
       </section>
 
       <section className="max-work" id="work" aria-labelledby="max-work-title">
