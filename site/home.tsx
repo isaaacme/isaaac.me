@@ -7,6 +7,9 @@ import { absoluteUrl } from '@/lib/seo';
 import { localePath, type Locale } from '@/lib/locale';
 import { ContactModal } from './contact-modal';
 import { HeroFloats } from './hero-floats';
+import { HomePresentation } from './style-mode';
+import { MaximalistHome } from './maximalist-home';
+import { DocumentHome } from './document-home';
 import { KineticIntro } from './kinetic-intro';
 import { WorkGallery, type GalleryItem } from './work-gallery';
 
@@ -68,6 +71,7 @@ export function HomePage({ locale, copy }: { locale: Locale; copy: Copy }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <HomePresentation documentView={<DocumentHome locale={locale} copy={copy} />} maximalist={<MaximalistHome locale={locale} copy={copy} />} classic={<>
       <KineticIntro words={home.intro.words} mark="isaaac/ai" />
       <section
         className="site-screen site-screen--light hero"
@@ -195,6 +199,7 @@ export function HomePage({ locale, copy }: { locale: Locale; copy: Copy }) {
           label={home.finalCta.cta}
         />
       </section>
+      </>} />
     </>
   );
 }

@@ -4,10 +4,8 @@ Bilingual (Hebrew default, RTL / English under `/en`) portfolio for isaaac.me, b
 
 ## Source of truth & deploy
 
-- Production repo: `isaaacme/isaaac.me` (git remote `prod`), branch `main`. `origin` (`vikod3/orange-horse-studio`) is read-only for this account.
-- Local branch `rebuild-isaaac-me` tracks `prod/main`. Deploy = push:
-  `git push prod rebuild-isaaac-me:main`
-  (a plain `git push` is refused by git's default `push.default=simple` because the branch names differ).
+- Production repo: `isaaacme/isaaac.me` (git remote `origin`), branch `main`.
+- Local `main` tracks `origin/main`. Merge reviewed experiment branches into `main`, then deploy with `git push origin main`.
 - The push triggers a Dokploy webhook build (Dockerfile build type, container port `3000`, health check `GET /api/health`).
 - Dokploy app `orange-horse-studio` (applicationId `5VMdGfWC2g0_-1Dg_M-Kd`) serves `isaaac.me` and `rebuild.isaaac.me`. The previous site ("main site", `-sJ7gsBDG4Gss54OJ_stu`) is kept deployed without a domain as a rollback target.
 - `www.isaaac.me` is 301-redirected to the apex by a Cloudflare Redirect Rule (zone-level, not in this repo).
@@ -47,6 +45,13 @@ Last audited with axe-core (wcag2a/2aa/21a/21aa + best-practice) via Playwright:
 - Known gap: fully unmatched URLs render vinext's default document shell (no `lang`, no `<main>`); `app/not-found.tsx` supplies the branded content and title. In-segment 404s are fully correct.
 - axe can flag `.kinetic-intro__word` mid-animation; that's a false positive — it's large display type that passes 3:1 at rest.
 
+## Theme previews
+
+- Palette definitions live in `app/themes.css`; shared semantic tokens and component styles live in `app/globals.css`. Both locale layouts load them.
+- `site/style-mode.tsx` defines six complete appearance presets (layout, palette, typography), persisted as `isaaac-preview-preset`. The provider applies `data-preset`, `data-style`, `data-theme`, and `data-font` together. `site/theme-picker.tsx` is the six-dot preview UI; it must not independently override those attributes.
+- Classic and Maximalist homepage variants share content and SEO; `site/maximalist-home.tsx` and `app/maximalist.css` own the experimental presentation. Detail pages retain their existing layouts while inheriting the chosen palette and typography.
+- Use theme tokens for site UI, including project navigation and modal buttons. Keep project images, third-party logo colors, and semantic success/error indicators independent of palette changes.
+
 ## Design notes
 
-- Header is a 740px centered glass pill: layered translucent gradients + `backdrop-filter: url(#liquid-glass) …` (SVG displacement defined in `site/chrome.tsx`), with a plain blur declaration before it as the fallback for browsers without SVG backdrop filters. Keep the pill's base opacity high enough for text contrast.
+- Classic header is a 960px centered glass pill: layered translucent gradients + `backdrop-filter: url(#liquid-glass) …` (SVG displacement defined in `site/chrome.tsx`), with a plain blur declaration before it as the fallback for browsers without SVG backdrop filters. Keep the pill's base opacity high enough for text contrast.

@@ -62,7 +62,7 @@ export function WorkGallery({
         if (window.scrollY >= cardStart - 1) nextActiveIndex = index;
       });
 
-      if (reducedMotion.matches) {
+      if (reducedMotion.matches || window.innerWidth <= 760) {
         cards.forEach((card) => {
           card.style.removeProperty('--gallery-scale');
           card.style.removeProperty('--gallery-rotate');
@@ -107,6 +107,22 @@ export function WorkGallery({
       window.removeEventListener('resize', scheduleUpdate);
       reducedMotion.removeEventListener('change', scheduleUpdate);
     };
+  }, []);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const card = section?.querySelector<HTMLElement>('[data-gallery-card]');
+    if (!section || !card) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      if (!window.matchMedia('(max-width: 760px)').matches) return;
+      section.dataset.mobileIntro = 'true';
+      observer.disconnect();
+    }, { threshold: 0.2 });
+
+    observer.observe(card);
+    return () => observer.disconnect();
   }, []);
 
   const scrollToProject = (index: number) => {

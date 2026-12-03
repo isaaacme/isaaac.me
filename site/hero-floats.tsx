@@ -86,12 +86,12 @@ function TimerIcon({ className }: { className?: string }) {
 
 const AVATARS: Record<number, { initials: string; hue: string }[]> = {
   0: [
-    { initials: 'FX', hue: '#7c5cff' },
-    { initials: 'AK', hue: '#0e9f6e' },
+    { initials: 'FX', hue: 'var(--accent-deep)' },
+    { initials: 'AK', hue: 'var(--bg)' },
   ],
   1: [
-    { initials: 'SM', hue: '#e0a800' },
-    { initials: 'MY', hue: '#f03017' },
+    { initials: 'SM', hue: 'var(--bg)' },
+    { initials: 'MY', hue: 'var(--accent-deep)' },
   ],
 };
 
