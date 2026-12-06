@@ -6,6 +6,8 @@ import { projects } from '@/content/projects';
 import { localePath, type Locale } from '@/lib/locale';
 import { ContactModal } from './contact-modal';
 import { RibbonMarquee } from './ribbon-marquee';
+import { NeedsSection } from './needs-section';
+import { Spot } from './spots';
 
 function Arrow({ className }: { className?: string }) {
   return <svg className={className} viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M8 40 40 8M8 8h32v32" stroke="currentColor" strokeWidth="3" /></svg>;
@@ -13,7 +15,6 @@ function Arrow({ className }: { className?: string }) {
 
 export function MaximalistHome({ locale, copy }: { locale: Locale; copy: Copy }) {
   const home = copy.home;
-  const needs = [home.needs.site, home.needs.order, home.needs.ai];
   const articles = getArticles(locale).slice(0, 4);
   const shots = projects.slice(0, 3).map((project) => ({
     project,
@@ -74,19 +75,11 @@ export function MaximalistHome({ locale, copy }: { locale: Locale; copy: Copy })
         </div>
       </section>
 
-      <section className="max-services" aria-labelledby="max-services-title">
-        <h2 id="max-services-title">{home.needs.label}</h2>
-        {needs.map((item, index) => (
-          <article className="max-service" key={item.title}>
-            <div className="max-service__word" aria-hidden="true">{home.intro.words[index]}</div>
-            <div><h3>{item.title}</h3><p>{item.text}</p><p className="max-service__example">{item.example}</p></div>
-          </article>
-        ))}
-      </section>
+      <NeedsSection locale={locale} copy={copy} />
 
       <section className="max-process" aria-labelledby="max-process-title">
         <h2 id="max-process-title">{home.process.label}</h2>
-        <ol>{home.process.steps.map((step, index) => <li key={step.title}><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>
+        <ol>{home.process.steps.map((step, index) => <li key={step.title}><Spot name={(['talk', 'proposal', 'launch'] as const)[index]} className="max-process__spot" /><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>
       </section>
 
       <section className="max-journal" aria-labelledby="max-journal-title">
@@ -96,6 +89,7 @@ export function MaximalistHome({ locale, copy }: { locale: Locale; copy: Copy })
 
       <section className="max-contact" aria-labelledby="max-contact-title">
         <span className="max-contact__mark" aria-hidden="true">isaaac/ai</span>
+        <Spot name="balloon" className="max-contact__spot" />
         <h2 id="max-contact-title">{home.finalCta.title}</h2>
         <p>{home.finalCta.text}</p>
         <ContactModal locale={locale} f={copy.extra.form} label={home.finalCta.cta} variant="max-action" />

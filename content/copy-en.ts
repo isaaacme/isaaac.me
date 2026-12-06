@@ -69,10 +69,8 @@ export const en = {
     },
     "hero": {
       "aria": "Site introduction",
-      "title1": "A website that works for you.",
-      "title2": "Tools that make work lighter.",
-      "title3": "And a place to start with AI.",
-      "lead": "I'm Isaac Feldman — a designer, developer, and AI implementer. I help businesses build a website that presents them properly, tools that save repetitive work, and a first practical step with AI — in plain language.",
+      "title1": "Is there something that needs to work better?",
+      "lead": "A business that needs a website. An idea that needs shape. Work that repeats itself too much. I help turn that into a clear website, a useful tool, or a process that gives you time back.",
       "cta": "Let's talk",
       "secondary": "See the work",
       "note": "Next step is a short conversation — or just leave your details.",
@@ -112,25 +110,30 @@ export const en = {
       }
     },
     "needs": {
-      "label": "How I can help",
-      "site": {
-        "title": "A website for your business",
-        "text": "Strategy, design, and development of a website that presents your business properly and helps people understand your offer and get in touch — no empty promises.",
-        "example": "A local business, shop, service, or product that needs a clear presence online.",
-        "cta": "To design & development"
-      },
-      "order": {
-        "title": "Less repetitive manual work",
-        "text": "Automations, processes, and tools that save time on recurring tasks — from documents and forms to reports and tracking.",
-        "example": "Data entry, reminders, status tracking — whatever still runs by hand today.",
-        "cta": "To AI & automation"
-      },
-      "ai": {
-        "title": "Hands-on AI guidance",
-        "text": "Learn to work with AI in a way that saves time and helps your business — what to ask, which tools to choose, and how to fit them into your work.",
-        "example": "Understand what AI can do, pick the right tools, and weave them into your processes.",
-        "cta": "To the AI track"
-      }
+      "label": "What can we build together?",
+      "items": [
+        {
+          "problem": "Does your website no longer tell your story?",
+          "solution": "Website for business or product",
+          "text": "We build a site that brings order: what the business offers, who it's for, and the next step for whoever lands on it. A site that quickly explains who you are, what you offer, and what to do next. For a local business, service, product or shop that needs a clear presence online.",
+          "example": "Clear presence online",
+          "illustration": "Illustration: a tidy browser window with an image, text and a button the cursor clicks"
+        },
+        {
+          "problem": "Has daily work become cumbersome?",
+          "solution": "Less work that repeats itself",
+          "text": "We find where things get stuck, and build a tool, process or automation that takes work off your hands. Tools, processes and automations for the things still done by hand today: forms, documents, tracking, reminders and reports.",
+          "example": "Forms, documents, tracking, reminders",
+          "illustration": "Illustration: an envelope passes through gears and comes out as a ticked checklist"
+        },
+        {
+          "problem": "AI feels relevant, but it's unclear where to start?",
+          "solution": "AI as part of the work",
+          "text": "We identify a real use for the business, choose the tools, and build a work habit you can keep. Not an AI pitch. We pick the right tool, build the process, and learn how to use it day to day.",
+          "example": "Practical daily AI workflows",
+          "illustration": "Illustration: a head with gears and a speech bubble where a question mark turns into clear steps"
+        }
+      ]
     },
     "works": {
       "label": "Projects and products I've built",
@@ -182,8 +185,8 @@ export const en = {
       "photoAlt": "Isaac Feldman in his Netanya studio"
     },
     "finalCta": {
-      "title": "What would you like to build?",
-      "text": "Tell me in one sentence what you need — a website, a tool that saves work, or just a start with AI. From there we move to a short conversation and a clear proposal.",
+      "title": "What would you like to work better?",
+      "text": "Tell me in a sentence what's stuck, what's missing, or what you want to build. We'll see whether a website, a tool or a process can help — and move on to a clear proposal.",
       "cta": "Let's talk",
       "secondary": "Prefer the guided AI questionnaire?"
     }

@@ -2,12 +2,14 @@ import Link from 'next/link';
 import { getArticles } from '@/content/articles';
 import type { Copy } from '@/content/copy';
 import { localePath, type Locale } from '@/lib/locale';
+import { Spot } from './spots';
 
 export function ArticlesIndex({ locale, copy }: { locale: Locale; copy: Copy }) {
   const articles = getArticles(locale);
   return (
     <>
       <section className="site-screen site-screen--dark page-hero page-hero--short">
+        <Spot name="notebook" className="page-hero__spot" />
         <p className="page-hero__eyebrow">{copy.articles.eyebrow}</p>
         <h1 className="page-hero__title">
           <span>{copy.articles.t1}</span>

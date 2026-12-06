@@ -12,6 +12,8 @@ import { MaximalistHome } from './maximalist-home';
 import { DocumentHome } from './document-home';
 import { KineticIntro } from './kinetic-intro';
 import { WorkGallery, type GalleryItem } from './work-gallery';
+import { NeedsSection } from './needs-section';
+import { Spot } from './spots';
 
 export function HomePage({ locale, copy }: { locale: Locale; copy: Copy }) {
   const home = copy.home;
@@ -31,7 +33,6 @@ export function HomePage({ locale, copy }: { locale: Locale; copy: Copy }) {
     };
   });
   const latestArticles = getArticles(locale).slice(0, 4);
-  const needs = [home.needs.site, home.needs.order, home.needs.ai];
   const heroShots = projects.map((project) => {
     const image =
       project.images.find((im) => im.role === 'featured') ?? project.images[0];
@@ -117,20 +118,7 @@ export function HomePage({ locale, copy }: { locale: Locale; copy: Copy }) {
         </div>
       </section>
 
-      <section className="site-section needs" aria-labelledby="needs-title">
-        <h2 className="section-eyebrow" id="needs-title" data-reveal>
-          {home.needs.label}
-        </h2>
-        <div className="needs__grid">
-          {needs.map((item) => (
-            <article className="needs__card" key={item.title} data-reveal>
-              <h3 className="needs__card-title">{item.title}</h3>
-              <p className="needs__card-text">{item.text}</p>
-              <p className="needs__card-example">{item.example}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+      <NeedsSection locale={locale} copy={copy} />
 
       <WorkGallery
         items={galleryItems}
@@ -145,6 +133,7 @@ export function HomePage({ locale, copy }: { locale: Locale; copy: Copy }) {
         <ol className="process__list">
           {home.process.steps.map((step, index) => (
             <li className="process__step" key={step.title} data-reveal>
+              <Spot name={(['talk', 'proposal', 'launch'] as const)[index]} className="process__spot" />
               <span className="process__step-number" aria-hidden="true">
                 {String(index + 1).padStart(2, '0')}
               </span>
@@ -187,6 +176,7 @@ export function HomePage({ locale, copy }: { locale: Locale; copy: Copy }) {
         className="site-section final-cta"
         aria-labelledby="final-cta-title"
       >
+        <Spot name="balloon" className="final-cta__spot" />
         <h2 className="final-cta__title" id="final-cta-title" data-reveal>
           {home.finalCta.title}
         </h2>

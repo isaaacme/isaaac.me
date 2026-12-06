@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { SketchCalendar, SketchChat, SketchCheck, SketchClock, SketchMail, SketchTimer } from './sketch';
 
 type FloatCopy = {
   note: string;
@@ -13,76 +14,6 @@ type FloatCopy = {
 };
 
 type Shot = { src: string; alt: string };
-
-const stroke = {
-  fill: 'none',
-  stroke: 'currentColor',
-  strokeWidth: 2,
-  strokeLinecap: 'round',
-  strokeLinejoin: 'round',
-} as const;
-
-function CheckIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" {...stroke} strokeWidth={3}>
-      <path d="M20 6 9 17l-5-5" />
-    </svg>
-  );
-}
-
-function MailIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" {...stroke}>
-      <rect x="2" y="4" width="20" height="16" rx="2" />
-      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-    </svg>
-  );
-}
-
-function SlackIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" {...stroke}>
-      <rect width="3" height="8" x="13" y="2" rx="1.5" />
-      <path d="M19 8.5V10h1.5A1.5 1.5 0 1 0 19 8.5" />
-      <rect width="3" height="8" x="8" y="14" rx="1.5" />
-      <path d="M5 15.5V14H3.5A1.5 1.5 0 1 0 5 15.5" />
-      <rect width="8" height="3" x="14" y="13" rx="1.5" />
-      <path d="M15.5 19H14v1.5a1.5 1.5 0 1 0 1.5-1.5" />
-      <rect width="8" height="3" x="2" y="8" rx="1.5" />
-      <path d="M8.5 5H10V3.5A1.5 1.5 0 1 0 8.5 5" />
-    </svg>
-  );
-}
-
-function CalendarIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" {...stroke}>
-      <path d="M8 2v4" />
-      <path d="M16 2v4" />
-      <rect x="3" y="4" width="18" height="18" rx="2" />
-      <path d="M3 10h18" />
-    </svg>
-  );
-}
-
-function ClockIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" {...stroke}>
-      <circle cx="12" cy="12" r="10" />
-      <polyline points="12 6 12 12 16 14" />
-    </svg>
-  );
-}
-
-function TimerIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" {...stroke}>
-      <line x1="10" x2="14" y1="2" y2="2" />
-      <line x1="12" x2="15" y1="14" y2="11" />
-      <circle cx="12" cy="14" r="8" />
-    </svg>
-  );
-}
 
 const AVATARS: Record<number, { initials: string; hue: string }[]> = {
   0: [
@@ -132,7 +63,7 @@ export function HeroFloats({ floats, shots }: { floats: FloatCopy; shots: Shot[]
             <GroupImage shot={backdrops[0]} />
             <span className="hero-fcheck__card">
               <span className="hero-fcheck__badge">
-                <CheckIcon />
+                <SketchCheck />
               </span>
             </span>
           </div>
@@ -193,14 +124,14 @@ export function HeroFloats({ floats, shots }: { floats: FloatCopy; shots: Shot[]
             <GroupImage shot={backdrops[2]} />
             <span className="hero-group__label">{floats.sync}</span>
             <div className="hero-group__cards hero-sync__row">
-              <span className="hero-sync__app" style={{ color: '#EA4335' }}>
-                <MailIcon />
+              <span className="hero-sync__app">
+                <SketchMail />
               </span>
-              <span className="hero-sync__app" style={{ color: '#4A154B' }}>
-                <SlackIcon />
+              <span className="hero-sync__app">
+                <SketchChat />
               </span>
-              <span className="hero-sync__app" style={{ color: '#4285F4' }}>
-                <CalendarIcon />
+              <span className="hero-sync__app">
+                <SketchCalendar />
               </span>
             </div>
           </div>
@@ -222,7 +153,7 @@ export function HeroFloats({ floats, shots }: { floats: FloatCopy; shots: Shot[]
                 <p className="hero-launch__title">{floats.launch}</p>
                 <p className="hero-launch__sub">{floats.launchSub}</p>
                 <span className="hero-launch__time">
-                  <ClockIcon />
+                  <SketchClock />
                   {floats.time}
                 </span>
               </div>
@@ -234,8 +165,7 @@ export function HeroFloats({ floats, shots }: { floats: FloatCopy; shots: Shot[]
           style={{ '--dx': '-20px', '--s0': '0.8', '--d': '1.4s' } as React.CSSProperties}
         >
           <span className="hero-timer">
-            <TimerIcon />
-            <span className="hero-timer__hand" />
+            <SketchTimer />
           </span>
         </div>
       </div>

@@ -8,7 +8,6 @@ import { ContactModal } from './contact-modal';
 
 export function DocumentHome({ locale, copy }: { locale: Locale; copy: Copy }) {
   const home = copy.home;
-  const needs = [home.needs.site, home.needs.order, home.needs.ai];
   const articles = getArticles(locale).slice(0, 4);
 
   return (
@@ -41,7 +40,7 @@ export function DocumentHome({ locale, copy }: { locale: Locale; copy: Copy }) {
       </section>
       <section aria-labelledby="document-services-title">
         <h2 id="document-services-title">{home.needs.label}</h2>
-        {needs.map((item) => <article key={item.title}><h3>{item.title}</h3><p>{item.text}</p><p>{item.example}</p></article>)}
+        {home.needs.items.map((item) => <article key={item.problem}><h3>{item.problem}</h3><p><strong>{item.solution}</strong></p><p>{item.text}</p></article>)}
       </section>
       <section aria-labelledby="document-process-title">
         <h2 id="document-process-title">{home.process.label}</h2>

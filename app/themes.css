@@ -158,9 +158,6 @@
   background: var(--accent-deep);
   color: #fff;
 }
-:root[data-theme]:not([data-theme='original']) .needs__card:is(:hover, :focus-within) .needs__card-title {
-  color: var(--accent-bright);
-}
 :root[data-theme]:not([data-theme='original']) .site-header {
   color: var(--ink);
   background: color-mix(in srgb, var(--surface) 92%, transparent);

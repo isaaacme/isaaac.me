@@ -1,6 +1,7 @@
 import type { Copy } from '@/content/copy';
 import type { Locale } from '@/lib/locale';
 import { RichText } from './rich-text';
+import { Spot } from './spots';
 
 type LegalSection = { heading: string; body: string };
 
@@ -26,6 +27,7 @@ export function LegalPage({
   return (
     <>
       <section className="site-screen site-screen--dark page-hero page-hero--short">
+        <Spot name="proposal" className="page-hero__spot" />
         <p className="page-hero__eyebrow">{legal.eyebrow}</p>
         <h1 className="page-hero__title">{legal.h1}</h1>
         <p className="page-hero__lead">{legal.lead}</p>

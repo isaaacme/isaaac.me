@@ -13,9 +13,6 @@ export function ScrollFx() {
     const root = document.documentElement;
     root.classList.add('isa-fx');
 
-    const elements = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
-    if (elements.length === 0) return;
-
     const siblings = new Map<HTMLElement, number>();
     const observer = new IntersectionObserver(
       (entries) => {
@@ -27,15 +24,25 @@ export function ScrollFx() {
       },
       { threshold: 0.15, rootMargin: '0px 0px -8% 0px' },
     );
-
-    for (const el of elements) {
-      const parent = (el.parentElement ?? el) as HTMLElement;
-      const index = siblings.get(parent) ?? 0;
-      siblings.set(parent, index + 1);
-      el.style.setProperty('--rvd', `${Math.min(index, 5) * 80}ms`);
-      observer.observe(el);
-    }
-    return () => observer.disconnect();
+    const seen = new WeakSet<Element>();
+    const watch = (root: ParentNode) => {
+      for (const el of root.querySelectorAll<HTMLElement>('[data-reveal]:not(.rv-in)')) {
+        if (seen.has(el)) continue;
+        seen.add(el);
+        const parent = (el.parentElement ?? el) as HTMLElement;
+        const index = siblings.get(parent) ?? 0;
+        siblings.set(parent, index + 1);
+        el.style.setProperty('--rvd', `${Math.min(index, 5) * 80}ms`);
+        observer.observe(el);
+      }
+    };
+    watch(document);
+    const mutations = new MutationObserver(() => watch(document));
+    mutations.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      observer.disconnect();
+      mutations.disconnect();
+    };
   }, [pathname]);
 
   return null;

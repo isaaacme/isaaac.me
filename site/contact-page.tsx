@@ -1,12 +1,14 @@
 import type { Copy } from '@/content/copy';
 import type { Locale } from '@/lib/locale';
 import { ContactForm } from './contact-form';
+import { Spot } from './spots';
 
 export function ContactPage({ locale, copy }: { locale: Locale; copy: Copy }) {
   const c = copy.contact;
   return (
     <div className="contact-page">
       <section className="site-screen site-screen--dark page-hero contact-page__intro">
+        <Spot name="calendar" className="page-hero__spot" />
         <p className="page-hero__eyebrow">{c.eyebrow}</p>
         <h1 className="page-hero__title">
           <span>{c.titleLine1}</span>

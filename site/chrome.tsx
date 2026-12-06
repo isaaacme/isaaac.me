@@ -4,6 +4,7 @@ import { localePath, type Locale } from '@/lib/locale';
 import { ContactModal } from './contact-modal';
 import { LocaleSwitch } from './locale-switch';
 import { MobileNav } from './mobile-nav';
+import { SketchFilters } from './sketch';
 
 export function SiteHeader({ locale, copy }: { locale: Locale; copy: Copy }) {
   return (
@@ -14,6 +15,7 @@ export function SiteHeader({ locale, copy }: { locale: Locale; copy: Copy }) {
           <feGaussianBlur in="noise" stdDeviation="5" result="warp" />
           <feDisplacementMap in="SourceGraphic" in2="warp" scale="14" xChannelSelector="R" yChannelSelector="G" />
         </filter>
+        <SketchFilters />
       </svg>
       <Link className="site-header__logo" href={localePath(locale, '/')} aria-label={copy.chrome.logoLabel}>
         isaaac/ai <sup>©</sup>

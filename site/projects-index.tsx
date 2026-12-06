@@ -4,6 +4,7 @@ import type { CSSProperties } from 'react';
 import type { Copy } from '@/content/copy';
 import { projects } from '@/content/projects';
 import { localePath, type Locale } from '@/lib/locale';
+import { Spot } from './spots';
 
 export function ProjectsIndex({
   locale,
@@ -16,6 +17,7 @@ export function ProjectsIndex({
   return (
     <>
       <section className="site-screen site-screen--dark page-hero page-hero--short">
+        <Spot name="results" className="page-hero__spot" />
         <p className="page-hero__eyebrow">{pi.eyebrow}</p>
         <h1 className="page-hero__title">
           <span>{pi.t1}</span>
