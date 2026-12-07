@@ -15,7 +15,9 @@ export type BulletIconName =
   | 'storefront' | 'portfolio' | 'landing' | 'shop' | 'redesign'
   | 'form-collect' | 'documents' | 'tracking' | 'transfer' | 'reminder'
   | 'choose-tool' | 'prompt' | 'writing' | 'organize' | 'repeatable'
-  | 'scheduling' | 'digital' | 'local';
+  | 'scheduling' | 'digital' | 'local'
+  | 'bug' | 'deploy-fail' | 'search-drop' | 'card' | 'stack' | 'code'
+  | 'video' | 'next-step' | 'key' | 'undo' | 'chart-down' | 'duplicate' | 'coins' | 'bandage';
 
 function arrowHead(x: number, y: number, angleDeg: number, size = 12, seed = 1) {
   const a = (angleDeg * Math.PI) / 180;
@@ -473,6 +475,127 @@ const BULLET_ICONS: Record<BulletIconName, () => React.ReactElement> = {
       <Ink d={rect(19, 26, 8, 14, 410)} w={2.4} delay={0.2} />
       <Ink d="M35 4 C38.5 4 40.5 6.5 40.5 9.5 C40.5 13.5 35 18 35 18 C35 18 29.5 13.5 29.5 9.5 C29.5 6.5 31.5 4 35 4" w={2.4} delay={0.25} />
       <Ink d={circle(35, 9.5, 2, 2, 411)} w={2} delay={0.3} />
+    </>
+  ),
+  // help calls: AI-written code that broke — a bug
+  bug: () => (
+    <>
+      <Ink d={circle(24, 28, 9, 12, 601)} w={3.2} />
+      <Ink d={circle(24, 13, 5, 4.5, 602)} w={2.8} delay={0.1} />
+      <Ink d={`${line(15, 22, 7, 18, 603)} ${line(15, 29, 6, 29, 604)} ${line(15, 35, 8, 40, 605)} ${line(33, 22, 41, 18, 606)} ${line(33, 29, 42, 29, 607)} ${line(33, 35, 40, 40, 608)}`} w={2.4} delay={0.2} />
+      <Ink d={line(24, 18, 24, 39, 609)} w={2} delay={0.3} />
+    </>
+  ),
+  // help calls: a deploy that won't go live — cloud, arrow stuck below it
+  'deploy-fail': () => (
+    <>
+      <Ink d="M12 28 C5 28 4 19 11 18 C11 10 20 8 23 14 C26 7 37 8 37 17 C44 17 45 28 37 28 Z" w={3} />
+      <Ink d="M24 46 L24 34 M19 38 L24 33 L29 38" w={2.8} delay={0.15} />
+      <Ink d={`${line(34, 34, 42, 42, 610)} ${line(42, 34, 34, 42, 611)}`} w={2.8} delay={0.25} />
+    </>
+  ),
+  // help calls: a site that dropped out of search — magnifier, falling line
+  'search-drop': () => (
+    <>
+      <Ink d={circle(20, 20, 13, 13, 612)} w={3.2} />
+      <Ink d={line(30, 30, 42, 42, 613)} w={4} delay={0.1} />
+      <Ink d="M12 15 L18 21 L22 18 L28 26 M24 26 L28 26 L28 22" w={2.4} delay={0.2} />
+    </>
+  ),
+  // help calls: a paid tool that never got used — credit card
+  card: () => (
+    <>
+      <Ink d={rect(5, 12, 38, 26, 614)} w={3.2} />
+      <Ink d={line(5, 20, 43, 20, 615)} w={3} delay={0.1} />
+      <Ink d={`${line(11, 30, 22, 30, 616)} ${line(28, 30, 33, 30, 617)}`} w={2.6} delay={0.2} />
+    </>
+  ),
+  // help calls: too many tools — stacked, misaligned layers
+  stack: () => (
+    <>
+      <Ink d="M24 8 L42 16 L24 24 L6 16 Z" w={3} />
+      <Ink d="M8 23 L24 31 L40 23" w={2.8} delay={0.12} />
+      <Ink d="M10 31 L24 38 L38 30" w={2.8} delay={0.22} />
+      <Ink d={squiggle(36, 40, 2, 5, 618)} w={2.2} delay={0.3} />
+    </>
+  ),
+  // help calls: vibe coding — code brackets
+  code: () => (
+    <>
+      <Ink d="M16 13 L6 24 L16 35" w={3.4} />
+      <Ink d="M32 13 L42 24 L32 35" w={3.4} delay={0.1} />
+      <Ink d={line(28, 9, 20, 39, 619)} w={3} delay={0.2} />
+    </>
+  ),
+  // help calls: the call itself — video camera
+  video: () => (
+    <>
+      <Ink d={rect(4, 13, 28, 22, 620)} w={3.2} />
+      <Ink d="M32 20 L44 13 L44 35 L32 28" w={3} delay={0.1} />
+      <Ink d={circle(14, 21, 3, 3, 621)} w={2.4} delay={0.2} />
+    </>
+  ),
+  // help calls: what comes next — a signpost
+  'next-step': () => (
+    <>
+      <Ink d={line(14, 6, 14, 44, 622)} w={3.2} />
+      <Ink d="M14 10 L35 10 L42 16.5 L35 23 L14 23" w={3} delay={0.1} />
+      <Ink d={line(6, 44, 22, 44, 623)} w={3} delay={0.2} />
+      <path className="sk-ink sk-recheck" d="M20 16.5 L24 20 L31 13" pathLength={1} style={{ strokeWidth: 2.4, '--d': '0.3s' } as CSSProperties} />
+    </>
+  ),
+  // help calls risk: a leaked API key
+  key: () => (
+    <>
+      <Ink d={circle(14, 24, 8, 8, 624)} w={3.2} />
+      <Ink d={line(22, 24, 43, 24, 625)} w={3.2} delay={0.1} />
+      <Ink d={`${line(35, 24, 35, 31, 626)} ${line(41, 24, 41, 30, 627)}`} w={3} delay={0.2} />
+      <Ink d={circle(14, 24, 2.5, 2.5, 628)} w={2.4} delay={0.25} />
+    </>
+  ),
+  // help calls risk: work overwritten — an arrow turning back
+  undo: () => (
+    <>
+      <Ink d="M10 20 L30 20 C38 20 43 26 43 32 C43 38 38 42 31 42 L20 42" w={3.2} />
+      <Ink d="M17 12 L9 20 L17 28" w={3.2} delay={0.15} />
+    </>
+  ),
+  // help calls risk: traffic drop after a change — falling chart
+  'chart-down': () => (
+    <>
+      <Ink d="M6 6 L6 42 L44 42" w={3} />
+      <Ink d="M10 12 L19 20 L26 16 L38 32" w={3} delay={0.15} />
+      <Ink d="M31 32 L38 32 L38 25" w={2.8} delay={0.25} />
+    </>
+  ),
+  // help calls risk: an automation that runs twice — two envelopes
+  duplicate: () => (
+    <>
+      <Ink d={rect(4, 9, 26, 18, 629)} w={3} />
+      <Ink d="M5 10 L17 19 L29 10" w={2.4} delay={0.1} />
+      <Paper d={patch(17, 22, 26, 18, 630)} />
+      <Ink d={rect(17, 22, 26, 18, 631)} w={3} delay={0.15} />
+      <Ink d="M18 23 L30 32 L42 23" w={2.4} delay={0.25} />
+    </>
+  ),
+  // help calls risk: a ballooning AI bill — stacked coins
+  coins: () => (
+    <>
+      <Ink d={circle(20, 34, 13, 5, 632)} w={3} />
+      <Ink d="M7 34 L7 40 C7 46 33 46 33 40 L33 34" w={2.8} delay={0.1} />
+      <Ink d={circle(26, 20, 13, 5, 633)} w={3} delay={0.15} />
+      <Ink d="M13 20 L13 26 C13 31 39 31 39 26 L39 20" w={2.8} delay={0.2} />
+      <Ink d="M40 4 L40 13 M36 8 L40 4 L44 8" w={2.4} delay={0.3} />
+    </>
+  ),
+  // help calls risk: a fix that hides the problem — a bandage
+  bandage: () => (
+    <>
+      <g transform="rotate(-38 24 24)">
+        <Ink d={rect(5, 17, 38, 14, 634)} w={3} />
+        <Ink d={rect(18, 17, 12, 14, 635)} w={2.6} delay={0.1} />
+        <Ink d={`${circle(21.5, 21.5, 0.8, 0.8, 636)} ${circle(26.5, 26.5, 0.8, 0.8, 637)}`} w={2.2} delay={0.2} />
+      </g>
     </>
   ),
 };

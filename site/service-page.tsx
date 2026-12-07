@@ -107,10 +107,16 @@ export function ServicePageView({
               </p>
             ))}
             {section.areas ? (
-              <dl className="service-areas">
+              <dl
+                className={`service-areas${section.areas.some((area) => area.icon) ? ' service-areas--grid' : ''}`}
+                data-count={section.areas.length}
+              >
                 {section.areas.map((area) => (
                   <div key={area.title} className="service-areas__row">
-                    <dt className="service-areas__title">{area.title}</dt>
+                    <dt className="service-areas__title">
+                      {area.icon ? <BulletIcon name={area.icon} /> : null}
+                      <span>{area.title}</span>
+                    </dt>
                     <dd className="service-areas__text">{area.text}</dd>
                   </div>
                 ))}

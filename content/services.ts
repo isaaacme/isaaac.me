@@ -16,7 +16,7 @@ export type ServiceSection = {
   /** In-page anchor id. */
   id?: string;
   /** Work areas, rendered as a definition list. */
-  areas?: { title: string; text: string }[];
+  areas?: { title: string; text: string; icon?: BulletIconName }[];
   /** Priced session packages. */
   packages?: ServicePackage[];
   /** Renders the booking embed (TidyCal) with a contact fallback. */
@@ -220,6 +220,7 @@ export const SERVICES_HE: ServicePage[] = [
     sections: [
       {
         heading: 'נשמע מוכר?',
+        bulletIcons: ['bug', 'deploy-fail', 'transfer', 'search-drop', 'card', 'stack'],
         bullets: [
           'ה־AI כתב קוד, משהו נשבר, ואתם כבר שעתיים מבקשים ממנו לתקן את עצמו',
           'הפרויקט עובד אצלכם במחשב אבל לא עולה לאוויר: דיפלוי, דומיין או משתני סביבה',
@@ -236,18 +237,22 @@ export const SERVICES_HE: ServicePage[] = [
           {
             title: 'כלי AI וסוכנים',
             text: 'הגדרת ChatGPT ו־Claude לעבודה שלכם, Claude Code ו־Cursor, סוכנים, מודלים מקומיים, הנחיות ומסמכי הקשר.',
+            icon: 'prompt',
           },
           {
             title: 'Vibe Coding שנתקע',
             text: 'פרויקטים מ־Lovable, Bolt או Cursor שנשברו, Git ו־GitHub, משתני סביבה, דיפלוי ל־Vercel או Dokploy ודומיין.',
+            icon: 'code',
           },
           {
             title: 'אתרים',
             text: 'תקלות ב־WordPress, Webflow ו־Wix, מהירות, SEO טכני, Search Console, DNS ו־Cloudflare.',
+            icon: 'landing',
           },
           {
             title: 'אוטומציות',
             text: 'תהליכים ב־Make, Zapier ו־n8n, וחיבורים בין הכלים שהעסק כבר משתמש בהם.',
+            icon: 'repeatable',
           },
         ],
         link: { label: 'עשרה דברים שכל Vibe Coder צריך להכיר', href: '/posts/10-things-every-vibe-coder-should-know' },
@@ -267,6 +272,7 @@ export const SERVICES_HE: ServicePage[] = [
       {
         heading: 'איך שיחה נראית',
         diagram: 'screenshare',
+        bulletIcons: ['scheduling', 'video', 'next-step'],
         bullets: [
           'קובעים מועד ומספרים בכמה מילים מה קרה ומה כבר ניסיתם',
           'בשיחה אתם משתפים מסך, ואנחנו עובדים על הבעיה יחד, בכלים ובקבצים שלכם',
@@ -277,12 +283,12 @@ export const SERVICES_HE: ServicePage[] = [
         heading: 'מה יכול להשתבש כשממשיכים לבד',
         diagram: 'rescue',
         areas: [
-          { title: 'מפתח API שדלף', text: 'מפתח שנשאר בקוד או עלה ל־GitHub פתוח לכל מי שמוצא אותו, והחשבון מגיע אחר כך.' },
-          { title: 'עבודה שנדרסה', text: 'בלי Git, ניסיון תיקון אחד של ה־AI יכול למחוק שעות של עבודה בלי דרך חזרה.' },
-          { title: 'ירידה בגוגל אחרי שינוי', text: 'הפניות חסרות או דפים שנמחקו בעיצוב מחדש יכולים להעלים תנועה שנבנתה במשך שנים.' },
-          { title: 'אוטומציה שרצה פעמיים', text: 'טריגר כפול שולח ללקוחות אותו מייל פעמיים או יוצר רשומות כפולות במערכת.' },
-          { title: 'חשבון AI שמתנפח', text: 'סוכן שנתקע בלולאה, או מודל יקר מדי למשימה פשוטה, מעלים את העלות בלי שמרגישים.' },
-          { title: 'תיקון שמסתיר את הבעיה', text: 'ה־AI משתיק את השגיאה במקום לפתור אותה, והבעיה חוזרת כשהאתר כבר באוויר.' },
+          { title: 'מפתח API שדלף', text: 'מפתח שנשאר בקוד או עלה ל־GitHub פתוח לכל מי שמוצא אותו, והחשבון מגיע אחר כך.' , icon: 'key' },
+          { title: 'עבודה שנדרסה', text: 'בלי Git, ניסיון תיקון אחד של ה־AI יכול למחוק שעות של עבודה בלי דרך חזרה.' , icon: 'undo' },
+          { title: 'ירידה בגוגל אחרי שינוי', text: 'הפניות חסרות או דפים שנמחקו בעיצוב מחדש יכולים להעלים תנועה שנבנתה במשך שנים.' , icon: 'chart-down' },
+          { title: 'אוטומציה שרצה פעמיים', text: 'טריגר כפול שולח ללקוחות אותו מייל פעמיים או יוצר רשומות כפולות במערכת.' , icon: 'duplicate' },
+          { title: 'חשבון AI שמתנפח', text: 'סוכן שנתקע בלולאה, או מודל יקר מדי למשימה פשוטה, מעלים את העלות בלי שמרגישים.' , icon: 'coins' },
+          { title: 'תיקון שמסתיר את הבעיה', text: 'ה־AI משתיק את השגיאה במקום לפתור אותה, והבעיה חוזרת כשהאתר כבר באוויר.' , icon: 'bandage' },
         ],
         paragraphs: ['רוב הדברים האלה לא נראים כמו תקלה עד שכבר מאוחר. בשיחה לא רק מתקנים את מה שנשבר, אלא גם בודקים שהם לא מחכים מעבר לפינה.'],
         link: { label: 'כמה באמת עולה טוקן', href: '/posts/how-much-does-a-token-cost' },
@@ -511,6 +517,7 @@ export const SERVICES_EN: ServicePage[] = [
     sections: [
       {
         heading: 'Sound familiar?',
+        bulletIcons: ['bug', 'deploy-fail', 'transfer', 'search-drop', 'card', 'stack'],
         bullets: [
           'The AI wrote code, something broke, and you’ve spent two hours asking it to fix itself',
           'The project works on your machine but won’t go live: deploys, domains or environment variables',
@@ -527,18 +534,22 @@ export const SERVICES_EN: ServicePage[] = [
           {
             title: 'AI tools & agents',
             text: 'Setting up ChatGPT and Claude for your work, Claude Code and Cursor, agents, local models, prompts and context documents.',
+            icon: 'prompt',
           },
           {
             title: 'Vibe coding, unstuck',
             text: 'Lovable, Bolt or Cursor projects that broke, Git and GitHub, environment variables, deploys to Vercel or Dokploy, and domains.',
+            icon: 'code',
           },
           {
             title: 'Websites',
             text: 'WordPress, Webflow and Wix issues, speed, technical SEO, Search Console, DNS and Cloudflare.',
+            icon: 'landing',
           },
           {
             title: 'Automations',
             text: 'Workflows in Make, Zapier and n8n, and connections between the tools your business already uses.',
+            icon: 'repeatable',
           },
         ],
         link: { label: '10 things every vibe coder should know', href: '/posts/10-things-every-vibe-coder-should-know' },
@@ -558,6 +569,7 @@ export const SERVICES_EN: ServicePage[] = [
       {
         heading: 'How a call goes',
         diagram: 'screenshare',
+        bulletIcons: ['scheduling', 'video', 'next-step'],
         bullets: [
           'You book a time and tell me in a few words what happened and what you’ve already tried',
           'On the call you share your screen, and we work on the problem together, in your own tools and files',
@@ -568,12 +580,12 @@ export const SERVICES_EN: ServicePage[] = [
         heading: 'What can go wrong when you keep going alone',
         diagram: 'rescue',
         areas: [
-          { title: 'A leaked API key', text: 'A key left in the code or pushed to GitHub is open to anyone who finds it, and the bill comes later.' },
-          { title: 'Overwritten work', text: 'Without Git, one AI fix attempt can wipe out hours of work with no way back.' },
-          { title: 'A Google drop after a change', text: 'Missing redirects or pages deleted in a redesign can erase traffic that took years to build.' },
-          { title: 'An automation that runs twice', text: 'A double trigger sends customers the same email twice or creates duplicate records.' },
-          { title: 'A ballooning AI bill', text: 'An agent stuck in a loop, or a model too expensive for a simple task, drives costs up without you noticing.' },
-          { title: 'A fix that hides the problem', text: 'The AI silences the error instead of solving it, and the problem returns once the site is live.' },
+          { title: 'A leaked API key', text: 'A key left in the code or pushed to GitHub is open to anyone who finds it, and the bill comes later.' , icon: 'key' },
+          { title: 'Overwritten work', text: 'Without Git, one AI fix attempt can wipe out hours of work with no way back.' , icon: 'undo' },
+          { title: 'A Google drop after a change', text: 'Missing redirects or pages deleted in a redesign can erase traffic that took years to build.' , icon: 'chart-down' },
+          { title: 'An automation that runs twice', text: 'A double trigger sends customers the same email twice or creates duplicate records.' , icon: 'duplicate' },
+          { title: 'A ballooning AI bill', text: 'An agent stuck in a loop, or a model too expensive for a simple task, drives costs up without you noticing.' , icon: 'coins' },
+          { title: 'A fix that hides the problem', text: 'The AI silences the error instead of solving it, and the problem returns once the site is live.' , icon: 'bandage' },
         ],
         paragraphs: ['Most of these don’t look like a problem until it’s too late. On a call we don’t just fix what broke; we also check that none of them is waiting around the corner.'],
         link: { label: 'How much does a token actually cost', href: '/posts/how-much-does-a-token-cost' },
