@@ -125,9 +125,21 @@ The basic tools are documented in the [Pi Quickstart](https://pi.dev/docs/latest
 
 The official install is short:
 
+```
+npm install -g --ignore-scripts @earendil-works/pi-coding-agent
+```
+
 Then enter the folder you want to work in and run:
 
+```
+pi
+```
+
 To start without paying for a model, you can install [pi-free](https://pi.dev/packages/pi-free), an extension that adds free or freemium providers and models:
+
+```
+pi install npm:pi-free
+```
 
 **Important:** pi-free is a third-party extension, not part of Pi's core. Like any extension that gets permissions on your computer, check the source before installing. [The source code is on GitHub](https://github.com/apmantza/pi-free).
 
@@ -247,7 +259,17 @@ We'll test the local hardware, find an AI model that can run on it usefully, and
 
 ## Links and resources
 
-- Pi: official site
+- [Pi: official site](https://pi.dev/)
+- [Pi: Quickstart](https://pi.dev/docs/latest/quickstart)
+- [Pi: Custom Models](https://pi.dev/docs/latest/models)
+- [Pi: Extensions](https://pi.dev/docs/latest/extensions)
+- [pi-free: free model package](https://pi.dev/packages/pi-free)
+- [pi-free: source code](https://github.com/apmantza/pi-free)
+- [Model Context Protocol](https://modelcontextprotocol.io/)
+- [OpenRouter: Quickstart](https://openrouter.ai/docs/quickstart)
+- [OpenRouter: model list](https://openrouter.ai/models/)
+- [AI design field guide](/en/posts/ai-design-field-guide)
+- [Shared context for every coding agent](/en/posts/claude-code-multiplier)
 
 - Pi: Quickstart
 

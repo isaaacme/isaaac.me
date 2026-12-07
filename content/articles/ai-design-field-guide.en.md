@@ -72,7 +72,8 @@ Forbidden defaults
 
 `Design MD` is a structured design document in Markdown. It isn't a corporate brief, a vague mood board or a one-line prompt; it's a practical working document you can paste into an AI tool.
 
-## Design MD
+```markdown
+# Design MD
 
 ## Project
 What are we creating?
@@ -97,6 +98,7 @@ What should the AI avoid?
 
 ## Success criteria
 How will we know the design works?
+```
 
 ### Principle 1: Reference, not description
 

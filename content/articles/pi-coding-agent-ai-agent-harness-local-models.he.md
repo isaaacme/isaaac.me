@@ -125,9 +125,21 @@ ChatGPT, Claude ו־Codex נותנים Harnesses חזקים ונוחים, אבל
 
 ההתקנה הרשמית קצרה:
 
+```
+npm install -g --ignore-scripts @earendil-works/pi-coding-agent
+```
+
 אחר כך נכנסים לתיקייה שבה רוצים לעבוד ומריצים:
 
+```
+pi
+```
+
 כדי להתחיל בלי לשלם על מודל, אפשר להתקין את [pi-free](https://pi.dev/packages/pi-free), Extension שמוסיף ספקים ומודלים חינמיים או Freemium:
+
+```
+pi install npm:pi-free
+```
 
 **חשוב:** pi-free הוא Extension צד שלישי, לא חלק מליבת Pi. כמו כל Extension שמקבל הרשאות במחשב, כדאי לבדוק את המקור לפני התקנה. [קוד המקור זמין ב־GitHub](https://github.com/apmantza/pi-free).
 
@@ -247,24 +259,14 @@ OpenRouter מאפשר לגשת למודלים רבים דרך API אחד. זה �
 
 ## קישורים ומשאבים
 
-- Pi: האתר הרשמי
-
-- Pi: Quickstart
-
-- Pi: Custom Models
-
-- Pi: Extensions
-
-- pi-free: חבילת מודלים חינמיים
-
-- pi-free: קוד מקור
-
-- Model Context Protocol
-
-- OpenRouter: Quickstart
-
-- OpenRouter: רשימת המודלים
-
-- מדריך השטח לעיצוב עם AI
-
-- הקשר משותף לכל סוכן קוד
+- [Pi: האתר הרשמי](https://pi.dev/)
+- [Pi: Quickstart](https://pi.dev/docs/latest/quickstart)
+- [Pi: Custom Models](https://pi.dev/docs/latest/models)
+- [Pi: Extensions](https://pi.dev/docs/latest/extensions)
+- [pi-free: חבילת מודלים חינמיים](https://pi.dev/packages/pi-free)
+- [pi-free: קוד מקור](https://github.com/apmantza/pi-free)
+- [Model Context Protocol](https://modelcontextprotocol.io/)
+- [OpenRouter: Quickstart](https://openrouter.ai/docs/quickstart)
+- [OpenRouter: רשימת המודלים](https://openrouter.ai/models/)
+- [מדריך השטח לעיצוב עם AI](/posts/ai-design-field-guide)
+- [הקשר משותף לכל סוכן קוד](/posts/claude-code-multiplier)
