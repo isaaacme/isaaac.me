@@ -21,7 +21,7 @@ const RENAMED_POSTS: Record<string, string> = {
 const postRedirects = SOURCE_LOCALES.flatMap((loc) => {
   const t = targetPrefix(loc);
   return [
-    // Renamed slugs must precede the /resources/:path* catch-all.
+    // Renamed slugs must precede the extensionless /resources article catch-all.
     ...Object.entries(RENAMED_POSTS).map(([oldSlug, newSlug]) => ({
       source: `${loc}/resources/${oldSlug}`,
       destination: `${t}/posts/${newSlug}`,
@@ -35,11 +35,11 @@ const postRedirects = SOURCE_LOCALES.flatMap((loc) => {
     // /es keeps one real Spanish article at its legacy URL; the rest redirects.
     ...(loc === '/es'
       ? [{
-          source: `${loc}/resources/:path((?!vibe-coding-visual-website-builders$).+)`,
+          source: `${loc}/resources/:path((?!vibe-coding-visual-website-builders$)(?!.*\\.).+)`,
           destination: `${t}/posts/:path*`,
           permanent: true,
         }]
-      : [{ source: `${loc}/resources/:path*`, destination: `${t}/posts/:path*`, permanent: true }]),
+      : [{ source: `${loc}/resources/:path((?!.*\\.).+)`, destination: `${t}/posts/:path*`, permanent: true }]),
     { source: `${loc}/ai/resources`, destination: `${t}/posts`, permanent: true },
   ];
 });
