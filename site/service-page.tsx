@@ -6,6 +6,7 @@ import { BulletIcon, ServiceDiagram } from './service-diagrams';
 import { Spot } from './spots';
 import { TidyCalEmbed } from './tidycal-embed';
 import { TIDYCAL_PATH } from '@/lib/booking';
+import { TOOL_LOGOS } from '@/content/tool-logos';
 import type { Copy } from '@/content/copy';
 import type { Locale } from '@/lib/locale';
 
@@ -114,6 +115,18 @@ export function ServicePageView({
                   </div>
                 ))}
               </dl>
+            ) : null}
+            {section.logos ? (
+              <ul className="tool-logos" aria-label={locale === 'he' ? 'חלק מהכלים שאני עובד איתם' : 'Some of the tools I work in'}>
+                {TOOL_LOGOS.map((logo) => (
+                  <li key={logo.slug} className="tool-logos__item">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d={logo.path} />
+                    </svg>
+                    <span className="tool-logos__name">{logo.title}</span>
+                  </li>
+                ))}
+              </ul>
             ) : null}
             {section.packages ? (
               <ul className="service-packages">

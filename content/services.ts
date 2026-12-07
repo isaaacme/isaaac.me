@@ -21,6 +21,8 @@ export type ServiceSection = {
   packages?: ServicePackage[];
   /** Renders the booking embed (TidyCal) with a contact fallback. */
   booking?: { fallback: string; fallbackCta: string };
+  /** Renders the tool logo strip after the section body. */
+  logos?: boolean;
   /** Question/answer pairs, also emitted as FAQPage JSON-LD. */
   faqs?: [string, string][];
 };
@@ -249,6 +251,41 @@ export const SERVICES_HE: ServicePage[] = [
           },
         ],
         link: { label: 'עשרה דברים שכל Vibe Coder צריך להכיר', href: '/posts/10-things-every-vibe-coder-should-know' },
+        logos: true,
+      },
+      {
+        heading: 'דוגמאות לשיחות',
+        cards: [
+          { icon: 'digital', title: 'אפליקציה מ־Lovable שלא עולה לאוויר', text: 'הבנייה הסתיימה, אבל הדיפלוי נכשל. עוברים יחד על הלוגים, מסדרים משתני סביבה ומחברים דומיין.' },
+          { icon: 'prompt', title: 'Claude Code שמסתובב במעגלים', text: 'הסוכן מתקן ושובר שוב ושוב. בונים יחד AGENTS.md וסדר עבודה שמחזירים לו את ההקשר.' },
+          { icon: 'landing', title: 'האתר נעלם מגוגל', text: 'בודקים ב־Search Console מה קרה: הפניות, robots, canonical או דפים שנמחקו, ומתקנים.' },
+          { icon: 'transfer', title: 'טופס שלא מגיע ל־CRM', text: 'האוטומציה ב־Make או Zapier נשברה בשקט. מוצאים איפה הנתונים נעצרים ומחזירים את הזרימה.' },
+          { icon: 'choose-tool', title: 'מודל מקומי במקום מנוי', text: 'מתקינים Ollama, בוחרים מודל שמתאים למחשב ומחברים אותו לכלים שאתם עובדים איתם.' },
+          { icon: 'repeatable', title: 'סטאק לפרויקט חדש', text: 'לפני שמתחילים לבנות, בוחרים יחד כלים, אחסון ודרך עבודה שלא יחייבו להתחיל מחדש בעוד חודש.' },
+        ],
+      },
+      {
+        heading: 'איך שיחה נראית',
+        diagram: 'screenshare',
+        bullets: [
+          'קובעים מועד ומספרים בכמה מילים מה קרה ומה כבר ניסיתם',
+          'בשיחה אתם משתפים מסך, ואנחנו עובדים על הבעיה יחד, בכלים ובקבצים שלכם',
+          'בסוף יודעים מה תוקן, למה זה קרה ומה הצעד הבא',
+        ],
+      },
+      {
+        heading: 'מה יכול להשתבש כשממשיכים לבד',
+        diagram: 'rescue',
+        areas: [
+          { title: 'מפתח API שדלף', text: 'מפתח שנשאר בקוד או עלה ל־GitHub פתוח לכל מי שמוצא אותו, והחשבון מגיע אחר כך.' },
+          { title: 'עבודה שנדרסה', text: 'בלי Git, ניסיון תיקון אחד של ה־AI יכול למחוק שעות של עבודה בלי דרך חזרה.' },
+          { title: 'ירידה בגוגל אחרי שינוי', text: 'הפניות חסרות או דפים שנמחקו בעיצוב מחדש יכולים להעלים תנועה שנבנתה במשך שנים.' },
+          { title: 'אוטומציה שרצה פעמיים', text: 'טריגר כפול שולח ללקוחות אותו מייל פעמיים או יוצר רשומות כפולות במערכת.' },
+          { title: 'חשבון AI שמתנפח', text: 'סוכן שנתקע בלולאה, או מודל יקר מדי למשימה פשוטה, מעלים את העלות בלי שמרגישים.' },
+          { title: 'תיקון שמסתיר את הבעיה', text: 'ה־AI משתיק את השגיאה במקום לפתור אותה, והבעיה חוזרת כשהאתר כבר באוויר.' },
+        ],
+        paragraphs: ['רוב הדברים האלה לא נראים כמו תקלה עד שכבר מאוחר. בשיחה לא רק מתקנים את מה שנשבר, אלא גם בודקים שהם לא מחכים מעבר לפינה.'],
+        link: { label: 'כמה באמת עולה טוקן', href: '/posts/how-much-does-a-token-cost' },
       },
       {
         id: 'pricing',
@@ -505,6 +542,41 @@ export const SERVICES_EN: ServicePage[] = [
           },
         ],
         link: { label: '10 things every vibe coder should know', href: '/posts/10-things-every-vibe-coder-should-know' },
+        logos: true,
+      },
+      {
+        heading: 'What a call can look like',
+        cards: [
+          { icon: 'digital', title: 'A Lovable app that won’t go live', text: 'The build is done, but the deploy fails. We read the logs together, fix the environment variables and connect the domain.' },
+          { icon: 'prompt', title: 'Claude Code going in circles', text: 'The agent fixes one thing and breaks another. We set up an AGENTS.md and a working order that give it its context back.' },
+          { icon: 'landing', title: 'The site dropped out of Google', text: 'We check Search Console for what happened: redirects, robots, canonicals or deleted pages, and fix it.' },
+          { icon: 'transfer', title: 'A form that never reaches the CRM', text: 'The Make or Zapier automation broke silently. We find where the data stops and get it flowing again.' },
+          { icon: 'choose-tool', title: 'A local model instead of a subscription', text: 'We install Ollama, pick a model that fits your machine and connect it to the tools you work with.' },
+          { icon: 'repeatable', title: 'A stack for a new project', text: 'Before you start building, we choose the tools, hosting and workflow so you won’t have to start over a month from now.' },
+        ],
+      },
+      {
+        heading: 'How a call goes',
+        diagram: 'screenshare',
+        bullets: [
+          'You book a time and tell me in a few words what happened and what you’ve already tried',
+          'On the call you share your screen, and we work on the problem together, in your own tools and files',
+          'By the end you know what was fixed, why it happened, and what comes next',
+        ],
+      },
+      {
+        heading: 'What can go wrong when you keep going alone',
+        diagram: 'rescue',
+        areas: [
+          { title: 'A leaked API key', text: 'A key left in the code or pushed to GitHub is open to anyone who finds it, and the bill comes later.' },
+          { title: 'Overwritten work', text: 'Without Git, one AI fix attempt can wipe out hours of work with no way back.' },
+          { title: 'A Google drop after a change', text: 'Missing redirects or pages deleted in a redesign can erase traffic that took years to build.' },
+          { title: 'An automation that runs twice', text: 'A double trigger sends customers the same email twice or creates duplicate records.' },
+          { title: 'A ballooning AI bill', text: 'An agent stuck in a loop, or a model too expensive for a simple task, drives costs up without you noticing.' },
+          { title: 'A fix that hides the problem', text: 'The AI silences the error instead of solving it, and the problem returns once the site is live.' },
+        ],
+        paragraphs: ['Most of these don’t look like a problem until it’s too late. On a call we don’t just fix what broke; we also check that none of them is waiting around the corner.'],
+        link: { label: 'How much does a token actually cost', href: '/posts/how-much-does-a-token-cost' },
       },
       {
         id: 'pricing',

@@ -10,7 +10,7 @@ function Paper({ d }: { d: string }) {
   return <path className="sk-paper" d={d} />;
 }
 
-export type ServiceDiagramName = 'machine' | 'loop' | 'process' | 'dialogue' | 'cycle';
+export type ServiceDiagramName = 'machine' | 'loop' | 'process' | 'dialogue' | 'cycle' | 'screenshare' | 'rescue';
 export type BulletIconName =
   | 'storefront' | 'portfolio' | 'landing' | 'shop' | 'redesign'
   | 'form-collect' | 'documents' | 'tracking' | 'transfer' | 'reminder'
@@ -225,12 +225,80 @@ function CycleScene() {
   );
 }
 
+// -- Help calls: your broken screen, a live call, the same screen fixed.
+function ScreenshareScene() {
+  return (
+    <>
+      {/* your screen: something broke */}
+      <Paper d={patch(40, 56, 176, 114, 501)} />
+      <Ink d={rect(40, 56, 176, 114, 502)} w={4.5} />
+      <Ink d={line(40, 80, 216, 80, 503)} w={3.4} delay={0.1} />
+      <Ink d={`${circle(53, 68, 3.4, 3.4, 504)} ${circle(65, 68, 3.4, 3.4, 505)}`} w={2.6} delay={0.15} />
+      <Ink d={`${squiggle(58, 104, 4, 8, 506)} ${line(58, 132, 142, 132, 507)}`} w={2.8} delay={0.2} />
+      <Wash d={blob(178, 122, 24, 22, 508)} delay={0.3} />
+      <Ink d={`${line(167, 111, 189, 133, 509)} ${line(189, 111, 167, 133, 510)}`} w={4.2} delay={0.35} />
+      <Ink d={line(20, 186, 236, 186, 511)} w={4.5} delay={0.1} />
+      <Ink d="M30 170 L20 186 M226 170 L236 186" w={3.6} delay={0.15} />
+      {/* the call: talk goes both ways, a face in the middle */}
+      <Ink d="M248 112 C290 88 350 88 392 112" w={4} delay={0.45} className="sk-dash" />
+      <Ink d={arrowHead(394, 113, 28, 12, 512)} w={3.6} delay={0.6} />
+      <Ink d="M392 150 C350 174 290 174 248 150" w={4} delay={0.55} className="sk-dash" />
+      <Ink d={arrowHead(246, 149, 208, 12, 513)} w={3.6} delay={0.7} />
+      <g className="sk-pop sk-pop--a">
+        <Ink d={circle(320, 131, 20, 20, 514)} w={3.8} delay={0.6} />
+        <Ink d={`${circle(313, 126, 1.6, 1.6, 515)} ${circle(327, 126, 1.6, 1.6, 516)}`} w={2.6} delay={0.7} />
+        <Ink d="M311 136 C316 143 324 143 329 136" w={3} delay={0.75} />
+      </g>
+      {/* the same screen, working */}
+      <Wash d={patch(424, 58, 176, 112, 517)} delay={0.9} />
+      <Paper d={patch(424, 56, 176, 114, 518)} />
+      <Ink d={rect(424, 56, 176, 114, 519)} w={4.5} delay={0.85} />
+      <Ink d={line(424, 80, 600, 80, 520)} w={3.4} delay={0.9} />
+      <Ink d={`${circle(437, 68, 3.4, 3.4, 521)} ${circle(449, 68, 3.4, 3.4, 522)}`} w={2.6} delay={0.95} />
+      <Ink d={`${line(442, 104, 520, 104, 523)} ${line(442, 132, 534, 132, 524)}`} w={2.8} delay={1} />
+      <path className="sk-ink sk-recheck" d="M552 118 L562 129 L582 104" pathLength={1} style={{ strokeWidth: 4.4, '--d': '1.15s' } as CSSProperties} />
+      <Ink d="M500 140 L500 162 L506 156 L510 165 L514 163 L510 154 L518 154 Z" w={2.8} delay={1.1} />
+      <Ink d={line(404, 186, 620, 186, 525)} w={4.5} delay={0.85} />
+      <Ink d="M414 170 L404 186 M610 170 L620 186" w={3.6} delay={0.9} />
+    </>
+  );
+}
+
+// -- Help calls: what goes wrong alone — a warning, a tangle, then plugged back in.
+function RescueScene() {
+  return (
+    <>
+      {/* the warning */}
+      <Wash d={blob(104, 128, 58, 50, 531)} />
+      <Ink d="M104 54 C126 92 146 128 166 166 C124 168 82 168 42 166 C62 128 82 92 104 54" w={4.5} />
+      <Ink d={line(104, 92, 104, 132, 532)} w={5} delay={0.15} />
+      <Ink d={circle(104, 150, 3.4, 3.4, 533)} w={4} delay={0.2} />
+      {/* the tangle */}
+      <Ink d="M178 140 C206 86 244 196 268 132 C288 76 322 204 348 130 C362 92 384 104 400 130" w={4.2} delay={0.35} />
+      <Ink d="M226 118 C240 104 258 112 252 128 C246 142 226 138 230 124" w={3} delay={0.5} />
+      {/* plug meets socket */}
+      <Ink d={rect(400, 108, 46, 44, 534)} w={4.5} delay={0.6} />
+      <Ink d={`${line(446, 120, 470, 120, 535)} ${line(446, 140, 470, 140, 536)}`} w={4} delay={0.7} />
+      <Wash d={patch(470, 92, 66, 76, 537)} delay={0.8} />
+      <Paper d={patch(470, 92, 66, 76, 538)} />
+      <Ink d={rect(470, 92, 66, 76, 539)} w={4.5} delay={0.75} />
+      <Ink d={line(536, 130, 572, 130, 540)} w={4} delay={0.9} className="sk-dash" />
+      <g className="sk-pop sk-pop--a">
+        <Ink d={circle(598, 130, 22, 22, 541)} w={4} delay={1} />
+      </g>
+      <path className="sk-ink sk-recheck" d="M587 130 L595 139 L610 120" pathLength={1} style={{ strokeWidth: 4.2, '--d': '1.15s' } as CSSProperties} />
+    </>
+  );
+}
+
 const SCENES: Record<ServiceDiagramName, () => React.ReactElement> = {
   machine: MachineScene,
   loop: LoopScene,
   process: ProcessScene,
   dialogue: DialogueScene,
   cycle: CycleScene,
+  screenshare: ScreenshareScene,
+  rescue: RescueScene,
 };
 
 export function ServiceDiagram({ name, className = '' }: { name: ServiceDiagramName; className?: string }) {
