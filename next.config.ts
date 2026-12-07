@@ -126,8 +126,8 @@ const LEGACY_SERVICE_MAP: [string, string][] = [
   ['/services/פיתוח-אתרי-אינטרנט', '/services/websites'],
   ['/services/אוטומציות-ואינטגרציות', '/services/automation'],
   ['/services/ai-mentoring', '/services/ai-training'],
-  ['/services/seo', '/contact'],
-  ['/services/technical-seo', '/contact'],
+  ['/services/seo', '/posts/technical-seo-guide'],
+  ['/services/technical-seo', '/posts/technical-seo-guide'],
 ];
 
 const serviceRedirects = SOURCE_LOCALES.flatMap((loc) => {
