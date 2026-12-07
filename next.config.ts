@@ -52,6 +52,7 @@ const PAGE_MAP: [string, string][] = [
   ['/ai/workshops', '/contact'],
   ['/ai-app-launch', '/contact'],
   ['/lets-talk', '/contact'],
+  ['/schedule', '/contact'],
   ['/services', '/contact'],
   ['/services/:path*', '/contact'],
   ['/locations', '/'],
@@ -77,6 +78,46 @@ const articlesRedirects = ['', '/en'].flatMap((loc) => [
   { source: `${loc}/articles/:path*`, destination: `${loc}/posts/:path*`, permanent: true },
 ]);
 
+// Old /blog/ posts were dropped in the rebuild; land on the posts index.
+const blogRedirects = SOURCE_LOCALES.flatMap((loc) => {
+  const t = targetPrefix(loc);
+  return [
+    { source: `${loc}/blog`, destination: `${t}/posts`, permanent: true },
+    { source: `${loc}/blog/:path*`, destination: `${t}/posts`, permanent: true },
+  ];
+});
+
+// Pre-rebuild project URL formats.
+const projectRedirects = SOURCE_LOCALES.flatMap((loc) => {
+  const t = targetPrefix(loc);
+  return [
+    { source: `${loc}/project/:path*`, destination: `${t}/projects/:path*`, permanent: true },
+    { source: `${loc}/myprojects/:path*`, destination: `${t}/projects/:path*`, permanent: true },
+    // paz-interactive was dropped in the rebuild.
+    { source: `${loc}/projects/paz-interactive`, destination: `${t}/projects`, permanent: true },
+  ];
+});
+
+// Retired sections with no direct equivalent.
+const miscRedirects = SOURCE_LOCALES.flatMap((loc) => {
+  const t = targetPrefix(loc);
+  return [
+    { source: `${loc}/education/ai-field-guide`, destination: `${t}/posts/ai-design-field-guide`, permanent: true },
+    { source: `${loc}/education/:path*`, destination: `${t}/posts`, permanent: true },
+    { source: `${loc}/education`, destination: `${t}/posts`, permanent: true },
+    { source: `${loc}/local-model`, destination: `${t}/posts`, permanent: true },
+  ];
+});
+
+// Dead locale prefixes (he/ru/fr/es) on URLs that otherwise exist today:
+// strip the prefix and let the canonical URL answer. Must run LAST — the
+// specific legacy rules above win first.
+const DEAD_LOCALES = ['/he', '/ru', '/fr', '/es'];
+const localeStripRedirects = DEAD_LOCALES.flatMap((loc) => [
+  { source: loc, destination: '/', permanent: true },
+  { source: `${loc}/:path*`, destination: '/:path*', permanent: true },
+]);
+
 // Thin experimental pages retired with the rebuild — 410 via rewrite to /gone.
 const GONE_SEGMENTS = ['/greenhouse', '/adventure', '/adventures'];
 
@@ -96,7 +137,7 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    return [...postRedirects, ...pageRedirects, ...articlesRedirects];
+    return [...postRedirects, ...pageRedirects, ...articlesRedirects, ...blogRedirects, ...projectRedirects, ...miscRedirects, ...localeStripRedirects];
   },
   async rewrites() {
     const gone = SOURCE_LOCALES.flatMap((loc) =>
