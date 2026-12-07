@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { getServices, servicePath, type ServicePage } from '@/content/services';
 import { localePath } from '@/lib/locale';
 import { ContactModal } from './contact-modal';
+import { BulletIcon, ServiceDiagram } from './service-diagrams';
 import { Spot } from './spots';
 import type { Copy } from '@/content/copy';
 import type { Locale } from '@/lib/locale';
@@ -38,27 +39,37 @@ export function ServicePageView({
       </header>
 
       {service.sections.map((section) => (
-        <section key={section.heading} className="service-page__section" data-reveal>
-          <h2 className="service-page__h2">{section.heading}</h2>
-          {section.bullets ? (
-            <ul className="service-page__bullets">
-              {section.bullets.map((bullet) => (
-                <li key={bullet}>{bullet}</li>
-              ))}
-            </ul>
-          ) : null}
-          {section.paragraphs?.map((paragraph) => (
-            <p key={paragraph.slice(0, 24)} className="service-page__p">
-              {paragraph}
-            </p>
-          ))}
-          {section.link ? (
-            <p className="service-page__p">
-              <Link className="service-page__inline-link" href={localePath(locale, section.link.href)}>
-                {section.link.label} {locale === 'he' ? '←' : '→'}
-              </Link>
-            </p>
-          ) : null}
+        <section
+          key={section.heading}
+          className={`service-page__section${section.diagram ? ' service-page__section--visual' : ''}`}
+          data-reveal
+        >
+          <div className="service-page__section-body">
+            <h2 className="service-page__h2">{section.heading}</h2>
+            {section.bullets ? (
+              <ul className="service-page__bullets">
+                {section.bullets.map((bullet, index) => (
+                  <li key={bullet}>
+                    {section.bulletIcons?.[index] ? <BulletIcon name={section.bulletIcons[index]} /> : null}
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            {section.paragraphs?.map((paragraph) => (
+              <p key={paragraph.slice(0, 24)} className="service-page__p">
+                {paragraph}
+              </p>
+            ))}
+            {section.link ? (
+              <p className="service-page__p">
+                <Link className="service-page__inline-link" href={localePath(locale, section.link.href)}>
+                  {section.link.label} {locale === 'he' ? '←' : '→'}
+                </Link>
+              </p>
+            ) : null}
+          </div>
+          {section.diagram ? <ServiceDiagram name={section.diagram} className="service-page__diagram" /> : null}
         </section>
       ))}
 

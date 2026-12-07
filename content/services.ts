@@ -1,4 +1,5 @@
 import type { SpotName } from '@/site/spots';
+import type { BulletIconName, ServiceDiagramName } from '@/site/service-diagrams';
 
 export type ServiceSection = {
   heading: string;
@@ -6,6 +7,10 @@ export type ServiceSection = {
   paragraphs?: string[];
   /** Optional inline link rendered after the paragraphs. */
   link?: { label: string; href: string };
+  /** Hand-drawn diagram scene rendered beside the section. */
+  diagram?: ServiceDiagramName;
+  /** Per-bullet sketch icons, aligned with `bullets` by index. */
+  bulletIcons?: BulletIconName[];
 };
 
 export type ServicePage = {
@@ -40,6 +45,7 @@ export const SERVICES_HE: ServicePage[] = [
     sections: [
       {
         heading: 'מה אפשר לבנות יחד?',
+        bulletIcons: ['storefront', 'portfolio', 'landing', 'shop', 'redesign'],
         bullets: [
           'אתר תדמית לעסק או לשירות',
           'תיק עבודות',
@@ -53,6 +59,7 @@ export const SERVICES_HE: ServicePage[] = [
       },
       {
         heading: 'איך מתקדמים?',
+        diagram: 'process',
         paragraphs: [
           'משוחחים על העסק ועל הצורך, מגדירים היקף עבודה ומתקדמים דרך עיצוב ופיתוח, עם נקודות ברורות למשוב ולאישור.',
         ],
@@ -80,6 +87,7 @@ export const SERVICES_HE: ServicePage[] = [
     sections: [
       {
         heading: 'איפה אוטומציה יכולה לעזור?',
+        diagram: 'machine',
         bullets: [
           'איסוף וסידור מידע מטפסים',
           'הכנת מסמכים ודוחות',
@@ -93,6 +101,7 @@ export const SERVICES_HE: ServicePage[] = [
       },
       {
         heading: 'מתחילים מתהליך אחד',
+        diagram: 'loop',
         paragraphs: [
           'ממפים את השלבים הקיימים, בוחרים נקודת התחלה ומגדירים איך נדע שהפתרון מועיל. לפעמים נדרשת אוטומציה, לפעמים כלי קטן ולפעמים שינוי פשוט בדרך העבודה.',
         ],
@@ -119,6 +128,7 @@ export const SERVICES_HE: ServicePage[] = [
     sections: [
       {
         heading: 'על מה אפשר לעבוד יחד?',
+        diagram: 'dialogue',
         bullets: [
           'בחירת כלי מתאים למשימה',
           'ניסוח הנחיות ומתן הקשר שימושי',
@@ -129,6 +139,7 @@ export const SERVICES_HE: ServicePage[] = [
       },
       {
         heading: 'עובדים על משימה אמיתית',
+        diagram: 'cycle',
         paragraphs: [
           'בוחרים משימה מתוך העבודה שלכם, מתרגלים אותה יחד ובונים דרך עבודה שתוכלו להמשיך איתה בעצמכם.',
           'בדרך לומדים גם לזהות טעויות, לבדוק תוצרים ולהחליט איזה מידע מתאים לשתף עם הכלים.',
@@ -161,6 +172,7 @@ export const SERVICES_EN: ServicePage[] = [
     sections: [
       {
         heading: 'What can we build together?',
+        bulletIcons: ['storefront', 'portfolio', 'landing', 'shop', 'redesign'],
         bullets: [
           'A business or service website',
           'A portfolio',
@@ -174,6 +186,7 @@ export const SERVICES_EN: ServicePage[] = [
       },
       {
         heading: 'How do we move forward?',
+        diagram: 'process',
         paragraphs: [
           'We talk about the business and the need, define a scope of work, and move through design and development with clear points for feedback and approval.',
         ],
@@ -201,6 +214,7 @@ export const SERVICES_EN: ServicePage[] = [
     sections: [
       {
         heading: 'Where can automation help?',
+        diagram: 'machine',
         bullets: [
           'Collecting and organizing information from forms',
           'Preparing documents and reports',
@@ -214,6 +228,7 @@ export const SERVICES_EN: ServicePage[] = [
       },
       {
         heading: 'Start with one process',
+        diagram: 'loop',
         paragraphs: [
           "We map the current steps, choose a starting point, and define how we'll know the solution helps. Sometimes that takes automation, sometimes a small tool, and sometimes a simple change in how work is done.",
         ],
@@ -240,6 +255,7 @@ export const SERVICES_EN: ServicePage[] = [
     sections: [
       {
         heading: 'What can we work on together?',
+        diagram: 'dialogue',
         bullets: [
           'Choosing the right tool for the task',
           'Writing instructions and giving useful context',
@@ -250,6 +266,7 @@ export const SERVICES_EN: ServicePage[] = [
       },
       {
         heading: 'We work on a real task',
+        diagram: 'cycle',
         paragraphs: [
           'We choose a task from your work, practice it together, and build a way of working you can continue on your own.',
           'Along the way you also learn to spot mistakes, check outputs, and decide what information is appropriate to share with the tools.',

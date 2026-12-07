@@ -3681,3 +3681,94 @@ a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
   padding-inline-start: 14px;
   font-size: 0.94em;
 }
+
+/* service-page hand-drawn diagrams: wide strips span the full column
+   below the section text — the horizontal narratives need the room */
+.service-page__section--visual {
+  display: block;
+}
+.service-page__diagram {
+  display: block;
+  margin-top: 28px;
+}
+.service-diagram {
+  display: block;
+  border-radius: 18px;
+  background: var(--paper);
+  border: 1px solid var(--line-light);
+}
+.service-diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+[dir='rtl'] .service-diagram svg {
+  transform: scaleX(-1);
+}
+.service-diagram :is(.sk-pop, .sk-float, .sk-bob, .sk-drift, .sk-sway, .sk-spin-slow) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .isa-fx .service-diagram .sk-ink {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  .isa-fx .service-diagram .sk-wash {
+    opacity: 0;
+  }
+  .service-diagram.rv-in .sk-ink {
+    animation: sk-draw 0.8s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--rvd, 0s) + 0.15s + var(--d, 0s)) both;
+  }
+  .service-diagram.rv-in .sk-wash {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sk-bloom 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--rvd, 0s) + 0.15s + var(--d, 0s)) both;
+  }
+  .service-diagram.rv-in .sk-recheck {
+    animation: sk-draw 0.8s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--rvd, 0s) + 0.15s + var(--d, 0s)) both, sk-check 5s ease-in-out 2.4s infinite;
+  }
+  .service-diagram.rv-in .sk-pop--a { animation: sk-pop 4s ease-in-out 1.6s infinite; }
+  .service-diagram.rv-in .sk-bob { animation: sk-float 4s ease-in-out 1.4s infinite; }
+  .service-diagram.rv-in .sk-spin-slow { animation: sk-spin 16s linear 1.8s infinite; }
+  .service-diagram.rv-in .sk-spin-slow--rev { animation-direction: reverse; }
+}
+
+/* bullet sketch icons */
+.service-page__bullets li:has(.service-bullet-icon) {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-inline-start: 0;
+}
+.service-page__bullets li:has(.service-bullet-icon)::before {
+  content: none;
+}
+.service-bullet-icon {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  display: block;
+}
+.service-bullet-icon svg {
+  width: 100%;
+  height: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .isa-fx .service-bullet-icon .sk-ink {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  .rv-in .service-bullet-icon .sk-ink {
+    animation: sk-draw 0.7s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--rvd, 0s) + 0.2s + var(--d, 0s)) both;
+  }
+}
+
+
+
+/* document preset keeps its text-only character */
+:root[data-preset='document'] body .service-diagram,
+:root[data-preset='document'] body .service-bullet-icon {
+  display: none;
+}
