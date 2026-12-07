@@ -1,12 +1,15 @@
 'use client';
 
-import { useState, type SyntheticEvent } from 'react';
+import { useEffect, useRef, useState, type SyntheticEvent } from 'react';
 import Link from 'next/link';
 import type { Copy } from '@/content/copy';
 import { localePath, type Locale } from '@/lib/locale';
 import { trackEvent } from '@/lib/analytics';
 
 type Status = 'idle' | 'sending' | 'success' | 'error';
+
+const DRAFT_KEY = 'isaaac-contact-draft';
+const DRAFT_FIELDS = ['name', 'email', 'phone', 'message'] as const;
 
 const field = (data: FormData, name: string) => {
   const v = data.get(name);
@@ -16,7 +19,59 @@ const field = (data: FormData, name: string) => {
 export function ContactForm({ locale, copy }: { locale: Locale; copy: Copy }) {
   const [status, setStatus] = useState<Status>('idle');
   const [error, setError] = useState('');
+  const lastHelpRef = useRef('');
+  const formRef = useRef<HTMLFormElement>(null);
   const f = copy.extra.form;
+
+  // Restore an unfinished draft once on mount. Inputs stay uncontrolled,
+  // so values are written directly — no hydration mismatch.
+  useEffect(() => {
+    const form = formRef.current;
+    if (!form) return;
+    try {
+      const raw = sessionStorage.getItem(DRAFT_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw) as Record<string, string>;
+      for (const key of DRAFT_FIELDS) {
+        const el = form.elements.namedItem(key);
+        if ((el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) && parsed[key]) {
+          el.value = parsed[key];
+        }
+      }
+      if (parsed.help) {
+        for (const radio of form.querySelectorAll<HTMLInputElement>('input[name="help"]')) {
+          if (radio.value === parsed.help) {
+            radio.checked = true;
+            lastHelpRef.current = parsed.help;
+          }
+        }
+      }
+    } catch {
+      // Storage unavailable or corrupt — the form works fine without it.
+    }
+  }, []);
+
+  // Reads everything from the DOM (radios included), so it never depends
+  // on React state timing. Chip clicks call it after the checked state settles.
+  const saveDraft = () => {
+    const form = formRef.current;
+    if (!form) return;
+    try {
+      const data = new FormData(form);
+      const draft: Record<string, string> = {};
+      let empty = true;
+      for (const key of DRAFT_FIELDS) {
+        draft[key] = field(data, key);
+        if (draft[key].trim()) empty = false;
+      }
+      draft.help = field(data, 'help');
+      if (draft.help) empty = false;
+      if (empty) sessionStorage.removeItem(DRAFT_KEY);
+      else sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+    } catch {
+      // Best-effort only.
+    }
+  };
 
   const handleSubmit = async (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -43,12 +98,30 @@ export function ContactForm({ locale, copy }: { locale: Locale; copy: Copy }) {
       });
 
       if (!response.ok) {
+        let code = '';
+        try {
+          code = ((await response.json()) as { error?: string })?.error ?? '';
+        } catch {
+          // Non-JSON error response — fall through to the generic message.
+        }
         setStatus('error');
-        setError(response.status === 422 ? f.emailInvalid : f.error);
+        setError(
+          code === 'invalid_phone'
+            ? f.phoneInvalid
+            : response.status === 422
+              ? f.emailInvalid
+              : f.error,
+        );
         return;
       }
 
+      try {
+        sessionStorage.removeItem(DRAFT_KEY);
+      } catch {
+        // Best-effort only.
+      }
       form.reset();
+      lastHelpRef.current = '';
       trackEvent('generate_lead', { kind: 'full', locale });
       setStatus('success');
     } catch {
@@ -67,40 +140,61 @@ export function ContactForm({ locale, copy }: { locale: Locale; copy: Copy }) {
   }
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit} aria-label={copy.contact.formAria}>
+    <form
+      ref={formRef}
+      className="contact-form"
+      onSubmit={handleSubmit}
+      onChange={() => saveDraft()}
+      aria-label={copy.contact.formAria}
+    >
+      <fieldset className="contact-form__topics">
+        <legend>{f.help}</legend>
+        <div className="contact-form__chips">
+          {f.helpOptions.map((option) => (
+            <label className="contact-chip" key={option}>
+              <input
+                type="radio"
+                name="help"
+                value={option}
+                onClick={(event) => {
+                  if (lastHelpRef.current === option) {
+                    event.currentTarget.checked = false;
+                    lastHelpRef.current = '';
+                  } else {
+                    lastHelpRef.current = option;
+                  }
+                  saveDraft();
+                }}
+              />
+              <span>{option}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
       <div className="contact-form__grid">
         <div className="contact-form__details">
           <label className="contact-field">
             <span>{f.name}</span>
-            <input name="name" autoComplete="name" required />
+            <input name="name" autoComplete="name" enterKeyHint="next" required />
           </label>
 
           <label className="contact-field">
             <span>{f.email}</span>
-            <input name="email" type="email" autoComplete="email" required />
+            <input name="email" type="email" autoComplete="email" enterKeyHint="next" required />
           </label>
 
           <label className="contact-field">
             <span>
               {f.phone} <em className="contact-field__optional">({f.optional})</em>
             </span>
-            <input name="phone" type="tel" autoComplete="tel" />
-          </label>
-
-          <label className="contact-field">
-            <span>{f.help}</span>
-            <select name="help" required defaultValue="">
-              <option value="" disabled>—</option>
-              {f.helpOptions.map((option) => (
-                <option key={option} value={option}>{option}</option>
-              ))}
-            </select>
+            <input name="phone" type="tel" autoComplete="tel" enterKeyHint="next" />
           </label>
         </div>
 
         <label className="contact-field contact-field--message">
           <span>{f.message}</span>
-          <textarea name="message" rows={6} required />
+          <textarea name="message" rows={6} required placeholder={f.messagePlaceholder} />
         </label>
       </div>
 
