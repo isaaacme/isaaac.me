@@ -54,7 +54,7 @@ const PAGE_MAP: [string, string][] = [
   ['/lets-talk', '/contact'],
   ['/schedule', '/contact'],
   ['/locations', '/'],
-  ['/locations/:path*', '/'],
+  ['/locations/:path((?!netanya$).+)', '/'],
   // Safety nets for any legacy subpath not enumerated above.
   ['/ai/:path*', '/'],
   ['/design/:path*', '/'],

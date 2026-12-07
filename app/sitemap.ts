@@ -48,6 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...SERVICES_HE.flatMap((service) =>
       entries(`/services/${service.slug}`, 0.8, { lastModified }),
     ),
+    ...entries('/locations/netanya', 0.8, { lastModified, locales: ['he'] }),
     ...projects.flatMap((p) =>
       entries(`/projects/${p.slug}`, 0.7, { lastModified }),
     ),

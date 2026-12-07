@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import { Ink, Wash, blob, circle, line, patch, rect, squiggle } from './sketch';
 
-export type SpotName = 'talk' | 'proposal' | 'launch' | 'balloon' | 'calendar' | 'results' | 'notebook' | 'signpost';
+export type SpotName = 'talk' | 'proposal' | 'launch' | 'balloon' | 'calendar' | 'results' | 'notebook' | 'signpost' | 'cliff' | 'elevator' | 'paraglider';
 
 function cloud(x: number, y: number, s = 1) {
   const p = (dx: number, dy: number) => `${x + dx * s} ${y + dy * s}`;
@@ -131,6 +131,71 @@ const drawings: Record<SpotName, () => React.ReactNode> = {
       <Ink d={`${squiggle(68, 112, 7, 10, 187)} ${squiggle(68, 134, 5, 10, 188)}`} w={3.2} delay={0.5} />
       <Ink d="M82 176 C108 170 130 182 158 174 L152 196 C126 204 106 192 78 198 Z" w={4.5} delay={0.6} />
       <Ink d={line(76, 222, 164, 222, 189)} w={4} delay={0.7} />
+    </>
+  ),
+
+  // Netanya's coastline: the cliff the city sits on, beach and waves below.
+  cliff: () => (
+    <>
+      <Wash d={patch(150, 42, 52, 46, 191)} />
+      <Ink d={circle(176, 64, 22, 22, 192)} w={4.5} delay={0.5} />
+      <Ink d={`${line(150, 42, 150, 30, 193)} ${line(174, 34, 176, 22, 194)} ${line(200, 42, 202, 32, 195)} ${line(154, 88, 148, 98, 196)} ${line(198, 88, 206, 96, 197)}`} w={3.4} delay={0.6} />
+      <g className="sk-drift">
+        <Ink d={cloud(30, 74, 0.85)} w={4} delay={0.8} />
+      </g>
+      <Wash d={blob(96, 182, 110, 40, 198)} delay={0.3} />
+      <Ink d="M20 150 C60 138 120 136 168 142 C196 146 216 144 226 138" w={5} />
+      <Ink d="M168 142 L196 194 L20 194 L40 164 C90 156 140 150 168 142" w={5} delay={0.2} />
+      <Ink d={squiggle(58, 172, 6, 8, 199)} w={2.8} delay={0.35} />
+      <Ink d={squiggle(52, 184, 8, 8, 200)} w={2.8} delay={0.4} />
+      <Ink d="M26 210 C36 204 48 204 58 210 C68 216 80 216 90 210 C100 204 112 204 122 210 C132 216 144 216 154 210 C164 204 176 204 186 210 C196 216 208 216 218 210" w={4} delay={0.5} />
+      <Ink d="M40 226 C50 220 62 220 72 226 C82 232 94 232 104 226 C114 220 126 220 136 226 C146 232 158 232 168 226" w={3.4} delay={0.6} />
+      <Ink d={line(186, 142, 186, 116, 201)} w={3.6} delay={0.55} />
+      <g className="sk-sway">
+        <Ink d="M186 116 C186 108 196 104 202 108 C210 112 208 122 200 124 M186 116 C192 118 198 118 202 114" w={3.2} delay={0.7} />
+      </g>
+    </>
+  ),
+  // The glass sea elevator linking the clifftop promenade to the beach.
+  elevator: () => (
+    <>
+      <Wash d={patch(66, 30, 84, 170, 211)} />
+      <Wash d={blob(180, 200, 34, 26, 212)} delay={0.4} />
+      <Ink d="M24 56 C70 46 130 42 190 46 C206 47 218 44 226 38" w={5} />
+      <Ink d={rect(84, 48, 58, 152, 213)} w={5} />
+      <Ink d={line(113, 48, 113, 200, 214)} w={3.4} delay={0.25} />
+      <Ink d={`${line(84, 86, 142, 86, 215)} ${line(84, 124, 142, 124, 216)} ${line(84, 162, 142, 162, 217)}`} w={3} delay={0.3} />
+      <Paper d={patch(92, 96, 42, 52, 218)} />
+      <Ink d={rect(92, 96, 42, 52, 219)} w={4.5} delay={0.5} />
+      <Ink d={line(113, 96, 113, 148, 220)} w={3} delay={0.55} />
+      <path className="sk-ink sk-recheck" d="M101 122 L110 131 M110 122 L101 131" pathLength={1} style={{ strokeWidth: 3.4, '--d': '0.75s' } as CSSProperties} />
+      <Ink d={line(142, 200, 84, 200, 221)} w={5} delay={0.6} />
+      <Ink d="M150 216 C160 210 172 210 182 216 C192 222 204 222 214 216" w={3.8} delay={0.7} />
+      <Ink d="M164 228 C174 222 186 222 196 228" w={3} delay={0.8} />
+      <g className="sk-pop sk-pop--a">
+        <Ink d="M46 176 C44 162 60 156 70 162 C80 156 96 162 94 176 L88 196 L82 178 C66 180 48 188 46 176" w={3.4} delay={0.85} />
+      </g>
+    </>
+  ),
+  // Paragliders ride the cliff thermals over Netanya beach all year.
+  paraglider: () => (
+    <>
+      <g className="sk-drift">
+        <Ink d={cloud(150, 62, 0.9)} w={4} delay={0.7} />
+        <Ink d={cloud(24, 116, 0.7)} w={4} delay={0.9} />
+      </g>
+      <g className="sk-bob">
+        <Wash d="M40 60 C74 30 150 26 192 52 C200 58 198 66 190 66 C150 50 84 54 50 74 C40 78 34 68 40 60 Z" />
+        <Ink d="M40 60 C74 30 150 26 192 52 C200 58 198 66 190 66 C150 50 84 54 50 74 C40 78 34 68 40 60 Z" w={5} />
+        <Ink d="M56 72 C86 58 146 54 182 62" w={3.2} delay={0.2} />
+        <Ink d={`${line(58, 74, 96, 128, 231)} ${line(176, 64, 132, 128, 232)} ${line(96, 62, 108, 128, 233)} ${line(138, 58, 120, 128, 234)}`} w={2.8} delay={0.4} />
+        <Ink d="M104 128 L128 128 L124 138 L108 138 Z" w={4} delay={0.5} />
+        <g className="sk-float">
+          <Ink d={circle(116, 152, 6.5, 6.5, 235)} w={3.6} delay={0.6} />
+          <Ink d="M116 158 C112 166 110 174 112 182 M116 158 C122 164 126 170 126 178 M112 168 L104 162 M120 166 L128 160 M112 182 C110 190 112 196 116 200 M126 178 C128 188 124 194 118 200" w={3.2} delay={0.65} />
+        </g>
+      </g>
+      <Ink d="M16 226 C28 220 40 220 52 226 C64 232 76 232 88 226 C100 220 112 220 124 226 C136 232 148 232 160 226 C172 220 184 220 196 226 C208 232 218 232 226 228" w={4} delay={0.8} />
     </>
   ),
 };
