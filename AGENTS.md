@@ -42,7 +42,7 @@ Last audited with axe-core (wcag2a/2aa/21a/21aa + best-practice) via Playwright:
 - Color tokens: `--accent: #f03017` is for fills, borders, and large display type only. Small text uses `--accent-deep: #c22a10` on light surfaces (≥5:1) and `--accent-bright: #ff7a5c` on the dark `--bg` (≥6.5:1). White text sits on `--accent-deep` or darker, never on `--accent`.
 - The locale switch's `aria-label` must contain its visible text (WCAG 2.5.3).
 - Article `<pre>` blocks get `tabindex="0"` in `content/articles.ts` so they're keyboard-scrollable.
-- Known gap: fully unmatched URLs render vinext's default document shell (no `lang`, no `<main>`); `app/not-found.tsx` supplies the branded content and title. In-segment 404s are fully correct.
+- Catch-all routes `app/(he)/[...catchall]/page.tsx` and `app/en/[...catchall]/page.tsx` call `notFound()` so fully unmatched URLs render the branded 404 inside the correct locale layout. Real routes, redirects, and the `/gone` 410 resolve first; the root `app/not-found.tsx` is only a fallback.
 - axe can flag `.kinetic-intro__word` mid-animation; that's a false positive — it's large display type that passes 3:1 at rest.
 
 ## Theme previews
