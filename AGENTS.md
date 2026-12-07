@@ -27,6 +27,7 @@ Bilingual (Hebrew default, RTL / English under `/en`) portfolio for isaaac.me, b
 ## Cloudflare zone gotchas
 
 - Rocket Loader must stay OFF — it rewrites scripts and breaks React hydration / the vinext client router.
+- AI Labyrinth (Bot settings → `crawler_protection`) must stay OFF — it injects hidden link-maze markup into HTML responses, which caused React hydration error #418 on nearly every production page load. Check with `cf bot-management get -z isaaac.me`.
 - `robots.txt` gets a Cloudflare "Managed Content" (AI crawl control) block injected at the edge; `app/robots.ts` only owns our rules.
 - `beacon.min.js` ERR_BLOCKED_BY_CLIENT in the console is an adblocker vs Cloudflare Web Analytics — cosmetic.
 
