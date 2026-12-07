@@ -65,6 +65,7 @@ export async function POST(request: Request) {
 
   const result = await sendMail({
     to: owner,
+    cc: ['holla@isaaac.me'],
     replyTo: email,
     subject: `Help call request: ${name} — ${pkg[locale].name}`,
     text: [
