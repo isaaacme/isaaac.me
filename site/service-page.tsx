@@ -4,9 +4,8 @@ import { localePath } from '@/lib/locale';
 import { ContactModal } from './contact-modal';
 import { BulletIcon, ServiceDiagram } from './service-diagrams';
 import { Spot } from './spots';
-import { TidyCalEmbed } from './tidycal-embed';
+import { BookingFlow } from './booking-flow';
 import { StickyCta } from './sticky-cta';
-import { TIDYCAL_PATH } from '@/lib/booking';
 import { TOOL_LOGOS } from '@/content/tool-logos';
 import type { Copy } from '@/content/copy';
 import type { Locale } from '@/lib/locale';
@@ -152,16 +151,7 @@ export function ServicePageView({
                 ))}
               </ul>
             ) : null}
-            {section.booking ? (
-              TIDYCAL_PATH ? (
-                <TidyCalEmbed path={TIDYCAL_PATH} title={section.heading} />
-              ) : (
-                <div className="service-booking__fallback">
-                  <p className="service-page__p">{section.booking.fallback}</p>
-                  <ContactModal locale={locale} f={copy.extra.form} label={section.booking.fallbackCta} variant="btn btn--accent" />
-                </div>
-              )
-            ) : null}
+            {section.booking ? <BookingFlow locale={locale} /> : null}
             {section.faqs ? (
               <div className="neta-faq__list service-faq">
                 {section.faqs.map(([q, a]) => (
