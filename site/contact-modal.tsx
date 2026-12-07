@@ -10,6 +10,7 @@ import {
 import { createPortal } from 'react-dom';
 import type { Copy } from '@/content/copy';
 import type { Locale } from '@/lib/locale';
+import { trackEvent } from '@/lib/analytics';
 
 const subscribe = () => () => {};
 
@@ -90,6 +91,7 @@ export function ContactModal({
       }
 
       form.reset();
+      trackEvent('generate_lead', { kind: 'quick', locale });
       setStatus('success');
     } catch {
       setStatus('error');

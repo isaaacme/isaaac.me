@@ -4,6 +4,7 @@ import { useState, type SyntheticEvent } from 'react';
 import Link from 'next/link';
 import type { Copy } from '@/content/copy';
 import { localePath, type Locale } from '@/lib/locale';
+import { trackEvent } from '@/lib/analytics';
 
 type Status = 'idle' | 'sending' | 'success' | 'error';
 
@@ -48,6 +49,7 @@ export function ContactForm({ locale, copy }: { locale: Locale; copy: Copy }) {
       }
 
       form.reset();
+      trackEvent('generate_lead', { kind: 'full', locale });
       setStatus('success');
     } catch {
       setStatus('error');
