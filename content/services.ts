@@ -88,6 +88,7 @@ export const SERVICES_HE: ServicePage[] = [
       {
         heading: 'איפה אוטומציה יכולה לעזור?',
         diagram: 'machine',
+        bulletIcons: ['form-collect', 'documents', 'tracking', 'transfer', 'reminder'],
         bullets: [
           'איסוף וסידור מידע מטפסים',
           'הכנת מסמכים ודוחות',
@@ -129,6 +130,7 @@ export const SERVICES_HE: ServicePage[] = [
       {
         heading: 'על מה אפשר לעבוד יחד?',
         diagram: 'dialogue',
+        bulletIcons: ['choose-tool', 'prompt', 'writing', 'organize', 'repeatable'],
         bullets: [
           'בחירת כלי מתאים למשימה',
           'ניסוח הנחיות ומתן הקשר שימושי',
@@ -215,6 +217,7 @@ export const SERVICES_EN: ServicePage[] = [
       {
         heading: 'Where can automation help?',
         diagram: 'machine',
+        bulletIcons: ['form-collect', 'documents', 'tracking', 'transfer', 'reminder'],
         bullets: [
           'Collecting and organizing information from forms',
           'Preparing documents and reports',
@@ -256,6 +259,7 @@ export const SERVICES_EN: ServicePage[] = [
       {
         heading: 'What can we work on together?',
         diagram: 'dialogue',
+        bulletIcons: ['choose-tool', 'prompt', 'writing', 'organize', 'repeatable'],
         bullets: [
           'Choosing the right tool for the task',
           'Writing instructions and giving useful context',

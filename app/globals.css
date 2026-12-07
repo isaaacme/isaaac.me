@@ -3735,21 +3735,37 @@ a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
   .service-diagram.rv-in .sk-spin-slow--rev { animation-direction: reverse; }
 }
 
-/* bullet sketch icons */
+/* bullet sketch icons — icon'd bullets lay out as a horizontal feature
+   grid instead of a vertical list of empty rows */
+.service-page__bullets:has(.service-bullet-icon) {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px 22px;
+  margin-bottom: 26px;
+}
 .service-page__bullets li:has(.service-bullet-icon) {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   padding-inline-start: 0;
+  text-align: center;
+  font-size: 15.5px;
+  line-height: 1.45;
 }
 .service-page__bullets li:has(.service-bullet-icon)::before {
   content: none;
 }
 .service-bullet-icon {
   flex-shrink: 0;
-  width: 42px;
-  height: 42px;
+  width: 54px;
+  height: 54px;
   display: block;
+}
+@media (max-width: 640px) {
+  .service-page__bullets:has(.service-bullet-icon) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 16px;
+  }
 }
 .service-bullet-icon svg {
   width: 100%;

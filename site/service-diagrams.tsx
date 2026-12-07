@@ -11,7 +11,10 @@ function Paper({ d }: { d: string }) {
 }
 
 export type ServiceDiagramName = 'machine' | 'loop' | 'process' | 'dialogue' | 'cycle';
-export type BulletIconName = 'storefront' | 'portfolio' | 'landing' | 'shop' | 'redesign';
+export type BulletIconName =
+  | 'storefront' | 'portfolio' | 'landing' | 'shop' | 'redesign'
+  | 'form-collect' | 'documents' | 'tracking' | 'transfer' | 'reminder'
+  | 'choose-tool' | 'prompt' | 'writing' | 'organize' | 'repeatable';
 
 function arrowHead(x: number, y: number, angleDeg: number, size = 12, seed = 1) {
   const a = (angleDeg * Math.PI) / 180;
@@ -286,7 +289,97 @@ const BULLET_ICONS: Record<BulletIconName, () => React.ReactElement> = {
       <Ink d={`${line(33, 17, 43, 17, 220)} ${line(33, 23, 43, 23, 221)} ${rect(33, 26, 10, 5, 222)}`} w={1.8} delay={0.3} />
     </>
   ),
+  // automation: form data collection — a form sliding into a tray
+  'form-collect': () => (
+    <>
+      <Ink d={rect(12, 5, 24, 24, 301)} w={3.2} />
+      <Ink d={`${line(17, 12, 31, 12, 302)} ${line(17, 18, 28, 18, 303)}`} w={2.2} delay={0.1} />
+      <Ink d="M24 29 L24 36 M21 33 L24 37 L27 33" w={2.6} delay={0.2} />
+      <Ink d="M8 38 L40 38 L36 44 L12 44 Z" w={3} delay={0.25} />
+    </>
+  ),
+  // automation: documents and reports — sheet with folded corner and lines
+  documents: () => (
+    <>
+      <Ink d="M12 6 L30 6 L38 14 L38 42 L12 42 Z" w={3.2} />
+      <Ink d="M30 6 L30 14 L38 14" w={2.6} delay={0.1} />
+      <Ink d={`${line(17, 21, 33, 21, 304)} ${line(17, 27, 31, 27, 305)} ${line(17, 33, 33, 33, 306)}`} w={2.2} delay={0.15} />
+    </>
+  ),
+  // automation: task tracking — checklist with checks
+  tracking: () => (
+    <>
+      <Ink d={`${line(14, 12, 20, 18, 307)} ${line(19, 17, 28, 8, 308)}`} w={2.8} />
+      <Ink d={`${line(14, 30, 20, 36, 309)} ${line(19, 35, 28, 26, 310)}`} w={2.8} delay={0.15} />
+      <Ink d={`${line(31, 13, 42, 13, 311)} ${line(31, 31, 40, 31, 312)}`} w={2.4} delay={0.2} />
+    </>
+  ),
+  // automation: data transfer between tools — two windows, arrows both ways
+  transfer: () => (
+    <>
+      <Ink d={rect(4, 10, 16, 14, 313)} w={3} />
+      <Ink d={rect(28, 24, 16, 14, 314)} w={3} delay={0.1} />
+      <Ink d="M22 13 L34 13 M31 10 L35 13 L31 16" w={2.6} delay={0.2} />
+      <Ink d="M26 35 L14 35 M17 32 L13 35 L17 38" w={2.6} delay={0.3} />
+    </>
+  ),
+  // automation: reminders — a bell
+  reminder: () => (
+    <>
+      <Ink d="M24 8 C15 8 12 17 12 26 L10 32 L38 32 L36 26 C36 17 33 8 24 8" w={3.2} />
+      <Ink d="M20 37 C20 41 28 41 28 37" w={2.8} delay={0.15} />
+      <Ink d={`${line(8, 12, 4, 8, 315)} ${line(40, 12, 44, 8, 316)}`} w={2.4} delay={0.25} />
+    </>
+  ),
+  // ai training: choosing the right tool — one of three shapes picked
+  'choose-tool': () => (
+    <>
+      <Ink d={rect(4, 18, 11, 11, 317)} w={2.8} />
+      <Ink d={circle(39, 23.5, 5.5, 5.5, 318)} w={2.8} delay={0.05} />
+      <Ink d="M20 29 L25.5 18 L31 29 Z" w={2.8} delay={0.1} />
+      <Ink d={circle(25.5, 23.5, 12, 12, 319)} w={2.4} delay={0.2} className="sk-dash" />
+      <path className="sk-ink sk-recheck" d="M21 23 L24.5 27 L30 18" pathLength={1} style={{ strokeWidth: 2.6, '--d': '0.35s' } as CSSProperties} />
+    </>
+  ),
+  // ai training: prompting — chat bubble with a spark
+  prompt: () => (
+    <>
+      <Ink d={rect(7, 10, 30, 22, 320)} w={3.2} />
+      <Ink d="M15 32 C13 38 9 41 5 42 C11 43 17 40 19 34" w={2.6} delay={0.1} />
+      <Ink d={squiggle(13, 20, 3, 6, 321)} w={2.2} delay={0.15} />
+      <Ink d="M38 4 L39.5 8 L43.5 9 L39.5 10.5 L38 14.5 L36.5 10.5 L32.5 9 L36.5 8 Z" w={2.4} delay={0.25} />
+    </>
+  ),
+  // ai training: writing and editing — pencil over a sheet
+  writing: () => (
+    <>
+      <Ink d="M12 8 L34 8 L34 40 L12 40 Z" w={3.2} />
+      <Ink d={`${line(16, 15, 30, 15, 322)} ${line(16, 21, 27, 21, 323)}`} w={2.2} delay={0.1} />
+      <g transform="rotate(-35 30 32)">
+        <Ink d={rect(24, 27, 22, 7, 324)} w={2.6} delay={0.2} />
+        <Ink d="M46 27 L51 30.5 L46 34" w={2.4} delay={0.25} />
+      </g>
+    </>
+  ),
+  // ai training: organizing information — a tidy aligned stack
+  organize: () => (
+    <>
+      <Ink d={rect(10, 8, 28, 9, 325)} w={3} />
+      <Ink d={rect(10, 20, 28, 9, 326)} w={3} delay={0.1} />
+      <Ink d={rect(10, 32, 28, 9, 327)} w={3} delay={0.2} />
+      <Ink d={`${line(15, 12.5, 26, 12.5, 328)} ${line(15, 24.5, 26, 24.5, 329)} ${line(15, 36.5, 26, 36.5, 330)}`} w={2} delay={0.3} />
+    </>
+  ),
+  // ai training: repeatable process — circular arrow around a dot
+  repeatable: () => (
+    <>
+      <Ink d="M24 10 C33 10 39 17 39 24 C39 32 32 38 24 38 C16 38 9 32 9 24 C9 19 12 14 17 12" w={3.2} />
+      <Ink d="M14 8 L18 13 L22 8" w={2.8} delay={0.15} />
+      <Ink d={circle(24, 24, 3.5, 3.5, 331)} w={2.8} delay={0.25} />
+    </>
+  ),
 };
+
 
 export function BulletIcon({ name }: { name: BulletIconName }) {
   const Icon = BULLET_ICONS[name];
