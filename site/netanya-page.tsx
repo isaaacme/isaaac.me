@@ -103,10 +103,7 @@ export function NetanyaPageView({ locale, copy }: { locale: Locale; copy: Copy }
             <Link className="btn btn--ghost" href="#services">מה אפשר לעשות יחד</Link>
           </p>
         </header>
-      <p className="netanya-note" data-reveal>
-        שקיפות: אני לא חברת קידום שמוכרת חבילות חודשיות. אני בונה אתרים שמתחילים נכון — מבנה, מהירות, תוכן ומדידה —
-        וזה הבסיס שבלעדיו שום קידום לא עובד.
-      </p>
+      
 
       <section className="service-page__section" id="services" aria-labelledby="neta-services" data-reveal>
         <h2 id="neta-services" className="service-page__h2">מה אפשר לעשות יחד</h2>

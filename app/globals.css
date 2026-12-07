@@ -3041,21 +3041,8 @@ a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
   padding: 72px 24px 88px;
 }
 
-/* honesty strip — the differentiator, framed as a quiet aside */
 .netanya-page .service-page__section { border-top-color: var(--line-light); }
 .netanya-body__inner .service-page__section:first-of-type { margin-top: 48px; }
-.netanya-note {
-  position: relative;
-  margin: 40px 0 0;
-  padding: 20px 24px;
-  padding-inline-start: 28px;
-  border-inline-start: 3px solid var(--accent-deep);
-  background: color-mix(in srgb, var(--accent) 7%, transparent);
-  border-radius: 8px;
-  font-size: 16px;
-  line-height: 1.7;
-  max-width: 720px;
-}
 
 /* services */
 .neta-services {
