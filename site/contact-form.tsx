@@ -16,7 +16,7 @@ const field = (data: FormData, name: string) => {
   return typeof v === 'string' ? v : '';
 };
 
-export function ContactForm({ locale, copy }: { locale: Locale; copy: Copy }) {
+export function ContactForm({ locale, copy, source = 'contact' }: { locale: Locale; copy: Copy; source?: string }) {
   const [status, setStatus] = useState<Status>('idle');
   const [error, setError] = useState('');
   const lastHelpRef = useRef('');
@@ -86,7 +86,7 @@ export function ContactForm({ locale, copy }: { locale: Locale; copy: Copy }) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          kind: 'contact',
+          kind: source,
           locale,
           name: field(data, 'name'),
           email: field(data, 'email'),
@@ -122,7 +122,7 @@ export function ContactForm({ locale, copy }: { locale: Locale; copy: Copy }) {
       }
       form.reset();
       lastHelpRef.current = '';
-      trackEvent('generate_lead', { kind: 'full', locale });
+      trackEvent('generate_lead', { kind: source, locale });
       setStatus('success');
     } catch {
       setStatus('error');

@@ -6,6 +6,7 @@ import { projects } from '@/content/projects';
 import { absoluteUrl } from '@/lib/seo';
 import { localePath, type Locale } from '@/lib/locale';
 import { ContactModal } from './contact-modal';
+import { ContactForm } from './contact-form';
 import { HeroFloats } from './hero-floats';
 import { HomePresentation } from './style-mode';
 import { MaximalistHome } from './maximalist-home';
@@ -183,11 +184,9 @@ export function HomePage({ locale, copy }: { locale: Locale; copy: Copy }) {
         <p className="final-cta__text" data-reveal>
           {home.finalCta.text}
         </p>
-        <ContactModal
-          locale={locale}
-          f={copy.extra.form}
-          label={home.finalCta.cta}
-        />
+        <div className="contact-panel final-cta__panel" data-reveal>
+          <ContactForm locale={locale} copy={copy} source="home-final-cta" />
+        </div>
       </section>
       </>} />
     </>
