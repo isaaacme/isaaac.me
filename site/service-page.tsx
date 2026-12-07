@@ -5,6 +5,7 @@ import { ContactModal } from './contact-modal';
 import { BulletIcon, ServiceDiagram } from './service-diagrams';
 import { Spot } from './spots';
 import { TidyCalEmbed } from './tidycal-embed';
+import { StickyCta } from './sticky-cta';
 import { TIDYCAL_PATH } from '@/lib/booking';
 import { TOOL_LOGOS } from '@/content/tool-logos';
 import type { Copy } from '@/content/copy';
@@ -202,6 +203,10 @@ export function ServicePageView({
           ))}
         </div>
       </nav>
-    </article></div>
+    </article>
+    {service.stickyCta ? (
+      <StickyCta {...service.stickyCta} arrow={locale === 'he' ? '←' : '→'} />
+    ) : null}
+    </div>
   );
 }

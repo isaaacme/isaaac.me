@@ -46,6 +46,8 @@ export type ServicePage = {
   /** Hero CTA target; defaults to the contact page. In-page anchors start with '#'. */
   primaryHref?: string;
   secondaryCta?: { label: string; href: string };
+  /** Bottom-of-viewport booking bar shown between the hero and `href`'s section. */
+  stickyCta?: { text: string; cta: string; href: string };
   sections: ServiceSection[];
   finalHeading: string;
   finalParagraph: string;
@@ -217,6 +219,7 @@ export const SERVICES_HE: ServicePage[] = [
     primaryCta: 'לקביעת שיחה',
     primaryHref: '#book',
     secondaryCta: { label: 'למחירים', href: '#pricing' },
+    stickyCta: { text: 'נתקעתם? שיחת עזרה של שעה, מ־₪350', cta: 'לקביעת שיחה', href: '#book' },
     sections: [
       {
         heading: 'נשמע מוכר?',
@@ -514,6 +517,7 @@ export const SERVICES_EN: ServicePage[] = [
     primaryCta: 'Book a call',
     primaryHref: '#book',
     secondaryCta: { label: 'See pricing', href: '#pricing' },
+    stickyCta: { text: 'Stuck? A one-hour help call from ₪350', cta: 'Book a call', href: '#book' },
     sections: [
       {
         heading: 'Sound familiar?',
