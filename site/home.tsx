@@ -177,13 +177,15 @@ export function HomePage({ locale, copy }: { locale: Locale; copy: Copy }) {
         className="site-section final-cta"
         aria-labelledby="final-cta-title"
       >
-        <Spot name="balloon" className="final-cta__spot" />
-        <h2 className="final-cta__title" id="final-cta-title" data-reveal>
-          {home.finalCta.title}
-        </h2>
-        <p className="final-cta__text" data-reveal>
-          {home.finalCta.text}
-        </p>
+        <div className="final-cta__intro">
+          <Spot name="balloon" className="final-cta__spot" />
+          <h2 className="final-cta__title" id="final-cta-title" data-reveal>
+            {home.finalCta.title}
+          </h2>
+          <p className="final-cta__text" data-reveal>
+            {home.finalCta.text}
+          </p>
+        </div>
         <div className="contact-panel final-cta__panel" data-reveal>
           <ContactForm locale={locale} copy={copy} source="home-final-cta" />
         </div>

@@ -1707,6 +1707,32 @@ a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
   width: min(100%, 1060px);
   margin-top: clamp(34px, 5svh, 56px);
 }
+/* Side-by-side on wide screens: pitch beside the panel, so the section
+   stays compact instead of stacking into a tall scroll. */
+@media (min-width: 1100px) {
+  .final-cta {
+    display: grid;
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    gap: clamp(36px, 4.5vw, 72px);
+    align-items: center;
+  }
+  .final-cta__panel {
+    margin-top: 0;
+    width: 100%;
+  }
+  .final-cta__title {
+    font-size: clamp(36px, 3.6vw, 60px);
+    line-height: 1.02;
+  }
+  .final-cta__spot {
+    width: clamp(110px, 10vw, 140px);
+    margin-bottom: 22px;
+  }
+  .final-cta__text {
+    margin: 20px 0 0;
+    font-size: 16px;
+  }
+}
 
 /* ---------- sticky gallery ---------- */
 .sticky-gallery {
