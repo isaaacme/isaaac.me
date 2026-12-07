@@ -3,8 +3,9 @@
 import { useEffect, useState } from 'react';
 
 /**
- * Booking bar pinned to the bottom of the viewport. Shows once the hero has
- * scrolled away and hides again when the target section comes into view.
+ * Booking bar pinned to the bottom of the viewport. Appears as soon as the
+ * visitor scrolls down and stays visible regardless of direction changes
+ * mid-page; scrolling back up hides it only once the hero is back in view.
  */
 export function StickyCta({
   text,
@@ -21,13 +22,16 @@ export function StickyCta({
 
   useEffect(() => {
     const hero = document.querySelector('.service-hero');
-    const target = document.querySelector(href);
     let frame = 0;
     const update = () => {
       frame = 0;
-      const pastHero = hero ? hero.getBoundingClientRect().bottom < 0 : window.scrollY > 400;
-      const beforeTarget = target ? target.getBoundingClientRect().top > window.innerHeight * 0.85 : true;
-      setVisible(pastHero && beforeTarget);
+      const y = window.scrollY;
+      if (y <= 24) {
+        setVisible(false);
+        return;
+      }
+      const heroInView = hero ? hero.getBoundingClientRect().bottom > 0 : y < 400;
+      setVisible(!heroInView);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -40,7 +44,7 @@ export function StickyCta({
       window.removeEventListener('resize', onScroll);
       if (frame) cancelAnimationFrame(frame);
     };
-  }, [href]);
+  }, []);
 
   return (
     <aside className="sticky-cta" data-visible={visible} aria-hidden={!visible} inert={!visible}>
