@@ -27,6 +27,21 @@ function entries(
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
+  const spanishArticle: MetadataRoute.Sitemap = [
+    {
+      url: 'https://isaaac.me/es/resources/vibe-coding-visual-website-builders',
+      lastModified,
+      priority: 0.7,
+      alternates: {
+        languages: {
+          es: 'https://isaaac.me/es/resources/vibe-coding-visual-website-builders',
+          en: 'https://isaaac.me/en/posts/vibe-coding-open-source-resource-guide',
+          he: 'https://isaaac.me/posts/vibe-coding-open-source-resource-guide',
+        },
+      },
+    },
+  ];
+
 
   const staticPaths: [string, number][] = [
     ['/', 1],
@@ -42,6 +57,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const enPostSlugs = new Set(getArticles('en').map((a) => a.slug));
 
   return [
+    ...spanishArticle,
     ...staticPaths.flatMap(([path, priority]) =>
       entries(path, priority, { lastModified }),
     ),

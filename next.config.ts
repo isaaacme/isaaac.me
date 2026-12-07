@@ -32,7 +32,14 @@ const postRedirects = SOURCE_LOCALES.flatMap((loc) => {
       { source: `${loc}/posts/${slug}`, destination: `/en/posts/${slug}`, permanent: true },
     ]),
     { source: `${loc}/resources`, destination: `${t}/posts`, permanent: true },
-    { source: `${loc}/resources/:path*`, destination: `${t}/posts/:path*`, permanent: true },
+    // /es keeps one real Spanish article at its legacy URL; the rest redirects.
+    ...(loc === '/es'
+      ? [{
+          source: `${loc}/resources/:path((?!vibe-coding-visual-website-builders$).+)`,
+          destination: `${t}/posts/:path*`,
+          permanent: true,
+        }]
+      : [{ source: `${loc}/resources/:path*`, destination: `${t}/posts/:path*`, permanent: true }]),
     { source: `${loc}/ai/resources`, destination: `${t}/posts`, permanent: true },
   ];
 });
@@ -113,7 +120,15 @@ const miscRedirects = SOURCE_LOCALES.flatMap((loc) => {
 const DEAD_LOCALES = ['/he', '/ru', '/fr', '/es'];
 const localeStripRedirects = DEAD_LOCALES.flatMap((loc) => [
   { source: loc, destination: '/', permanent: true },
-  { source: `${loc}/:path*`, destination: '/:path*', permanent: true },
+  // /es/resources/vibe-coding-visual-website-builders is a real Spanish
+  // article — everything else under dead prefixes still strips.
+  ...(loc === '/es'
+    ? [{
+        source: `${loc}/:path((?!resources/vibe-coding-visual-website-builders$).+)`,
+        destination: '/:path*',
+        permanent: true,
+      }]
+    : [{ source: `${loc}/:path*`, destination: '/:path*', permanent: true }]),
 ]);
 
 // Legacy service URLs. Hebrew-rooted slugs (incl. ru/fr/es, which target the
