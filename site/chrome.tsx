@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Copy } from '@/content/copy';
 import { localePath, type Locale } from '@/lib/locale';
+import { SERVICES, SERVICES_GROUP_LABEL, servicePath } from '@/content/services';
 import { ContactModal } from './contact-modal';
 import { LocaleSwitch } from './locale-switch';
 import { MobileNav } from './mobile-nav';
@@ -64,6 +65,18 @@ export function SiteFooter({ locale, copy }: { locale: Locale; copy: Copy }) {
             <Link href={localePath(locale, '/contact')}>{copy.extra.nav.contact}</Link>
           </div>
         </div>
+        {locale === 'he' ? (
+          <div className="studio-footer__group">
+            <p className="studio-footer__label">{SERVICES_GROUP_LABEL}</p>
+            <div className="studio-footer__links">
+              {SERVICES.map((service) => (
+                <Link key={service.slug} href={servicePath(service.slug)}>
+                  {service.navLabel}
+                </Link>
+              ))}
+            </div>
+          </div>
+        ) : null}
         <div className="studio-footer__group">
           <p className="studio-footer__label">{copy.extra.footer.legal}</p>
           <div className="studio-footer__links">

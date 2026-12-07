@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { getArticles, getArticleSlugs } from '@/content/articles';
 import { projects } from '@/content/projects';
+import { SERVICES } from '@/content/services';
 import { absoluteUrl } from '@/lib/seo';
 import type { Locale } from '@/lib/locale';
 
@@ -43,6 +44,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticPaths.flatMap(([path, priority]) =>
       entries(path, priority, { lastModified }),
+    ),
+    ...SERVICES.flatMap((service) =>
+      entries(`/services/${service.slug}`, 0.8, { lastModified, locales: ['he'] }),
     ),
     ...projects.flatMap((p) =>
       entries(`/projects/${p.slug}`, 0.7, { lastModified }),

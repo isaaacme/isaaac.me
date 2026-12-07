@@ -1,0 +1,83 @@
+import Link from 'next/link';
+import { SERVICES, servicePath, type ServicePage } from '@/content/services';
+import { ContactModal } from './contact-modal';
+import { Spot } from './spots';
+import type { Copy } from '@/content/copy';
+import type { Locale } from '@/lib/locale';
+
+export function ServicePageView({
+  service,
+  locale,
+  copy,
+}: {
+  service: ServicePage;
+  locale: Locale;
+  copy: Copy;
+}) {
+  const related = SERVICES.filter((s) => s.slug !== service.slug);
+  return (
+    <article className="service-page">
+      <header className="page-hero page-hero--short">
+        <div className="page-hero__spot" aria-hidden="true">
+          <Spot name={service.spot} />
+        </div>
+        <h1 className="page-hero__title">{service.h1}</h1>
+        {service.intro.map((paragraph) => (
+          <p key={paragraph.slice(0, 24)} className="page-hero__lead">
+            {paragraph}
+          </p>
+        ))}
+        <p className="service-page__hero-cta">
+          <Link className="btn btn--accent" href="/contact">
+            {service.primaryCta}
+          </Link>
+        </p>
+      </header>
+
+      {service.sections.map((section) => (
+        <section key={section.heading} className="service-page__section" data-reveal>
+          <h2 className="service-page__h2">{section.heading}</h2>
+          {section.bullets ? (
+            <ul className="service-page__bullets">
+              {section.bullets.map((bullet) => (
+                <li key={bullet}>{bullet}</li>
+              ))}
+            </ul>
+          ) : null}
+          {section.paragraphs?.map((paragraph) => (
+            <p key={paragraph.slice(0, 24)} className="service-page__p">
+              {paragraph}
+            </p>
+          ))}
+          {section.link ? (
+            <p className="service-page__p">
+              <Link className="service-page__inline-link" href={section.link.href}>
+                {section.link.label} ←
+              </Link>
+            </p>
+          ) : null}
+        </section>
+      ))}
+
+      <section className="service-page__final" data-reveal>
+        <h2 className="service-page__h2">{service.finalHeading}</h2>
+        <p className="service-page__p">{service.finalParagraph}</p>
+        <p className="service-page__hero-cta">
+          <ContactModal locale={locale} f={copy.extra.form} label={service.finalCta} variant="btn btn--accent" />
+        </p>
+      </section>
+
+      <nav className="service-page__related" aria-label={service.relatedHeading} data-reveal>
+        <h2 className="service-page__related-heading">{service.relatedHeading}</h2>
+        <div className="service-page__related-links">
+          {related.map((s) => (
+            <Link key={s.slug} className="service-page__related-link" href={servicePath(s.slug)}>
+              <span className="service-page__related-label">{s.navLabel}</span>
+              <span className="service-page__related-title">{s.title}</span>
+            </Link>
+          ))}
+        </div>
+      </nav>
+    </article>
+  );
+}

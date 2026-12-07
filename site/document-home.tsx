@@ -6,6 +6,13 @@ import { projects } from '@/content/projects';
 import { localePath, type Locale } from '@/lib/locale';
 import { ContactModal } from './contact-modal';
 
+
+const SERVICE_LINKS = [
+  { label: 'לפרטים על עיצוב ובניית אתרים', href: '/services/websites' },
+  { label: 'לפרטים על אוטומציה לעסק', href: '/services/automation' },
+  { label: 'לפרטים על הדרכה והטמעת AI', href: '/services/ai-training' },
+];
+
 export function DocumentHome({ locale, copy }: { locale: Locale; copy: Copy }) {
   const home = copy.home;
   const articles = getArticles(locale).slice(0, 4);
@@ -40,7 +47,16 @@ export function DocumentHome({ locale, copy }: { locale: Locale; copy: Copy }) {
       </section>
       <section aria-labelledby="document-services-title">
         <h2 id="document-services-title">{home.needs.label}</h2>
-        {home.needs.items.map((item) => <article key={item.problem}><h3>{item.problem}</h3><p><strong>{item.solution}</strong></p><p>{item.text}</p></article>)}
+        {home.needs.items.map((item, index) => (
+            <article key={item.problem}>
+              <h3>{item.problem}</h3>
+              <p><strong>{item.solution}</strong></p>
+              <p>{item.text}</p>
+              {locale === 'he' ? (
+                <p><Link href={SERVICE_LINKS[index].href}>{SERVICE_LINKS[index].label} ←</Link></p>
+              ) : null}
+            </article>
+          ))}
       </section>
       <section aria-labelledby="document-process-title">
         <h2 id="document-process-title">{home.process.label}</h2>

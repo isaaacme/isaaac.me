@@ -2783,3 +2783,196 @@ a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
   }
   .cookie-notice-ack { width: 100%; justify-content: center; }
 }
+
+/* ---- service pages ---- */
+.service-page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+.service-page .page-hero {
+  padding-top: 40px;
+}
+.service-page .page-hero__lead {
+  max-width: 620px;
+}
+.service-page__hero-cta {
+  margin-top: 28px;
+}
+.service-page__section {
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+}
+.service-page__h2 {
+  font-size: clamp(24px, 3.4vw, 32px);
+  font-weight: 700;
+  margin: 0 0 20px;
+  letter-spacing: -0.01em;
+}
+.service-page__bullets {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.service-page__bullets li {
+  position: relative;
+  padding-inline-start: 26px;
+  font-size: 17px;
+  line-height: 1.55;
+}
+.service-page__bullets li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 2px;
+  top: 0.62em;
+  width: 12px;
+  height: 6px;
+  border-inline-start: 2.5px solid var(--accent);
+  border-bottom: 2.5px solid var(--accent);
+  transform: rotate(-48deg);
+}
+[dir='ltr'] .service-page__bullets li::before {
+  transform: rotate(-48deg) scaleX(-1);
+}
+.service-page__p {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--ink-soft, var(--fg));
+  opacity: 0.85;
+  margin: 0 0 14px;
+  max-width: 640px;
+}
+.service-page__inline-link {
+  color: var(--accent-deep);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1.5px solid currentColor;
+}
+.service-page__inline-link:hover {
+  color: var(--accent);
+}
+.service-page__final {
+  margin-top: 56px;
+  padding: 36px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.service-page__final .service-page__hero-cta {
+  margin-bottom: 0;
+}
+.service-page__related {
+  margin-top: 64px;
+}
+.service-page__related-heading {
+  font-size: 15px;
+  font-weight: 600;
+  text-transform: none;
+  opacity: 0.65;
+  margin: 0 0 16px;
+}
+.service-page__related-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+.service-page__related-link {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.service-page__related-link:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.service-page__related-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.service-page__related-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent-deep);
+}
+.service-page__related-title {
+  font-size: 15px;
+  line-height: 1.5;
+  opacity: 0.75;
+}
+
+/* needs card → service page link */
+.needs__service-link {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent-deep);
+  text-decoration: none;
+  border-bottom: 1.5px solid currentColor;
+  padding-bottom: 1px;
+}
+.needs__service-link:hover {
+  color: var(--accent);
+}
+.needs__service-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* contact modal textarea matches inputs */
+.contact-modal textarea,
+.contact-field textarea {
+  width: 100%;
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface, transparent);
+  color: inherit;
+  resize: vertical;
+  min-height: 72px;
+}
+.contact-modal textarea:focus-visible,
+.contact-field textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+@media (max-width: 640px) {
+  .service-page__final {
+    padding: 24px;
+  }
+}
+
+/* service pages: compact editorial hero, not a landing-style display hero */
+.service-page .page-hero {
+  min-height: 0;
+  padding: clamp(110px, 15svh, 150px) 0 36px;
+}
+.service-page .page-hero:has(.page-hero__spot) {
+  padding-inline-end: 0;
+}
+.service-page .page-hero__spot {
+  position: static;
+  width: clamp(88px, 12vw, 120px);
+  margin: 0 0 22px;
+}
+.service-page .page-hero__title {
+  font-size: clamp(30px, 4.6vw, 52px);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  max-width: 16em;
+}
+.service-page .page-hero__lead {
+  max-width: 560px;
+  font-size: 17px;
+}

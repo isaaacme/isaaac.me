@@ -77,6 +77,7 @@ export function ContactModal({
           email: field(data, 'email'),
           phone: field(data, 'phone'),
           help: field(data, 'help'),
+          message: field(data, 'message'),
           website: field(data, 'website'),
         }),
       });
@@ -197,6 +198,20 @@ export function ContactModal({
                         </option>
                       ))}
                     </select>
+                  </label>
+
+                  <label className="contact-field">
+                    <span>
+                      {f.message}{' '}
+                      <em className="contact-field__optional">
+                        ({f.optional})
+                      </em>
+                    </span>
+                    <textarea
+                      name="message"
+                      rows={3}
+                      placeholder={f.messagePlaceholder}
+                    />
                   </label>
 
                   <label

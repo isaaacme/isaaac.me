@@ -53,8 +53,6 @@ const PAGE_MAP: [string, string][] = [
   ['/ai-app-launch', '/contact'],
   ['/lets-talk', '/contact'],
   ['/schedule', '/contact'],
-  ['/services', '/contact'],
-  ['/services/:path*', '/contact'],
   ['/locations', '/'],
   ['/locations/:path*', '/'],
   // Safety nets for any legacy subpath not enumerated above.
@@ -118,6 +116,38 @@ const localeStripRedirects = DEAD_LOCALES.flatMap((loc) => [
   { source: `${loc}/:path*`, destination: '/:path*', permanent: true },
 ]);
 
+// Legacy service URLs. Hebrew-rooted slugs (incl. ru/fr/es, which target the
+// Hebrew site) with clear successors map to the new service pages; discontinued
+// offerings land on /contact. English keeps its old behavior because no English
+// service pages exist yet — do not redirect English users to Hebrew pages.
+const LEGACY_SERVICE_MAP: [string, string][] = [
+  ['/services/web-development', '/services/websites'],
+  ['/services/ux-ui', '/services/websites'],
+  ['/services/פיתוח-אתרי-אינטרנט', '/services/websites'],
+  ['/services/אוטומציות-ואינטגרציות', '/services/automation'],
+  ['/services/ai-mentoring', '/services/ai-training'],
+  ['/services/seo', '/contact'],
+  ['/services/technical-seo', '/contact'],
+];
+
+const serviceRedirects = SOURCE_LOCALES.flatMap((loc) => {
+  if (loc === '/en') {
+    return [
+      { source: '/en/services', destination: '/en/contact', permanent: true },
+      { source: '/en/services/:path*', destination: '/en/contact', permanent: true },
+    ];
+  }
+  const t = targetPrefix(loc);
+  return [
+    { source: `${loc}/services`, destination: `${t}/#needs`, permanent: true },
+    ...LEGACY_SERVICE_MAP.map(([src, dst]) => ({
+      source: `${loc}${src}`,
+      destination: `${t}${dst}`,
+      permanent: true,
+    })),
+  ];
+});
+
 // Thin experimental pages retired with the rebuild — 410 via rewrite to /gone.
 const GONE_SEGMENTS = ['/greenhouse', '/adventure', '/adventures'];
 
@@ -137,7 +167,7 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    return [...postRedirects, ...pageRedirects, ...articlesRedirects, ...blogRedirects, ...projectRedirects, ...miscRedirects, ...localeStripRedirects];
+    return [...postRedirects, ...serviceRedirects, ...pageRedirects, ...articlesRedirects, ...blogRedirects, ...projectRedirects, ...miscRedirects, ...localeStripRedirects];
   },
   async rewrites() {
     const gone = SOURCE_LOCALES.flatMap((loc) =>

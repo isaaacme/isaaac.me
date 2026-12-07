@@ -70,8 +70,12 @@ export function pageMetadata({
   const languages = locales
     ? Object.fromEntries(locales.map((l) => [l, absoluteUrl(l, path)]))
     : languageAlternates(path);
-  if (locales && !locales.includes('he'))
-    languages['x-default'] = absoluteUrl(locales[0], path);
+  if (locales) {
+    // x-default points at the Hebrew version when it exists, otherwise at the
+    // page's only locale (e.g. English-only posts).
+    const xDefaultLocale = locales.includes('he') ? 'he' : locales[0];
+    languages['x-default'] = absoluteUrl(xDefaultLocale, path);
+  }
 
   const ogImage = `${siteUrl}${image}`;
   const resolvedOgTitle = ogTitle ?? title;

@@ -402,6 +402,7 @@ export const enExtra = {
     help: 'What do you need help with?',
     helpOptions: ['A website or digital product', 'AI & automation for the business', 'Training or a workshop', 'Something else'],
     message: 'What should happen next?',
+    messagePlaceholder: 'A few words on what needs building, fixing or simplifying.',
     submit: 'Send',
     sending: 'Sending…',
     successTitle: 'Thanks — I’ll get back to you with a next step.',
