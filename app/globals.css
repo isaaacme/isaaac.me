@@ -3025,13 +3025,13 @@ a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
     width: min(440px, 100vw);
     margin: auto auto 0;
     max-height: calc(100dvh - 12px);
-    display: flex;
     flex-direction: column;
     overflow: hidden;
     padding: 24px 20px calc(20px + env(safe-area-inset-bottom, 0px));
     border-radius: 24px 24px 0 0;
   }
   .contact-modal[open] {
+    display: flex;
     animation: modal-sheet-in 0.32s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .contact-modal__form {
