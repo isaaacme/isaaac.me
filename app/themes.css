@@ -185,6 +185,22 @@
 .theme-picker button:is(:hover, :focus-visible)::after { visibility: visible; }
 .theme-picker :focus-visible { outline: 2px solid #111; outline-offset: -2px; }
 .studio-footer { padding-bottom: 90px; }
+
+@media (max-width: 760px) {
+  .theme-picker {
+    position: static;
+    inset-block-end: auto;
+    left: auto;
+    transform: none;
+    z-index: auto;
+    width: 100%;
+    justify-content: center;
+    margin: 0 auto max(16px, env(safe-area-inset-bottom));
+    padding: 6px;
+    overflow-x: auto;
+  }
+  .studio-footer { padding-bottom: 40px; }
+}
 :root[data-font='clean'] {
   --font-display: 'Heebo', Arial, sans-serif;
   --font-serif: 'Heebo', Arial, sans-serif;
