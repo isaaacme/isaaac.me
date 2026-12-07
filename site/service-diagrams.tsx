@@ -14,7 +14,8 @@ export type ServiceDiagramName = 'machine' | 'loop' | 'process' | 'dialogue' | '
 export type BulletIconName =
   | 'storefront' | 'portfolio' | 'landing' | 'shop' | 'redesign'
   | 'form-collect' | 'documents' | 'tracking' | 'transfer' | 'reminder'
-  | 'choose-tool' | 'prompt' | 'writing' | 'organize' | 'repeatable';
+  | 'choose-tool' | 'prompt' | 'writing' | 'organize' | 'repeatable'
+  | 'scheduling' | 'digital' | 'local';
 
 function arrowHead(x: number, y: number, angleDeg: number, size = 12, seed = 1) {
   const a = (angleDeg * Math.PI) / 180;
@@ -378,7 +379,36 @@ const BULLET_ICONS: Record<BulletIconName, () => React.ReactElement> = {
       <Ink d={circle(24, 24, 3.5, 3.5, 331)} w={2.8} delay={0.25} />
     </>
   ),
+  // business types: appointment scheduling — calendar page with a clock
+  scheduling: () => (
+    <>
+      <Ink d={rect(8, 8, 32, 30, 401)} w={3.2} />
+      <Ink d={`${line(8, 17, 40, 17, 402)} ${line(16, 4, 16, 10, 403)} ${line(32, 4, 32, 10, 404)}`} w={2.6} delay={0.1} />
+      <Ink d={circle(24, 28, 7, 7, 405)} w={2.8} delay={0.15} />
+      <Ink d="M24 24 L24 28 L27.5 30" w={2.4} delay={0.25} />
+    </>
+  ),
+  // business types: fully digital — cursor clicking a screen
+  digital: () => (
+    <>
+      <Ink d={rect(7, 7, 30, 22, 406)} w={3.2} />
+      <Ink d={squiggle(12, 15, 3, 6, 407)} w={2.2} delay={0.1} />
+      <Ink d={`${line(18, 34, 26, 34, 408)} ${line(22, 29, 22, 34, 409)}`} w={2.6} delay={0.15} />
+      <Ink d="M32 22 L32 38 L36 33.5 L38.5 39 L41 37.5 L38.5 32 L43 32 Z" w={2.6} delay={0.25} />
+    </>
+  ),
+  // business types: local brick-and-mortar — storefront with a map pin
+  local: () => (
+    <>
+      <Ink d="M10 20 L10 40 L34 40 L34 20" w={3.2} />
+      <Ink d="M8 20 C9 13 12 10 14 12 C15 8 20 8 22 11 C25 8 30 9 31 13 C34 12 36 15 36 20" w={2.8} delay={0.1} />
+      <Ink d={rect(19, 26, 8, 14, 410)} w={2.4} delay={0.2} />
+      <Ink d="M35 4 C38.5 4 40.5 6.5 40.5 9.5 C40.5 13.5 35 18 35 18 C35 18 29.5 13.5 29.5 9.5 C29.5 6.5 31.5 4 35 4" w={2.4} delay={0.25} />
+      <Ink d={circle(35, 9.5, 2, 2, 411)} w={2} delay={0.3} />
+    </>
+  ),
 };
+
 
 
 export function BulletIcon({ name }: { name: BulletIconName }) {

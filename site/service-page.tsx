@@ -56,6 +56,19 @@ export function ServicePageView({
                 ))}
               </ul>
             ) : null}
+            {section.cards ? (
+              <ul className="service-page__cards">
+                {section.cards.map((card) => (
+                  <li key={card.title} className="service-page__card">
+                    <span className="service-page__card-head">
+                      <BulletIcon name={card.icon} />
+                      <strong className="service-page__card-title">{card.title}</strong>
+                    </span>
+                    <span className="service-page__card-text">{card.text}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
             {section.paragraphs?.map((paragraph) => (
               <p key={paragraph.slice(0, 24)} className="service-page__p">
                 {paragraph}

@@ -11,6 +11,8 @@ export type ServiceSection = {
   diagram?: ServiceDiagramName;
   /** Per-bullet sketch icons, aligned with `bullets` by index. */
   bulletIcons?: BulletIconName[];
+  /** Business-type need cards, rendered as a grid. */
+  cards?: { icon: BulletIconName; title: string; text: string }[];
 };
 
 export type ServicePage = {
@@ -55,6 +57,26 @@ export const SERVICES_HE: ServicePage[] = [
         ],
         paragraphs: [
           'העבודה יכולה לכלול אפיון, מבנה תוכן, חוויית משתמש, עיצוב, פיתוח וליווי בהשקה. לפני שמתחילים, מגדירים בהצעה מה כלול ומה תקבלו.',
+        ],
+      },
+      {
+        heading: 'איזה אתר מתאים לסוג העסק שלכם?',
+        cards: [
+          {
+            icon: 'scheduling',
+            title: 'עסקי שירות בתיאום תורים',
+            text: 'קוסמטיקאיות, מאמנים, מטפלים ויועצים — האתר צריך להפוך ביקור לתור: תיאום אונליין בלי טלפון, תזכורות שמפחיתות ביטולים, ותשובות מוכנות לשאלות שחוזרות.',
+          },
+          {
+            icon: 'digital',
+            title: 'עסקים דיגיטליים לגמרי',
+            text: 'מוצרים דיגיטליים, קורסים וסטארטאפים — האתר צריך להסביר במהירות מה מקבלים ולמה זה שווה: עמוד ממוקד, הוכחות וקריאה ברורה לפעולה, בתשתית שקל לשנות כשהמוצר מתפתח.',
+          },
+          {
+            icon: 'local',
+            title: 'עסקים מקומיים וחנויות',
+            text: 'חנויות, מסעדות וקליניקות — צריכים להימצא באזור שלהם: נוכחות נכונה במפות ובחיפוש המקומי, שעות פתיחה, טלפון בלחיצה אחת וביקורות — האתר עובד יחד עם פרופיל העסק בגוגל.',
+          },
         ],
       },
       {
@@ -184,6 +206,26 @@ export const SERVICES_EN: ServicePage[] = [
         ],
         paragraphs: [
           'The work can include definition, content structure, user experience, design, development and launch support. Before we start, the proposal defines what is included and what you will receive.',
+        ],
+      },
+      {
+        heading: 'What does your type of business need?',
+        cards: [
+          {
+            icon: 'scheduling',
+            title: 'Appointment-based services',
+            text: 'Cosmetologists, trainers, therapists and consultants — the site needs to turn a visit into a booking: online scheduling without a phone call, reminders that reduce no-shows, and ready answers to recurring questions.',
+          },
+          {
+            icon: 'digital',
+            title: 'Fully digital businesses',
+            text: 'Digital products, courses and startups — the site must explain fast what you get and why it is worth it: a focused page, proof and a clear call to action, on infrastructure that is easy to change as the product evolves.',
+          },
+          {
+            icon: 'local',
+            title: 'Local and brick-and-mortar',
+            text: 'Shops, restaurants and clinics — need to be found in their area: correct presence in maps and local search, opening hours, one-tap phone and reviews. The site works together with your Google Business Profile.',
+          },
         ],
       },
       {
