@@ -2992,6 +2992,43 @@ a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
   color: var(--accent);
 }
 
+/* ---- Light editorial pages: compact light hero on paper ----
+   Netanya landing + service pages share this composition. */
+.service-page-band {
+  background: var(--paper);
+  color: var(--ink);
+  /* --line was never defined; in the light band the hairline is the light one */
+  --line: var(--line-light);
+}
+.netanya-body {
+  --line: var(--line-light);
+}
+.service-page-band .page-hero,
+.netanya-hero {
+  min-height: 0;
+  padding-top: clamp(110px, 15svh, 150px);
+  padding-bottom: 40px;
+}
+.netanya-hero {
+  padding-inline: 0;
+}
+.service-page-band .page-hero__eyebrow,
+.netanya-hero .page-hero__eyebrow {
+  color: var(--accent-deep);
+}
+.service-page-band .page-hero__lead,
+.netanya-hero .page-hero__lead {
+  color: var(--ink-soft);
+}
+/* the dark-hero spot reservation still applies; on paper the spot keeps its card look */
+@media (min-width: 900px) {
+  .netanya-hero .page-hero__spot,
+  .service-page-band .page-hero__spot {
+    bottom: 40px;
+    width: clamp(200px, 20vw, 280px);
+  }
+}
+
 /* ---- Netanya landing page ----
    Built on the service-page primitives; this file only owns the layouts
    that are unique to the Netanya landing page. */

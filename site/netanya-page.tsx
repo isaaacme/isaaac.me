@@ -79,29 +79,30 @@ export function NetanyaPageView({ locale, copy }: { locale: Locale; copy: Copy }
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
-      <header className="site-screen site-screen--dark page-hero">
-        <div className="page-hero__spot" aria-hidden="true">
-          <Spot name="cliff" />
-        </div>
-        <p className="page-hero__eyebrow">נתניה · השרון · ישראל</p>
-        <h1 className="page-hero__title page-hero__title--article">
-          <span>אתרים שנמצאים בגוגל.</span>
-          <span className="page-hero__title-accent">בנויים בנתניה, מול הים.</span>
-        </h1>
-        <p className="page-hero__lead">
-          אני יצחק פלדמן, מעצב ומפתח שגר ועובד בנתניה. אני בונה אתרים, מערכות דיגיטליות ותהליכי AI לעסקים
-          שרוצים שהאתר שלהם יעשה עבודה אמיתית: יימצא בחיפוש, יסביר, ימכור ויקדם את הצעד הבא.
-          נמצאים בעיר או בסביבה? אפשר גם להיפגש לקפה.
-        </p>
-        <p className="service-page__hero-cta">
-          <Link className="btn btn--accent" href={localePath(locale, '/contact')}>{copy.chrome.cta}</Link>
-          {' '}
-          <Link className="btn btn--ghost" href="#services">מה אפשר לעשות יחד</Link>
-        </p>
-      </header>
+      
 
       <div className="site-screen site-screen--white netanya-body">
       <div className="netanya-body__inner">
+      <header className="page-hero netanya-hero">
+          <div className="page-hero__spot" aria-hidden="true">
+            <Spot name="cliff" />
+          </div>
+          <p className="page-hero__eyebrow">נתניה · השרון · ישראל</p>
+          <h1 className="page-hero__title page-hero__title--article">
+            <span>אתרים שנמצאים בגוגל.</span>
+            <span className="page-hero__title-accent">בנויים בנתניה, מול הים.</span>
+          </h1>
+          <p className="page-hero__lead">
+            אני יצחק פלדמן, מעצב ומפתח שגר ועובד בנתניה. אני בונה אתרים, מערכות דיגיטליות ותהליכי AI לעסקים
+            שרוצים שהאתר שלהם יעשה עבודה אמיתית: יימצא בחיפוש, יסביר, ימכור ויקדם את הצעד הבא.
+            נמצאים בעיר או בסביבה? אפשר גם להיפגש לקפה.
+          </p>
+          <p className="service-page__hero-cta">
+            <Link className="btn btn--accent" href={localePath(locale, '/contact')}>{copy.chrome.cta}</Link>
+            {' '}
+            <Link className="btn btn--ghost" href="#services">מה אפשר לעשות יחד</Link>
+          </p>
+        </header>
       <p className="netanya-note" data-reveal>
         שקיפות: אני לא חברת קידום שמוכרת חבילות חודשיות. אני בונה אתרים שמתחילים נכון — מבנה, מהירות, תוכן ומדידה —
         וזה הבסיס שבלעדיו שום קידום לא עובד.

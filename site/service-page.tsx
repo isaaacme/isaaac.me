@@ -17,7 +17,7 @@ export function ServicePageView({
 }) {
   const related = getServices(locale).filter((s) => s.slug !== service.slug);
   return (
-    <article className="service-page">
+    <div className="service-page-band"><article className="service-page">
       <header className="page-hero page-hero--short">
         <div className="page-hero__spot" aria-hidden="true">
           <Spot name={service.spot} />
@@ -79,6 +79,6 @@ export function ServicePageView({
           ))}
         </div>
       </nav>
-    </article>
+    </article></div>
   );
 }
