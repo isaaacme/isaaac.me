@@ -75,11 +75,11 @@ export function NetanyaPageView({ locale, copy }: { locale: Locale; copy: Copy }
     .filter((p) => p != null);
 
   return (
-    <article className="service-page netanya-page">
+    <article className="netanya-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
-      <header className="page-hero">
+      <header className="site-screen site-screen--dark page-hero">
         <div className="page-hero__spot" aria-hidden="true">
           <Spot name="cliff" />
         </div>
@@ -100,6 +100,8 @@ export function NetanyaPageView({ locale, copy }: { locale: Locale; copy: Copy }
         </p>
       </header>
 
+      <div className="site-screen site-screen--white netanya-body">
+      <div className="netanya-body__inner">
       <p className="netanya-note" data-reveal>
         שקיפות: אני לא חברת קידום שמוכרת חבילות חודשיות. אני בונה אתרים שמתחילים נכון — מבנה, מהירות, תוכן ומדידה —
         וזה הבסיס שבלעדיו שום קידום לא עובד.
@@ -199,6 +201,8 @@ export function NetanyaPageView({ locale, copy }: { locale: Locale; copy: Copy }
           </p>
         </div>
       </section>
+      </div>
+      </div>
     </article>
   );
 }

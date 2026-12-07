@@ -11,6 +11,11 @@ Bilingual (Hebrew default, RTL / English under `/en`) portfolio for isaaac.me, b
 - `www.isaaac.me` is 301-redirected to the apex by a Cloudflare Redirect Rule (zone-level, not in this repo).
 - Production env vars live in Dokploy, never in Git: `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, optional `CONTACT_FROM_EMAIL`.
 
+## Browser verification before shipping
+
+- ALWAYS open the local production build in a browser and visually inspect the full page before committing or pushing UI work. `npm run build` then `PORT=3100 node dist/standalone/server.js` and open the affected routes — desktop and mobile widths, scrolled through the whole page, not just the first viewport.
+- Never ship a page whose styles were only verified by class-name inspection or scaled-down screenshots. If a screenshot looks broken, assume it is broken until a real browser render says otherwise.
+
 ## Commands
 
 - `npm run dev` — vinext dev server (loads `.env`).
