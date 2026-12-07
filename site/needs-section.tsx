@@ -4,17 +4,15 @@ import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties }
 import type { Copy } from '@/content/copy';
 import type { Locale } from '@/lib/locale';
 import Link from 'next/link';
+import { SERVICE_HOME_LINKS, servicePath } from '@/content/services';
+import { localePath } from '@/lib/locale';
 import { ContactModal } from './contact-modal';
 import { NeedsDiagram, type DiagramType } from './needs-diagram';
 import { Ink, Wash, blob, line } from './sketch';
 
 const TYPES: DiagramType[] = ['site', 'flow', 'ai'];
 
-const SERVICE_LINKS = [
-  { label: 'לפרטים על עיצוב ובניית אתרים', href: '/services/websites' },
-  { label: 'לפרטים על אוטומציה לעסק', href: '/services/automation' },
-  { label: 'לפרטים על הדרכה והטמעת AI', href: '/services/ai-training' },
-];
+
 
 const CYCLE_MS = 6500;
 
@@ -123,11 +121,9 @@ export function NeedsSection({ locale, copy }: { locale: Locale; copy: Copy }) {
                     <span className="needs__example">{item.example}</span>
                     <ContactModal locale={locale} f={copy.extra.form} label={copy.chrome.cta} variant="needs__cta" />
                   </div>
-                  {locale === 'he' ? (
-                    <Link className="needs__service-link" href={SERVICE_LINKS[index].href}>
-                      {SERVICE_LINKS[index].label} ←
-                    </Link>
-                  ) : null}
+                  <Link className="needs__service-link" href={localePath(locale, servicePath(SERVICE_HOME_LINKS[locale][index].slug))}>
+                    {SERVICE_HOME_LINKS[locale][index].label} {locale === 'he' ? '←' : '→'}
+                  </Link>
                 </div>
                 {isActive && autoplay ? (
                   <span

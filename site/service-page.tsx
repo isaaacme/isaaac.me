@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { SERVICES, servicePath, type ServicePage } from '@/content/services';
+import { getServices, servicePath, type ServicePage } from '@/content/services';
+import { localePath } from '@/lib/locale';
 import { ContactModal } from './contact-modal';
 import { Spot } from './spots';
 import type { Copy } from '@/content/copy';
@@ -14,7 +15,7 @@ export function ServicePageView({
   locale: Locale;
   copy: Copy;
 }) {
-  const related = SERVICES.filter((s) => s.slug !== service.slug);
+  const related = getServices(locale).filter((s) => s.slug !== service.slug);
   return (
     <article className="service-page">
       <header className="page-hero page-hero--short">
@@ -28,7 +29,7 @@ export function ServicePageView({
           </p>
         ))}
         <p className="service-page__hero-cta">
-          <Link className="btn btn--accent" href="/contact">
+          <Link className="btn btn--accent" href={localePath(locale, '/contact')}>
             {service.primaryCta}
           </Link>
         </p>
@@ -51,8 +52,8 @@ export function ServicePageView({
           ))}
           {section.link ? (
             <p className="service-page__p">
-              <Link className="service-page__inline-link" href={section.link.href}>
-                {section.link.label} ←
+              <Link className="service-page__inline-link" href={localePath(locale, section.link.href)}>
+                {section.link.label} {locale === 'he' ? '←' : '→'}
               </Link>
             </p>
           ) : null}
@@ -71,7 +72,7 @@ export function ServicePageView({
         <h2 className="service-page__related-heading">{service.relatedHeading}</h2>
         <div className="service-page__related-links">
           {related.map((s) => (
-            <Link key={s.slug} className="service-page__related-link" href={servicePath(s.slug)}>
+            <Link key={s.slug} className="service-page__related-link" href={localePath(locale, servicePath(s.slug))}>
               <span className="service-page__related-label">{s.navLabel}</span>
               <span className="service-page__related-title">{s.title}</span>
             </Link>

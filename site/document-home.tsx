@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { SERVICE_HOME_LINKS, servicePath } from '@/content/services';
 import { getArticles } from '@/content/articles';
 import type { Copy } from '@/content/copy';
 import { projects } from '@/content/projects';
@@ -7,11 +8,7 @@ import { localePath, type Locale } from '@/lib/locale';
 import { ContactModal } from './contact-modal';
 
 
-const SERVICE_LINKS = [
-  { label: 'לפרטים על עיצוב ובניית אתרים', href: '/services/websites' },
-  { label: 'לפרטים על אוטומציה לעסק', href: '/services/automation' },
-  { label: 'לפרטים על הדרכה והטמעת AI', href: '/services/ai-training' },
-];
+
 
 export function DocumentHome({ locale, copy }: { locale: Locale; copy: Copy }) {
   const home = copy.home;
@@ -52,9 +49,7 @@ export function DocumentHome({ locale, copy }: { locale: Locale; copy: Copy }) {
               <h3>{item.problem}</h3>
               <p><strong>{item.solution}</strong></p>
               <p>{item.text}</p>
-              {locale === 'he' ? (
-                <p><Link href={SERVICE_LINKS[index].href}>{SERVICE_LINKS[index].label} ←</Link></p>
-              ) : null}
+              <p><Link href={localePath(locale, servicePath(SERVICE_HOME_LINKS[locale][index].slug))}>{SERVICE_HOME_LINKS[locale][index].label} {locale === 'he' ? '←' : '→'}</Link></p>
             </article>
           ))}
       </section>

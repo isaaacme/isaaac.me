@@ -2976,3 +2976,18 @@ a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
   max-width: 560px;
   font-size: 17px;
 }
+
+/* project page → service link */
+.project-service-link {
+  margin-top: 20px;
+}
+.project-service-link a {
+  color: var(--accent-deep);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  border-bottom: 1.5px solid currentColor;
+}
+.project-service-link a:hover {
+  color: var(--accent);
+}

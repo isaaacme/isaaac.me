@@ -6,14 +6,13 @@ import { pageMetadata } from '@/lib/seo';
 import { ServicePageView } from '@/site/service-page';
 
 const copy = getCopy('he');
-const service = getService('ai-training');
+const service = getService('ai-training', 'he');
 
 export const metadata: Metadata = pageMetadata({
   locale: 'he',
   path: `/services/ai-training`,
   title: service?.title ?? '',
   description: service?.metaDescription ?? '',
-  locales: ['he'],
 });
 
 export default function Page() {

@@ -24,7 +24,7 @@ export type ServicePage = {
   spot: SpotName;
 };
 
-export const SERVICES: ServicePage[] = [
+export const SERVICES_HE: ServicePage[] = [
   {
     slug: 'websites',
     navLabel: 'בניית אתרים',
@@ -144,10 +144,154 @@ export const SERVICES: ServicePage[] = [
   },
 ];
 
-export const SERVICES_GROUP_LABEL = 'שירותים';
 
-export function getService(slug: string): ServicePage | undefined {
-  return SERVICES.find((s) => s.slug === slug);
+export const SERVICES_EN: ServicePage[] = [
+  {
+    slug: 'websites',
+    navLabel: 'Websites',
+    title: 'Website design and development for businesses',
+    metaDescription:
+      'Website design and development for businesses with Isaac Feldman: definition, user experience, design and development. We start by understanding the business, define scope, and move through to launch.',
+    h1: 'A website that explains the business and makes it easy to get in touch',
+    intro: [
+      "I'm Isaac Feldman — a designer and developer. I build websites that help people understand what you offer, see your work, and know how to take the next step.",
+      "Whether you're starting from scratch or the current site no longer fits the business, we start with the goal: who the site is for, what matters to explain, and what you want visitors to do.",
+    ],
+    primaryCta: "Let's talk about your website",
+    sections: [
+      {
+        heading: 'What can we build together?',
+        bullets: [
+          'A business or service website',
+          'A portfolio',
+          'A landing page for a product or offer',
+          'An online store',
+          'Redesign and rebuild of an existing site',
+        ],
+        paragraphs: [
+          'The work can include definition, content structure, user experience, design, development and launch support. Before we start, the proposal defines what is included and what you will receive.',
+        ],
+      },
+      {
+        heading: 'How do we move forward?',
+        paragraphs: [
+          'We talk about the business and the need, define a scope of work, and move through design and development with clear points for feedback and approval.',
+        ],
+        link: { label: 'See the projects', href: '/projects' },
+      },
+    ],
+    finalHeading: 'What does your website need to do?',
+    finalParagraph: "Send a link to the current site, or write a few words about what you'd like to build. From there we'll find a starting point.",
+    finalCta: "Let's talk about your website",
+    relatedHeading: 'You can also simplify the work behind the website',
+    spot: 'launch',
+  },
+  {
+    slug: 'automation',
+    navLabel: 'Automation',
+    title: 'Business process automation and custom tools',
+    metaDescription:
+      'Business process automation and custom tools with Isaac Feldman. We map repetitive manual work, check what existing tools allow, and build a solution for a defined process.',
+    h1: 'Less manual work that repeats itself',
+    intro: [
+      'Copying data, scattered documents, and manually tracking every inquiry can turn simple tasks into endless work.',
+      'I help identify where work gets stuck, and build a tool or automation that fits your process.',
+    ],
+    primaryCta: "Let's see what can be simplified",
+    sections: [
+      {
+        heading: 'Where can automation help?',
+        bullets: [
+          'Collecting and organizing information from forms',
+          'Preparing documents and reports',
+          'Tracking tasks, inquiries and statuses',
+          'Moving information between existing tools',
+          'Reminders and follow-up tracking',
+        ],
+        paragraphs: [
+          'Before building, we check what the existing tools allow, where human review is needed, and whether the action should be automated at all.',
+        ],
+      },
+      {
+        heading: 'Start with one process',
+        paragraphs: [
+          "We map the current steps, choose a starting point, and define how we'll know the solution helps. Sometimes that takes automation, sometimes a small tool, and sometimes a simple change in how work is done.",
+        ],
+      },
+    ],
+    finalHeading: 'Which task do you do again and again?',
+    finalParagraph: 'Tell me what you do manually, which tools you use, and where the process gets tangled.',
+    finalCta: "Let's see what can be simplified",
+    relatedHeading: 'More ways to improve the work',
+    spot: 'proposal',
+  },
+  {
+    slug: 'ai-training',
+    navLabel: 'AI training',
+    title: 'Practical AI training and implementation for businesses and teams',
+    metaDescription:
+      'AI training and implementation for business owners and teams with Isaac Feldman. Choosing tools, practicing on real tasks, and building a workflow with human review.',
+    h1: 'Learn to work with AI through your own work',
+    intro: [
+      "You don't need to know every new tool. You need to understand where AI can help, how to work with it, and how to check the result.",
+      'I guide business owners and teams through hands-on familiarity with AI tools, using tasks they already do day to day.',
+    ],
+    primaryCta: "Let's talk about practical training",
+    sections: [
+      {
+        heading: 'What can we work on together?',
+        bullets: [
+          'Choosing the right tool for the task',
+          'Writing instructions and giving useful context',
+          'Writing, editing and checking content',
+          'Organizing information and preparing documents',
+          'Building a repeatable, verifiable workflow',
+        ],
+      },
+      {
+        heading: 'We work on a real task',
+        paragraphs: [
+          'We choose a task from your work, practice it together, and build a way of working you can continue on your own.',
+          'Along the way you also learn to spot mistakes, check outputs, and decide what information is appropriate to share with the tools.',
+          'The guidance can be tailored to one person or a team. Content, format and scope are defined by need.',
+        ],
+      },
+    ],
+    finalHeading: 'What would you like to use AI for?',
+    finalParagraph: 'Tell me who the training is for, and one task you would like to do more efficiently.',
+    finalCta: "Let's talk about practical training",
+    relatedHeading: 'From learning to tools and processes',
+    spot: 'talk',
+  },
+];
+
+import type { Locale } from '@/lib/locale';
+
+export const SERVICES_GROUP_LABEL: Record<Locale, string> = {
+  he: 'שירותים',
+  en: 'Services',
+};
+
+/** Descriptive homepage section links, per locale. */
+export const SERVICE_HOME_LINKS: Record<Locale, { label: string; slug: string }[]> = {
+  he: [
+    { label: 'לפרטים על עיצוב ובניית אתרים', slug: 'websites' },
+    { label: 'לפרטים על אוטומציה לעסק', slug: 'automation' },
+    { label: 'לפרטים על הדרכה והטמעת AI', slug: 'ai-training' },
+  ],
+  en: [
+    { label: 'More on website design & development', slug: 'websites' },
+    { label: 'More on business automation', slug: 'automation' },
+    { label: 'More on AI training & implementation', slug: 'ai-training' },
+  ],
+};
+
+export function getServices(locale: Locale): ServicePage[] {
+  return locale === 'en' ? SERVICES_EN : SERVICES_HE;
+}
+
+export function getService(slug: string, locale: Locale = 'he'): ServicePage | undefined {
+  return getServices(locale).find((s) => s.slug === slug);
 }
 
 export function servicePath(slug: string): string {

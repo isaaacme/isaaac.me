@@ -46,10 +46,10 @@ const PAGE_MAP: [string, string][] = [
   ['/bio', '/'],
   ['/links', '/'],
   ['/ai', '/'],
-  ['/ai/services', '/'],
+  ['/ai/services', '/services/ai-training'],
+  ['/ai/workshops', '/services/ai-training'],
   ['/design', '/'],
   ['/design/services', '/'],
-  ['/ai/workshops', '/contact'],
   ['/ai-app-launch', '/contact'],
   ['/lets-talk', '/contact'],
   ['/schedule', '/contact'],
@@ -133,8 +133,12 @@ const LEGACY_SERVICE_MAP: [string, string][] = [
 const serviceRedirects = SOURCE_LOCALES.flatMap((loc) => {
   if (loc === '/en') {
     return [
-      { source: '/en/services', destination: '/en/contact', permanent: true },
-      { source: '/en/services/:path*', destination: '/en/contact', permanent: true },
+      { source: '/en/services', destination: '/en#needs', permanent: true },
+      ...LEGACY_SERVICE_MAP.map(([src, dst]) => ({
+        source: `/en${src}`,
+        destination: dst === '/contact' ? '/en/contact' : `/en${dst}`,
+        permanent: true,
+      })),
     ];
   }
   const t = targetPrefix(loc);

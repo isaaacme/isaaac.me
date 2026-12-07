@@ -78,6 +78,16 @@ export function ProjectPage({
       <section className="project-body">
         <div className="prose">
           <p className="project-description">{localized.description}</p>
+          {project.he.services.includes('פיתוח אתרי אינטרנט') && (
+            <p className="project-service-link">
+              <Link href={localePath(locale, '/services/websites')}>
+                {locale === 'he'
+                  ? 'לפרטים על שירות עיצוב ובניית אתרים'
+                  : 'More on the website design & development service'}{' '}
+                {locale === 'he' ? '←' : '→'}
+              </Link>
+            </p>
+          )}
         </div>
 
         {gallery.length > 0 && (
