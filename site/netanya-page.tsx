@@ -75,37 +75,38 @@ export function NetanyaPageView({ locale, copy }: { locale: Locale; copy: Copy }
     .filter((p) => p != null);
 
   return (
-    <>
+    <article className="service-page netanya-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
-      <header className="neta-hero">
-        <div className="neta-hero__text">
-          <p className="svc-eyebrow">נתניה · השרון · ישראל</p>
-          <h1 className="svc-title neta-title">
-            אתרים שנמצאים בגוגל.
-            <span className="neta-title__accent"> בנויים בנתניה, מול הים.</span>
-          </h1>
-          <p className="svc-lead">
-            אני יצחק פלדמן, מעצב ומפתח שגר ועובד בנתניה. אני בונה אתרים, מערכות דיגיטליות ותהליכי AI לעסקים
-            שרוצים שהאתר שלהם יעשה עבודה אמיתית: יימצא בחיפוש, יסביר, ימכור ויקדם את הצעד הבא.
-            נמצאים בעיר או בסביבה? אפשר גם להיפגש לקפה.
-          </p>
-          <div className="svc-actions">
-            <Link className="btn btn--primary" href={localePath(locale, '/contact')}>{copy.chrome.cta}</Link>
-            <Link className="btn btn--ghost" href="#services">מה אפשר לעשות יחד</Link>
-          </div>
+      <header className="page-hero">
+        <div className="page-hero__spot" aria-hidden="true">
+          <Spot name="cliff" />
         </div>
-        <Spot name="cliff" className="neta-hero__spot" />
+        <p className="page-hero__eyebrow">נתניה · השרון · ישראל</p>
+        <h1 className="page-hero__title page-hero__title--article">
+          <span>אתרים שנמצאים בגוגל.</span>
+          <span className="page-hero__title-accent">בנויים בנתניה, מול הים.</span>
+        </h1>
+        <p className="page-hero__lead">
+          אני יצחק פלדמן, מעצב ומפתח שגר ועובד בנתניה. אני בונה אתרים, מערכות דיגיטליות ותהליכי AI לעסקים
+          שרוצים שהאתר שלהם יעשה עבודה אמיתית: יימצא בחיפוש, יסביר, ימכור ויקדם את הצעד הבא.
+          נמצאים בעיר או בסביבה? אפשר גם להיפגש לקפה.
+        </p>
+        <p className="service-page__hero-cta">
+          <Link className="btn btn--accent" href={localePath(locale, '/contact')}>{copy.chrome.cta}</Link>
+          {' '}
+          <Link className="btn btn--ghost" href="#services">מה אפשר לעשות יחד</Link>
+        </p>
       </header>
 
-      <p className="neta-honest">
+      <p className="netanya-note" data-reveal>
         שקיפות: אני לא חברת קידום שמוכרת חבילות חודשיות. אני בונה אתרים שמתחילים נכון — מבנה, מהירות, תוכן ומדידה —
         וזה הבסיס שבלעדיו שום קידום לא עובד.
       </p>
 
-      <section className="svc-section" id="services" aria-labelledby="neta-services">
-        <h2 id="neta-services" className="svc-h2">מה אפשר לעשות יחד</h2>
+      <section className="service-page__section" id="services" aria-labelledby="neta-services" data-reveal>
+        <h2 id="neta-services" className="service-page__h2">מה אפשר לעשות יחד</h2>
         <div className="neta-services">
           {serviceKeys.map((key) => {
             const service = getService(key, 'he');
@@ -114,7 +115,7 @@ export function NetanyaPageView({ locale, copy }: { locale: Locale; copy: Copy }
               <Link key={key} className="neta-service" href={servicePath(key)}>
                 <h3 className="neta-service__title">{service.title}</h3>
                 <p className="neta-service__blurb">{serviceBlurbs[key]}</p>
-                <span className="neta-service__cta">לפרטים על השירות ←</span>
+                <span className="neta-service__cta">לפרטים על השירות&nbsp;←</span>
               </Link>
             );
           })}
@@ -126,10 +127,10 @@ export function NetanyaPageView({ locale, copy }: { locale: Locale; copy: Copy }
         </ul>
       </section>
 
-      <section className="svc-section neta-local" aria-labelledby="neta-local">
+      <section className="service-page__section neta-local" aria-labelledby="neta-local" data-reveal>
         <div className="neta-local__head">
-          <h2 id="neta-local" className="svc-h2">היתרון המקומי</h2>
-          <p className="svc-lead">אפשר לבנות אתר מכל מקום. אבל כששנינו באזור, יש דברים שקורים רק פנים אל פנים.</p>
+          <h2 id="neta-local" className="service-page__h2">היתרון המקומי</h2>
+          <p className="service-page__p">אפשר לבנות אתר מכל מקום. אבל כששנינו באזור, יש דברים שקורים רק פנים אל פנים.</p>
         </div>
         <Spot name="elevator" className="neta-local__spot" />
         <ul className="neta-points">
@@ -145,8 +146,8 @@ export function NetanyaPageView({ locale, copy }: { locale: Locale; copy: Copy }
         </p>
       </section>
 
-      <section className="svc-section" aria-labelledby="neta-process">
-        <h2 id="neta-process" className="svc-h2">איך התהליך עובד</h2>
+      <section className="service-page__section" aria-labelledby="neta-process" data-reveal>
+        <h2 id="neta-process" className="service-page__h2">איך התהליך עובד</h2>
         <ol className="neta-steps">
           {steps.map(([title, text, spot], index) => (
             <li key={title} className="neta-step">
@@ -161,8 +162,8 @@ export function NetanyaPageView({ locale, copy }: { locale: Locale; copy: Copy }
         </ol>
       </section>
 
-      <section className="svc-section" aria-labelledby="neta-work">
-        <h2 id="neta-work" className="svc-h2">עבודות שכבר באוויר</h2>
+      <section className="service-page__section" aria-labelledby="neta-work" data-reveal>
+        <h2 id="neta-work" className="service-page__h2">עבודות שכבר באוויר</h2>
         <div className="neta-projects">
           {featured.map((project) => (
             <Link key={project.slug} className="neta-project" href={localePath(locale, `/projects/${project.slug}`)}>
@@ -176,8 +177,8 @@ export function NetanyaPageView({ locale, copy }: { locale: Locale; copy: Copy }
         </p>
       </section>
 
-      <section className="svc-section neta-faq" aria-labelledby="neta-faq">
-        <h2 id="neta-faq" className="svc-h2">שאלות נפוצות</h2>
+      <section className="service-page__section neta-faq" aria-labelledby="neta-faq" data-reveal>
+        <h2 id="neta-faq" className="service-page__h2">שאלות נפוצות</h2>
         <div className="neta-faq__list">
           {faqs.map(([q, a]) => (
             <details key={q} className="neta-faq__item">
@@ -188,16 +189,16 @@ export function NetanyaPageView({ locale, copy }: { locale: Locale; copy: Copy }
         </div>
       </section>
 
-      <section className="svc-section neta-cta" aria-labelledby="neta-cta">
+      <section className="service-page__section neta-cta" aria-labelledby="neta-cta" data-reveal>
         <Spot name="paraglider" className="neta-cta__spot" />
         <div>
-          <h2 id="neta-cta" className="svc-h2">גרים או עובדים בנתניה? בואו נדבר.</h2>
-          <p className="svc-lead">שיחת התאמה קצרה: בטלפון, בזום או על קפה בעיר. נבין מה האתר אמור לעשות ומה הדרך הקצרה לשם.</p>
-          <div className="svc-actions">
-            <Link className="btn btn--primary" href={localePath(locale, '/contact')}>{copy.chrome.cta}</Link>
-          </div>
+          <h2 id="neta-cta" className="service-page__h2">גרים או עובדים בנתניה? בואו נדבר.</h2>
+          <p className="service-page__p">שיחת התאמה קצרה: בטלפון, בזום או על קפה בעיר. נבין מה האתר אמור לעשות ומה הדרך הקצרה לשם.</p>
+          <p className="service-page__hero-cta">
+            <Link className="btn btn--accent" href={localePath(locale, '/contact')}>{copy.chrome.cta}</Link>
+          </p>
         </div>
       </section>
-    </>
+    </article>
   );
 }
