@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { Copy } from '@/content/copy';
 import { localePath, type Locale } from '@/lib/locale';
 import { SERVICES_GROUP_LABEL, getServices, servicePath } from '@/content/services';
+import { ServicesDropdown } from './services-dropdown';
 import { ContactModal } from './contact-modal';
 import { LocaleSwitch } from './locale-switch';
 import { MobileNav } from './mobile-nav';
@@ -23,16 +24,7 @@ export function SiteHeader({ locale, copy }: { locale: Locale; copy: Copy }) {
       </Link>
       <nav className="site-header__nav" aria-label={copy.chrome.mainNav}>
         <Link href={localePath(locale, '/projects')}>{copy.extra.nav.work}</Link>
-        <details className="site-header__dropdown">
-          <summary>{SERVICES_GROUP_LABEL[locale]}</summary>
-          <div className="site-header__dropdown-menu">
-            {getServices(locale).map((service) => (
-              <Link key={service.slug} href={localePath(locale, servicePath(service.slug))}>
-                {service.navLabel}
-              </Link>
-            ))}
-          </div>
-        </details>
+        <ServicesDropdown locale={locale} />
         <Link href={localePath(locale, '/posts')}>{copy.extra.nav.articles}</Link>
         <ContactModal
           locale={locale}
