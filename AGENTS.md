@@ -55,7 +55,7 @@ Last audited with axe-core (wcag2a/2aa/21a/21aa + best-practice) via Playwright:
 ## Theme previews
 
 - Palette definitions live in `app/themes.css`; shared semantic tokens and component styles live in `app/globals.css`. Both locale layouts load them.
-- `site/style-mode.tsx` defines six complete appearance presets (layout, palette, typography), persisted as `isaaac-preview-preset`. The provider applies `data-preset`, `data-style`, `data-theme`, and `data-font` together. `site/theme-picker.tsx` is the six-dot preview UI; it must not independently override those attributes.
+- `site/style-mode.tsx` still defines the appearance presets, but the picker UI was removed: the preset is pinned to `studio` and visitors always see the default look. The provider still applies `data-preset`/`data-style`/`data-theme`/`data-font` and the preset favicon. `site/theme-picker.tsx` is unused and kept only as reference.
 - Classic and Maximalist homepage variants share content and SEO; `site/maximalist-home.tsx` and `app/maximalist.css` own the experimental presentation. Detail pages retain their existing layouts while inheriting the chosen palette and typography.
 - Use theme tokens for site UI, including project navigation and modal buttons. Keep project images, third-party logo colors, and semantic success/error indicators independent of palette changes.
 

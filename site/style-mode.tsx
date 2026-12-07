@@ -17,16 +17,7 @@ type Preset = typeof appearancePresets[number];
 const key = 'isaaac-preview-preset';
 const changeEvent = 'isaaac-preset-change';
 const getServerPreset = (): PresetId => 'studio';
-const getSavedPreset = (): PresetId => {
-  try {
-    const saved = localStorage.getItem(key);
-    const match = appearancePresets.find((preset) => preset.id === saved);
-    if (match) return match.id;
-    const legacyLayout = localStorage.getItem('isaaac-preview-style') === 'maximalist' ? 'maximalist' : 'classic';
-    const legacyPalette = localStorage.getItem('isaaac-preview-theme');
-    return appearancePresets.find((preset) => preset.layout === legacyLayout && preset.palette === legacyPalette)?.id ?? (legacyLayout === 'maximalist' ? 'archive' : 'studio');
-  } catch { return 'studio'; }
-};
+const getSavedPreset = (): PresetId => 'studio';
 const subscribe = (notify: () => void) => {
   window.addEventListener('storage', notify);
   window.addEventListener(changeEvent, notify);

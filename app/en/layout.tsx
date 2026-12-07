@@ -4,7 +4,6 @@ import '@fontsource/instrument-serif/400.css';
 import '@fontsource/jetbrains-mono/400.css';
 import '@/app/globals.css';
 import '@/app/themes.css';
-import { ThemePicker } from '@/site/theme-picker';
 import { StyleModeProvider } from '@/site/style-mode';
 import '@/app/maximalist.css';
 import '@/app/document.css';
@@ -40,7 +39,6 @@ export default function EnLayout({
         <SiteFooter locale="en" copy={copy} />
         <AnalyticsTracker />
         <CookieNotice locale="en" copy={copy.cookie} />
-        <ThemePicker locale="en" />
         </StyleModeProvider>
       </body>
     </html>
