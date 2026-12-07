@@ -192,6 +192,8 @@ License, aspect ratio, file weight, and caption truth matter to me no less than 
 
 This experiment did not prove to me that a free model is always enough. It proved to me that a well-built prompt can give even a free model an excellent starting point, if I am willing to give it time.
 
+If you want to turn this kind of idea into a context document before opening a conversation, try the [Field Guide V2 context tool](/en/posts/field-guide-v2). And if the question is why “free” can still cost time and attention, I wrote about that in [How much does a token cost?](/en/posts/how-much-does-a-token-cost).
+
 Four more short answers
 
 ### Was it really a one-prompt experiment?
@@ -206,6 +208,8 @@ I wanted to test a free model considered strong without judging it by speed. My 
 
 I let GLM 5.2 work inside an agent environment with access to search and the project files. After I permitted it to use free media, it searched, checked, downloaded, and saved the files. The model alone does not download assets; the agent connecting it to tools does.
 
+To see how to build this kind of agent environment without committing to one model, read the [Pi Coding Agent guide](/en/posts/pi-coding-agent-ai-agent-harness-local-models).
+
 ### Why did I give up generating the videos with Comfy?
 
 I wanted six photorealistic clips of real places. When good Pexels videos already exist, generative creation would have added cost and uncertainty without improving the experiment. I was interested in seeing how the agent chooses and integrates real material.
@@ -215,3 +219,5 @@ The project and the sources
 Want to start learning how to do this?
 
 You can start with a free intro call and check what is right for you to learn or build. If you already have a question, a process, or a project on the table, you can book a focused hour and work on it together.
+
+If this is the way of working you want to learn properly, see the [AI training and implementation service](/en/services/ai-training).

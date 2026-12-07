@@ -58,6 +58,7 @@ export const SERVICES_HE: ServicePage[] = [
         paragraphs: [
           'העבודה יכולה לכלול אפיון, מבנה תוכן, חוויית משתמש, עיצוב, פיתוח וליווי בהשקה. לפני שמתחילים, מגדירים בהצעה מה כלול ומה תקבלו.',
         ],
+        link: { label: 'ככה בוחרים ספק לאתר ב־2026', href: '/posts/how-to-choose-a-website-vendor-2026' },
       },
       {
         heading: 'איזה אתר מתאים לסוג העסק שלכם?',
@@ -128,6 +129,7 @@ export const SERVICES_HE: ServicePage[] = [
         paragraphs: [
           'ממפים את השלבים הקיימים, בוחרים נקודת התחלה ומגדירים איך נדע שהפתרון מועיל. לפעמים נדרשת אוטומציה, לפעמים כלי קטן ולפעמים שינוי פשוט בדרך העבודה.',
         ],
+        link: { label: 'כלי קצר להפוך בעיה למסמך הקשר', href: '/posts/field-guide-v2' },
       },
     ],
     finalHeading: 'איזו משימה אתם עושים שוב ושוב?',
@@ -169,6 +171,7 @@ export const SERVICES_HE: ServicePage[] = [
           'בדרך לומדים גם לזהות טעויות, לבדוק תוצרים ולהחליט איזה מידע מתאים לשתף עם הכלים.',
           'אפשר להתאים את הליווי לאדם אחד או לצוות. את התוכן, הפורמט וההיקף מגדירים לפי הצורך.',
         ],
+        link: { label: 'איך נראית עבודה עם סוכן קוד ומודלים מתחלפים', href: '/posts/pi-coding-agent-ai-agent-harness-local-models' },
       },
     ],
     finalHeading: 'במה הייתם רוצים להשתמש ב־AI?',
@@ -207,6 +210,7 @@ export const SERVICES_EN: ServicePage[] = [
         paragraphs: [
           'The work can include definition, content structure, user experience, design, development and launch support. Before we start, the proposal defines what is included and what you will receive.',
         ],
+        link: { label: 'How to choose a website vendor in 2026', href: '/posts/how-to-choose-a-website-vendor-2026' },
       },
       {
         heading: 'What does your type of business need?',
@@ -277,6 +281,7 @@ export const SERVICES_EN: ServicePage[] = [
         paragraphs: [
           "We map the current steps, choose a starting point, and define how we'll know the solution helps. Sometimes that takes automation, sometimes a small tool, and sometimes a simple change in how work is done.",
         ],
+        link: { label: 'A short tool for turning a problem into a context document', href: '/posts/field-guide-v2' },
       },
     ],
     finalHeading: 'Which task do you do again and again?',
@@ -318,6 +323,7 @@ export const SERVICES_EN: ServicePage[] = [
           'Along the way you also learn to spot mistakes, check outputs, and decide what information is appropriate to share with the tools.',
           'The guidance can be tailored to one person or a team. Content, format and scope are defined by need.',
         ],
+        link: { label: 'What working with a coding agent and replaceable models looks like', href: '/posts/pi-coding-agent-ai-agent-harness-local-models' },
       },
     ],
     finalHeading: 'What would you like to use AI for?',

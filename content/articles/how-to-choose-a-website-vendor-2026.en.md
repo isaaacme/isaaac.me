@@ -26,6 +26,8 @@ Your job is to explain what the business needs to achieve.
 
 A website isn't just a technological deliverable. It's a work tool for marketing, sales, content, SEO, campaigns, measurement and automation.
 
+If that is how you want the site to work, it is worth seeing what [building a business website that starts from business needs](/en/services/websites) looks like.
+
 So the first questions shouldn't be:
 
 - Where does the content live?
@@ -556,6 +558,8 @@ Messaging changes.
 
 If the architecture was designed as if the site "ends" on launch day, it probably doesn't fit how a modern business works.
 
+That is another reason the technical foundation should be sound from day one; the [complete technical SEO guide](/en/posts/technical-seo-guide) explains what Google needs in order to find, crawl and understand the site.
+
 ---
 
 ## How a vendor should present a solution
@@ -662,3 +666,5 @@ Headless can be an excellent middle ground between a traditional CMS and custom 
 AI and vibe coding change the speed and cost of development, but not the goal.
 
 **The technology is the vendor's responsibility. The business capability is the product.**
+
+If you are considering a new website or an upgrade and want the conversation to start with business goals rather than a framework, [let's talk](/en/contact).

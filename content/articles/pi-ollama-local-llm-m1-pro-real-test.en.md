@@ -140,6 +140,8 @@ So there's a difference between the two outcomes:
 
 > The free model managed to create a page. But the path to fixing and improving it still required a lot of steering from me.
 
+If this is the part that feels most backwards — describing in words a change you can simply see — I collected [five tools that bring visual editing back into vibe coding](/en/posts/vibe-coding-visual-website-builders).
+
 ### I also tried shortening the conversations with caveman
 
 To try to shorten the conversations, I installed a Pi extension called caveman.
@@ -191,6 +193,8 @@ My metric going forward is much simpler now:
 > **Not just "did a website come out?", but "how many times did I have to explain again to get there?"**
 
 The price of the work also includes time, attention and frustration, not just money. The model was free. My time wasn't.
+
+That is also why I ask not only how many tokens were spent, but [how much it costs to get the work done right](/en/posts/how-much-does-a-token-cost).
 
 ## Frequently asked questions
 

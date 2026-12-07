@@ -72,6 +72,8 @@ Forbidden defaults
 
 `Design MD` is a structured design document in Markdown. It isn't a corporate brief, a vague mood board or a one-line prompt; it's a practical working document you can paste into an AI tool.
 
+If you need help turning a problem or idea into this kind of document, [Field Guide V2](/en/posts/field-guide-v2) is built for exactly that. For a file-based example of turning one visual reference into reusable design rules, see [Design clone to system](/en/posts/design-clone-to-system).
+
 ```markdown
 # Design MD
 
@@ -384,8 +386,12 @@ References
 
 Chat is for thinking. Design tools are for making. Implementation is for shipping.
 
+For websites, part of the implementation step can return to visual editing instead of another round of prompts; I wrote about that in the [visual tools guide for vibe coding](/en/posts/vibe-coding-visual-website-builders).
+
 When the process is strong, AI becomes useful. When the process is weak, AI produces weak work faster.
 
 ## From a written guide. To a process that works for you.
 
 You can start with one process, map it together and pick the AI point that will actually save work.
+
+You can do that through [practical AI training and implementation](/en/services/ai-training), around a real process from your work.

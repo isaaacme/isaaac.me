@@ -18,6 +18,8 @@ For years, a visual editor solved that moment in an almost physical action: you 
 
 The interesting category right now isn't "another AI-based site generator". It's also not a return to a closed website builder. These are tools trying to allow a sensible division of labor: the agent builds a lot, the human decides visually, and the site stays a project you can understand, maintain and publish. It's also the natural continuation of what I wrote about [what a coding agent needs to know about a real work environment](/en/posts/10-things-every-vibe-coder-should-know) and about [shared context for coding agents](/en/posts/claude-code-multiplier): the capability isn't only to generate files, but to work confidently on an existing system.
 
+If you are still choosing what base to start from, the [open-source starting-points guide for vibe coding](/en/posts/vibe-coding-open-source-resource-guide) organizes the options by product type.
+
 A text prompt is good for defining intent. A visual canvas is good for deciding between options. Code is good when you need to fine-tune the system. Good work switches between them without drama.
 
 ## What to remember before choosing a tool
@@ -199,6 +201,8 @@ Stacki is explicitly meant for local Astro projects: it runs the project's dev s
 ### Can you leave these tools in the future?
 
 It depends on the tool and the project type. Stacki works directly in Astro files; Instatic publishes plain HTML to a server you control; TeleportHQ allows code export; and Webstudio provides export and self-hosting. For Nordcraft, check the hosting and project path before committing, because the work happens in its visual development environment.
+
+If you do not want to own this whole process yourself, you can also build or upgrade a business website through the [website-building service that starts from business needs](/en/services/websites).
 
 ## Go deeper, verify, then choose
 

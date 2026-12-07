@@ -140,6 +140,8 @@ I used Impeccable as a frontend craft review pass. It helped me see places where
 
 But the real value wasn't "fixing the page", it was turning every fix into a reusable rule. You generate, inspect the real page, find a flaw, write down the constraint. Next time you don't start from zero.
 
+This is the same muscle as the broader [AI design field guide](/en/posts/ai-design-field-guide): references become decisions, decisions become constraints, and only then does generation start.
+
 ## You don't need an agent to use the method
 
 I used an agent to speed up parts of the work, but the thing that stayed after the experiment doesn't depend on the agent: it's Markdown files, JSON, HTML, assets and a helper file. You can do this process yourself:
@@ -153,6 +155,8 @@ I used an agent to speed up parts of the work, but the thing that stayed after t
 7. Return every discovered mistake to the helper file.
 
 An agent can be fast, but the text files are what makes the work repeatable. That was the whole idea of the experiment: not just to build a page that looks good, but to build a way to take one design decision, explain it precisely, and replicate the method across an entire site without losing direction along the way.
+
+If the next question is how a human can keep making visual decisions after the agent builds the structure, compare the tools in the [visual website builders guide](/en/posts/vibe-coding-visual-website-builders).
 
 ## Attached files
 

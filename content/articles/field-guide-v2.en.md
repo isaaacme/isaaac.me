@@ -59,6 +59,8 @@ From there it walks you through the important questions, and at the end it produ
 
 That file does not belong to ChatGPT, Claude, Codex, or any other tool. It is yours. You can download it, edit it, keep it inside the project, and give it to any model or agent you choose to work with.
 
+If this document becomes a permanent part of the project, you can go one step further and keep working agreements in a [shared AGENTS.md for coding agents](/en/posts/claude-code-multiplier).
+
 And that is maybe the most important part. The bigger the role we give AI in our work, the less the context of the work should be locked inside a single conversation. It should become an asset that can be read, changed, transferred, and kept.
 
 Field Guide V2 is meant to help create that asset.
@@ -87,7 +89,9 @@ Put into the document the audience, the current message, what is actually happen
 
 ## Want help turning the context into a work plan?
 
-We can schedule an intro call, go over what already exists together, and choose the next step, from a landing page to an internal tool or a campaign.
+We can schedule an [intro call](/en/contact), go over what already exists together, and choose the next step, from a landing page to an internal tool or a campaign.
+
+If the next step is an internal process that needs simplifying, it is also worth reading about [business process automation and custom tools](/en/services/automation).
 
 ## Where do we start?
 
@@ -104,6 +108,8 @@ No AI call happens here: your answers are saved only in your browser, and the do
 Copy or download the file, open a new conversation in any AI tool, and paste it at the start of the conversation.
 
 This document is enough to get started. If later you want to build a workflow tailored to your business or team, we can go deeper together.
+
+That is also the goal of [practical AI training and implementation](/en/services/ai-training): building a working habit around a real task, not collecting generic tips.
 
 - **software** Tool or system
 

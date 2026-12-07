@@ -94,9 +94,13 @@ The moment you move from a regular conversation to agents, the problem gets bigg
 
 If a requirement appears in five files, maybe you need a single source of truth. If a 40,000-word documentation contains two paragraphs relevant to the current task, retrieval can be more sensible than putting the entire document into context. If an agent finished a phase of a project, you can keep a compact state: what was done, what was decided, what must not be changed and what is still open. That's no longer "how to save on tokens". It's a question of how to manage information for AI.
 
+That is also why I like keeping working agreements and decisions in a shared repository file, as in the [AGENTS.md that turns a repo into a shared workroom for coding agents](/en/posts/claude-code-multiplier).
+
 ## A toolbox that doesn't depend on the model
 
 If the goal is to build a workflow that can move between models, providers and harnesses, I use a few simple rules.
+
+The Pi experiment came out of exactly that question: [how to build an agent harness without committing to one model](/en/posts/pi-coding-agent-ai-agent-harness-local-models).
 
 ### Write instructions around the work, not the model
 
@@ -169,3 +173,5 @@ And a language should stay the language in which the idea is most precisely expl
 The answer is: it depends. It depends on the model, the provider, the tokenizer, the language, the input, the output, caching, reasoning, the tools the agent runs, the number of runs and the context we're hauling. And above all, it depends on what we're trying to achieve. So maybe that's simply not the right question. The more interesting question is: how much representation do we need to convey enough meaning to get the work done right? Fewer words don't necessarily mean fewer tokens. Fewer tokens don't necessarily mean less money. English isn't necessarily more efficient than another language just because a particular tokenizer represents it in fewer tokens.
 
 And less money per run doesn't necessarily mean cheaper work if more runs are needed. But if you can remove noise, duplication and linguistic wrapping without losing facts, constraints or intent, you're not just shrinking context. You're improving the way you convey information to machines. And that way can keep working even when the language, the model or the machine changes.
+
+If you want to build this kind of workflow around real business or team tasks, that is exactly the goal of [practical AI training and implementation](/en/services/ai-training).

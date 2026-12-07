@@ -84,7 +84,7 @@ Speed tools, crawlers and Search Console look at different things.
 
 ## Need hands on the site, not another report?
 
-We can map the pages, redirects, indexing and measurement, and translate it into a fix list ordered by impact, not by noise.
+We can [schedule a conversation](/en/contact) and map the pages, redirects, indexing and measurement together, then translate it into a fix list ordered by impact, not by noise.
 
 ## Before you open the next report
 

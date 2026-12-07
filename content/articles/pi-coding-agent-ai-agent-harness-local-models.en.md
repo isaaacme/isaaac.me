@@ -31,9 +31,9 @@ That wrapper is what's called, in this context, a **harness**.
 
 ## Two complementary resources before we continue
 
-- The AI design field guide: a framework for thinking, execution and implementation
+- [The AI design field guide](/en/posts/ai-design-field-guide): a framework for thinking, execution and implementation
 
-- Shared context for every coding agent, an AGENTS.md that stays with the project
+- [Shared context for every coding agent](/en/posts/claude-code-multiplier), an AGENTS.md that stays with the project
 
 ## So what is a harness?
 
@@ -106,6 +106,8 @@ Check how far you can get with cloud services before you start paying.
 Open access to various commercial models through a single API, by price, speed and capability.
 
 [OpenRouter](https://openrouter.ai/docs/quickstart) aggregates access to hundreds of models through one API.
+
+The price question is more complicated than it looks, as I wrote in [How much does a token cost?](/en/posts/how-much-does-a-token-cost).
 
 ### Automatic routing
 
@@ -211,7 +213,7 @@ we'll check the hardware, find the strongest local model that runs usefully, and
 
 - **Then find the limit.** Give the same model a complex task and see where quality drops.
 
-- **Next chapter moves to local LLM.** Compare a local model on the same task.
+- **Next chapter moves to local LLM.** [Compare a local model on the same task](/en/posts/pi-ollama-local-llm-m1-pro-real-test).
 
 - Later we'll add cloud models, OpenRouter and automatic model routing.
 

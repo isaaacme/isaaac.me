@@ -20,6 +20,8 @@ When we write a prompt, the process begins long before the model receives anythi
 
 That's not necessarily a problem when we want to phrase a clear question or get a focused answer. But the more complex the task, the more that editing can delete exactly the details the model could have used to understand us better. Our thought process is full of corrections, reservations, exceptions, connections between things and partial decisions. We tell ourselves "actually no", "wait, before that I need to check something else", "if that happens then we need a different route", or "I'm still not sure how this part should work". In good writing, much of this disappears. For an AI, it can be some of the most useful context there is.
 
+If you want to turn this kind of stream of thought into a structured work document before opening a new conversation, try the [Field Guide V2 context tool](/en/posts/field-guide-v2).
+
 Suppose I want to build a lead-handling process. If I write it tidily, I might phrase something like: "take the new leads, check which of them fit the business, fill in missing information and send me the best ones". That's a clear request, but it's also relatively poor in information.
 
 If I speak instead of write, I'd probably say something closer to: "I want to take all the leads that came in, but before doing anything with them we need to check they're even relevant for us. Maybe by company size and industry. Actually, location matters too. Then, if an email or company info is missing, we need to fill it in. And then I'd want to rank them by fit, maybe from one to a hundred, and I'm still not entirely sure how that ranking should work. If someone's above eighty, I probably want to see them right away. The rest can stay on the side for now."
@@ -110,6 +112,8 @@ If so, maybe the best way to understand an agent isn't to give it a name and an 
 
 Once the process is visible, the agent stops being a black box and becomes something you can examine, change and understand.
 
+And for those who want to see how an agent actually connects to a model, files and tools, the [Pi Coding Agent guide](/en/posts/pi-coding-agent-ai-agent-harness-local-models) breaks those layers down.
+
 ## The same interface can also become a better way to debug AI
 
 This is no less important than the building process itself. Today, when an AI system does something we didn't want, we usually go back to the chat and ask "why did you do that?" and then we get a retrospective explanation that doesn't always really help us understand where the problem was created.
@@ -133,3 +137,5 @@ That's the direction I'm trying to explore with Greenhouse. Not another interfac
 Maybe the best user interface for AI isn't a prompt box, and maybe it's also not voice or a diagram on their own. Maybe all of these are just different ways of reaching the thing that really matters to transmit to the computer: the thought itself.
 
 Voice is currently one of the best ways to get it out of your head, and Greenhouse is my attempt to give it a shape you can see, edit, understand and eventually also run.
+
+If there is a business process you can describe in words but cannot yet simplify in a system, you can examine it through [business process automation and custom tools](/en/services/automation).

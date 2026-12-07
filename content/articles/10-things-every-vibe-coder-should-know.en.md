@@ -333,6 +333,10 @@ And that's exactly the point where vibe coding starts turning from a game into s
 
 The AI still does most of the technical work, but now you understand the playground it's playing on. **And that, in my eyes, is the difference between using vibe coding and actually knowing how to work with vibe coding.**
 
+Once the basic map is clear, there are two complementary ways forward: the [open-source starting-points guide for vibe coding](/en/posts/vibe-coding-open-source-resource-guide) helps you choose a base for a real project. The [Pi Coding Agent guide](/en/posts/pi-coding-agent-ai-agent-harness-local-models) shows how an agent connects to files, tools and models.
+
+If you want to practice these things on a real task from your business, you can also read about [practical AI training and implementation](/en/services/ai-training).
+
 ---
 
 ## Two hours that will save you a lot of confusion

@@ -37,6 +37,8 @@ The tool doesn't transfer chats or create hidden memory. It keeps the working in
 
 Sits at the repo root and holds the project structure, working rules, boundaries, file locations and documentation habits. Codex, Cursor, Copilot, Gemini CLI, Aider, Windsurf and other agents read it from inside the work environment.
 
+When the context lives in a file rather than inside one product, you can also [swap models and agent environments without losing the way of working](/en/posts/pi-coding-agent-ai-agent-harness-local-models).
+
 ### CLAUDE.md — Claude Code's entry point
 
 A small file that points to AGENTS.md. That's how Claude Code reaches the same content without keeping a second copy that could go stale or contradict the source.
@@ -62,6 +64,8 @@ While the marker is missing, the agent asks six questions and sets up the docume
 ## Start in three steps. Stop telling everything again.
 
 If the coding agent is already installed, there's no extra plugin and no new account to open. GitHub isn't a prerequisite either: if there's no repo yet, the wizard will offer to create one.
+
+If you don't have a document that summarizes the context yet, you can start with [a short tool that generates a context document and working order for an AI conversation](/en/posts/field-guide-v2), then keep the result inside the repo.
 
 A small pointer file that brings Claude Code to the same AGENTS.md, without two copies that could drift out of sync.
 
@@ -132,3 +136,5 @@ It has no access to send Drive invitations, so it says so. Missing a local tool?
 ## Choose where to take the file from. And start with shared context.
 
 Google Drive for those who want the files ready-made. GitHub for those who want to see the source and the versions. Put `AGENTS.md` at the project root; if you use Claude Code, add the `CLAUDE.md` pointer next to it.
+
+If you are bringing coding agents into a team and want to build shared habits around real tasks, you can do that through [practical AI training and implementation](/en/services/ai-training).

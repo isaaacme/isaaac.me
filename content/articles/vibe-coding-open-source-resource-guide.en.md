@@ -10,6 +10,8 @@ In the previous post I wrote about the most common vibe coding mistake: asking A
 
 The links here are not a "download everything" list. In each section, pick the one track that fits your product, read the README, check the license and recent activity, and only then let AI help you understand and adapt it.
 
+If the concepts inside the README still feel unfamiliar — `git`, APIs, environment variables or logs — start with [the basic technical map for vibe coders](/en/posts/10-things-every-vibe-coder-should-know).
+
 ## 1. You need an app with users and login
 
 If you're building a product with customers, a team or a personal area, don't start with a login form. You need to account for registration, passwords, email verification, permissions and separation between different users' data. For a full SaaS project, [Next.js SaaS Starter](https://github.com/nextjs/saas-starter) already includes users, teams, basic permissions and a dashboard. If you already have a product and only need a users and database layer, [Supabase Next.js User Management](https://github.com/supabase/supabase/tree/master/examples/user-management/nextjs-user-management) is a narrower, cleaner base.
@@ -25,6 +27,8 @@ When a product stores leads, orders, tasks or customer information, you also nee
 ## 4. You need an AI chat or an agent that does real work
 
 A demo chat is quick to spin up. A product where AI saves conversations, uses documents, performs actions or restricts access to information demands a much more organized base. [Vercel Chatbot](https://github.com/vercel/chatbot) fits anyone who wants a full chat product they can read, modify and connect to different models. [Open WebUI](https://github.com/open-webui/open-webui) suits an internal tool or a self-contained workspace with models and permissions better, and less as a lightweight base for a marketing site. In both cases, the important work is defining what the AI is allowed to do and what always requires human approval.
+
+To understand how such an agent connects in practice to files, tools and replaceable models, read the [Pi Coding Agent guide](/en/posts/pi-coding-agent-ai-agent-harness-local-models).
 
 ## 5. You need file, image or document uploads
 
@@ -42,6 +46,8 @@ A marketplace is not a product page with a buy button. There are suppliers and c
 
 Not every site needs a custom management system. But if a client needs to publish articles, swap images, update services and see a draft before publishing, it's worth starting from a structure that already solves that. [Payload Website Template](https://github.com/payloadcms/payload/tree/main/templates/website) gives you a site, an admin system, media, drafts, SEO and preview in the same project. For a product built on structured content more than marketing pages, [Directus](https://github.com/directus/directus) provides an open backend for managing data and content with an admin interface.
 
+If the question is how to keep visually editing a site AI already built, I wrote about that in the [visual tools guide for vibe coding](/en/posts/vibe-coding-visual-website-builders).
+
 ## 9. You need an app that works well on phones
 
 Before building an iPhone and Android app, check whether a good mobile website already solves the need. If it does, you save two app stores, updates and a lot of complexity. If you truly need a camera, notifications, field work or an app feel, [Expo Examples](https://github.com/expo/examples) offers ready projects that connect common capabilities. [Appwrite React Native Starter](https://github.com/appwrite/starter-for-react-native) is useful when you want an app with a backend, users and data from the start.
@@ -53,5 +59,7 @@ A project that runs on your computer is not a product yet. You need a server env
 ## Before you copy code
 
 The right project is not the one with the most stars, and it's not the first search result either. Check when it was last updated, whether it has installation docs, what license applies, which external services it requires, whether you can run it locally, and whether the product architecture is really close to what you're building.
+
+If it turns out the need is not a new product but a business process that should be simplified, it is also worth reading about [business process automation and custom tools](/en/services/automation).
 
 In the next post I'll break down the selection process itself: where to search, how to read a repo without being a developer, which questions to ask the AI before cloning, and how to let it adapt an existing project without turning it into a pile of fixes nobody can maintain.
