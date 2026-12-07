@@ -13,6 +13,24 @@ export type ServiceSection = {
   bulletIcons?: BulletIconName[];
   /** Business-type need cards, rendered as a grid. */
   cards?: { icon: BulletIconName; title: string; text: string }[];
+  /** In-page anchor id. */
+  id?: string;
+  /** Work areas, rendered as a definition list. */
+  areas?: { title: string; text: string }[];
+  /** Priced session packages. */
+  packages?: ServicePackage[];
+  /** Renders the booking embed (TidyCal) with a contact fallback. */
+  booking?: { fallback: string; fallbackCta: string };
+  /** Question/answer pairs, also emitted as FAQPage JSON-LD. */
+  faqs?: [string, string][];
+};
+
+export type ServicePackage = {
+  name: string;
+  price: string;
+  fit: string;
+  points: string[];
+  cta: string;
 };
 
 export type ServicePage = {
@@ -23,6 +41,9 @@ export type ServicePage = {
   h1: string;
   intro: string[];
   primaryCta: string;
+  /** Hero CTA target; defaults to the contact page. In-page anchors start with '#'. */
+  primaryHref?: string;
+  secondaryCta?: { label: string; href: string };
   sections: ServiceSection[];
   finalHeading: string;
   finalParagraph: string;
@@ -180,6 +201,110 @@ export const SERVICES_HE: ServicePage[] = [
     relatedHeading: 'מהלמידה אל הכלים והתהליכים',
     spot: 'talk',
   },
+  {
+    slug: 'help-calls',
+    navLabel: 'שיחות עזרה טכנית',
+    title: 'שיחת עזרה טכנית: AI, Vibe Coding, אתרים ואוטומציות',
+    metaDescription:
+      'נתקעתם עם כלי AI, פרויקט Vibe Coding, אתר או אוטומציה? קובעים שיחה של שעה עם יצחק פלדמן, משתפים מסך ופותרים יחד בזמן אמת. ₪350 לשיחה, וחבילות של 3 ו־5 שיחות.',
+    h1: 'נתקעתם? פותרים את זה יחד, בשיחה אחת',
+    intro: [
+      'קובעים שעה, משתפים מסך ועובדים יחד על הבעיה עצמה: כלי AI שלא עושה מה שצריך, פרויקט Vibe Coding שנשבר, אתר שלא עולה או אוטומציה שלא רצה.',
+      'בלי התכתבויות ארוכות ובלי ניחושים. אני עובד עם הכלים האלה כל יום, ובסוף השיחה יש פתרון או דרך ברורה אליו.',
+    ],
+    primaryCta: 'לקביעת שיחה',
+    primaryHref: '#book',
+    secondaryCta: { label: 'למחירים', href: '#pricing' },
+    sections: [
+      {
+        heading: 'נשמע מוכר?',
+        bullets: [
+          'ה־AI כתב קוד, משהו נשבר, ואתם כבר שעתיים מבקשים ממנו לתקן את עצמו',
+          'הפרויקט עובד אצלכם במחשב אבל לא עולה לאוויר: דיפלוי, דומיין או משתני סביבה',
+          'שני כלים צריכים לדבר אחד עם השני, והחיבור פשוט לא עובד',
+          'האתר איטי, נעלם מגוגל או מציג שגיאה, ולא ברור מאיפה להתחיל',
+          'שילמתם על כלי AI ועדיין לא הצלחתם להכניס אותו לעבודה',
+          'יש יותר מדי כלים, ואתם לא בטוחים מה באמת צריך',
+        ],
+        paragraphs: ['אם זה המצב, שיחה אחת היא הדרך הקצרה להתקדם.'],
+      },
+      {
+        heading: 'במה עובדים בשיחה',
+        areas: [
+          {
+            title: 'כלי AI וסוכנים',
+            text: 'הגדרת ChatGPT ו־Claude לעבודה שלכם, Claude Code ו־Cursor, סוכנים, מודלים מקומיים, הנחיות ומסמכי הקשר.',
+          },
+          {
+            title: 'Vibe Coding שנתקע',
+            text: 'פרויקטים מ־Lovable, Bolt או Cursor שנשברו, Git ו־GitHub, משתני סביבה, דיפלוי ל־Vercel או Dokploy ודומיין.',
+          },
+          {
+            title: 'אתרים',
+            text: 'תקלות ב־WordPress, Webflow ו־Wix, מהירות, SEO טכני, Search Console, DNS ו־Cloudflare.',
+          },
+          {
+            title: 'אוטומציות',
+            text: 'תהליכים ב־Make, Zapier ו־n8n, וחיבורים בין הכלים שהעסק כבר משתמש בהם.',
+          },
+        ],
+        link: { label: 'עשרה דברים שכל Vibe Coder צריך להכיר', href: '/posts/10-things-every-vibe-coder-should-know' },
+      },
+      {
+        id: 'pricing',
+        heading: 'בוחרים את החבילה שמתאימה',
+        paragraphs: ['כל שיחה היא שעה איתי, בווידאו עם שיתוף מסך, על הכלים והקבצים שלכם.'],
+        packages: [
+          {
+            name: 'שיחה אחת',
+            price: '₪350',
+            fit: 'לבעיה אחת ממוקדת',
+            points: ['שיחה של 60 דקות', 'עבודה ישירה על הכלים שלכם', 'לתקלה או לשאלה ספציפית'],
+            cta: 'לקביעת שיחה',
+          },
+          {
+            name: 'שלוש שיחות',
+            price: '₪950',
+            fit: 'לפרויקט שמתקדם בשלבים',
+            points: ['שלוש שיחות של 60 דקות', 'מתקדמים בפרויקט גדול יותר לאורך כמה פגישות', 'חיסכון של ₪100 לעומת שיחות בודדות'],
+            cta: 'לקביעת 3 שיחות',
+          },
+          {
+            name: 'חמש שיחות',
+            price: '₪1,500',
+            fit: 'להקמה מלאה או לליווי צמוד',
+            points: ['חמש שיחות של 60 דקות', 'הקמה של תהליך או כלי מההתחלה', 'חיסכון של ₪250 לעומת שיחות בודדות'],
+            cta: 'לקביעת 5 שיחות',
+          },
+        ],
+      },
+      {
+        id: 'book',
+        heading: 'קובעים מועד',
+        paragraphs: ['בוחרים חבילה ומועד שנוח לכם, ומקבלים אישור במייל עם כל הפרטים.'],
+        booking: {
+          fallback: 'ספרו לי בקצרה במה נתקעתם, ואחזור אליכם לתיאום מועד.',
+          fallbackCta: 'לתיאום שיחה',
+        },
+      },
+      {
+        heading: 'שאלות נפוצות',
+        faqs: [
+          ['איך השיחה עובדת?', 'שיחת וידאו של שעה עם שיתוף מסך. אתם מראים את הבעיה, ואנחנו עובדים עליה יחד בזמן אמת, על הכלים והקבצים שלכם.'],
+          ['צריך לתת לך סיסמאות או גישה לחשבונות?', 'בדרך כלל לא. רוב העבודה נעשית דרך שיתוף המסך שלכם, כשאתם נשארים בשליטה. אם בכל זאת צריך גישה, מחליטים על זה יחד ובאופן מוגבל.'],
+          ['מה אם הבעיה לא נפתרת בשעה אחת?', 'הרבה בעיות נפתרות בשיחה אחת. כשהפרויקט גדול יותר, חבילה של 3 או 5 שיחות מאפשרת להתקדם בשלבים.'],
+          ['צריך ידע טכני כדי להגיע לשיחה?', 'לא. מספיק להגיע עם הבעיה ועם גישה לכלים הרלוונטיים. אני מסביר כל צעד תוך כדי, כדי שתוכלו להמשיך גם לבד.'],
+          ['מה ההבדל בין שיחת עזרה לפרויקט?', 'שיחת עזרה מיועדת לתקלה או לשאלה ספציפית, ואתם עובדים יחד איתי. אם צריך לבנות אתר, אוטומציה או הדרכה לצוות מההתחלה, מתאים יותר לדבר על פרויקט.'],
+          ['השיחות בעברית?', 'כן, ואפשר גם באנגלית.'],
+        ],
+      },
+    ],
+    finalHeading: 'במה נתקעתם?',
+    finalParagraph: 'קבעו שיחה למעלה, או כתבו לי בקצרה מה הבעיה ואחזור אליכם.',
+    finalCta: 'כתבו לי',
+    relatedHeading: 'כשצריך יותר משיחה אחת',
+    spot: 'signpost',
+  },
 ];
 
 
@@ -331,6 +456,110 @@ export const SERVICES_EN: ServicePage[] = [
     finalCta: "Let's talk about practical training",
     relatedHeading: 'From learning to tools and processes',
     spot: 'talk',
+  },
+  {
+    slug: 'help-calls',
+    navLabel: 'Tech help calls',
+    title: 'Tech help calls: AI, vibe coding, websites and automations',
+    metaDescription:
+      'Stuck with an AI tool, a vibe-coding project, a website or an automation? Book a one-hour call with Isaac Feldman, share your screen, and fix it together in real time. ₪350 per call, with 3- and 5-call bundles.',
+    h1: 'Stuck? Let’s fix it together, in one call',
+    intro: [
+      'Book an hour, share your screen, and we work on the actual problem together: an AI tool that won’t do what you need, a vibe-coding project that broke, a site that won’t deploy, or an automation that won’t run.',
+      'No long email threads, no guesswork. I work with these tools every day, and by the end of the call you have a fix or a clear path to one.',
+    ],
+    primaryCta: 'Book a call',
+    primaryHref: '#book',
+    secondaryCta: { label: 'See pricing', href: '#pricing' },
+    sections: [
+      {
+        heading: 'Sound familiar?',
+        bullets: [
+          'The AI wrote code, something broke, and you’ve spent two hours asking it to fix itself',
+          'The project works on your machine but won’t go live: deploys, domains or environment variables',
+          'Two tools need to talk to each other, and the integration just won’t work',
+          'Your site is slow, dropped out of Google or shows an error, and you don’t know where to start',
+          'You’re paying for an AI tool and still haven’t made it part of your work',
+          'There are too many tools, and you’re not sure which ones you actually need',
+        ],
+        paragraphs: ['If that’s where you are, one call is the shortest way forward.'],
+      },
+      {
+        heading: 'What we can work on',
+        areas: [
+          {
+            title: 'AI tools & agents',
+            text: 'Setting up ChatGPT and Claude for your work, Claude Code and Cursor, agents, local models, prompts and context documents.',
+          },
+          {
+            title: 'Vibe coding, unstuck',
+            text: 'Lovable, Bolt or Cursor projects that broke, Git and GitHub, environment variables, deploys to Vercel or Dokploy, and domains.',
+          },
+          {
+            title: 'Websites',
+            text: 'WordPress, Webflow and Wix issues, speed, technical SEO, Search Console, DNS and Cloudflare.',
+          },
+          {
+            title: 'Automations',
+            text: 'Workflows in Make, Zapier and n8n, and connections between the tools your business already uses.',
+          },
+        ],
+        link: { label: '10 things every vibe coder should know', href: '/posts/10-things-every-vibe-coder-should-know' },
+      },
+      {
+        id: 'pricing',
+        heading: 'Pick the option that fits',
+        paragraphs: ['Every call is one hour with me, on video with screen sharing, working in your own tools and files.'],
+        packages: [
+          {
+            name: 'One call',
+            price: '₪350',
+            fit: 'For one focused problem',
+            points: ['One 60-minute call', 'Hands-on in your own tools', 'For a specific bug or question'],
+            cta: 'Book a call',
+          },
+          {
+            name: 'Three calls',
+            price: '₪950',
+            fit: 'For a project that moves in stages',
+            points: ['Three 60-minute calls', 'Tackle a bigger project over several sessions', 'Save ₪100 vs. single calls'],
+            cta: 'Book 3 calls',
+          },
+          {
+            name: 'Five calls',
+            price: '₪1,500',
+            fit: 'For a full setup or close support',
+            points: ['Five 60-minute calls', 'Build a workflow or tool from scratch', 'Save ₪250 vs. single calls'],
+            cta: 'Book 5 calls',
+          },
+        ],
+      },
+      {
+        id: 'book',
+        heading: 'Pick a time',
+        paragraphs: ['Choose a package and a time that works for you, and you’ll get an email confirmation with all the details.'],
+        booking: {
+          fallback: 'Tell me briefly where you’re stuck, and I’ll get back to you to schedule a time.',
+          fallbackCta: 'Schedule a call',
+        },
+      },
+      {
+        heading: 'Common questions',
+        faqs: [
+          ['How does the call work?', 'A one-hour video call with screen sharing. You show me the problem, and we work on it together in real time, in your own tools and files.'],
+          ['Do I need to give you passwords or account access?', 'Usually not. Most of the work happens through your screen share, with you in control. If access is really needed, we decide on it together and keep it limited.'],
+          ['What if the problem takes longer than an hour?', 'Many problems get solved in a single call. When the project is bigger, a 3- or 5-call bundle lets us move forward in stages.'],
+          ['Do I need technical knowledge?', 'No. Come with the problem and access to the relevant tools. I explain each step as we go, so you can keep going on your own.'],
+          ['How is a help call different from a project?', 'A help call is for a specific problem or question, and you work on it together with me. If you need a website, an automation or team training built from scratch, a project is the better fit.'],
+          ['Which language are calls in?', 'English or Hebrew.'],
+        ],
+      },
+    ],
+    finalHeading: 'Where are you stuck?',
+    finalParagraph: 'Book a call above, or send me a short note about the problem and I’ll get back to you.',
+    finalCta: 'Send me a note',
+    relatedHeading: 'When you need more than one call',
+    spot: 'signpost',
   },
 ];
 

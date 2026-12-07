@@ -4,6 +4,8 @@ import { localePath } from '@/lib/locale';
 import { ContactModal } from './contact-modal';
 import { BulletIcon, ServiceDiagram } from './service-diagrams';
 import { Spot } from './spots';
+import { TidyCalEmbed } from './tidycal-embed';
+import { TIDYCAL_PATH } from '@/lib/booking';
 import type { Copy } from '@/content/copy';
 import type { Locale } from '@/lib/locale';
 
@@ -17,8 +19,26 @@ export function ServicePageView({
   copy: Copy;
 }) {
   const related = getServices(locale).filter((s) => s.slug !== service.slug);
+  const faqs = service.sections.flatMap((section) => section.faqs ?? []);
+  const primaryHref = service.primaryHref ?? '/contact';
   return (
     <div className="service-page-band"><article className="service-page">
+      {faqs.length ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: faqs.map(([q, a]) => ({
+                '@type': 'Question',
+                name: q,
+                acceptedAnswer: { '@type': 'Answer', text: a },
+              })),
+            }),
+          }}
+        />
+      ) : null}
       <header className="page-hero page-hero--short service-hero">
         <div className="service-hero__text">
           <h1 className="page-hero__title">{service.h1}</h1>
@@ -28,9 +48,19 @@ export function ServicePageView({
             </p>
           ))}
           <p className="service-page__hero-cta">
-            <Link className="btn btn--accent" href={localePath(locale, '/contact')}>
-              {service.primaryCta}
-            </Link>
+            {primaryHref.startsWith('#') ? (
+              <a className="btn btn--accent" href={primaryHref}>{service.primaryCta}</a>
+            ) : (
+              <Link className="btn btn--accent" href={localePath(locale, primaryHref)}>
+                {service.primaryCta}
+              </Link>
+            )}
+            {service.secondaryCta ? (
+              <>
+                {' '}
+                <a className="btn btn--ghost" href={service.secondaryCta.href}>{service.secondaryCta.label}</a>
+              </>
+            ) : null}
           </p>
         </div>
         <div className="page-hero__spot" aria-hidden="true">
@@ -41,6 +71,7 @@ export function ServicePageView({
       {service.sections.map((section) => (
         <section
           key={section.heading}
+          id={section.id}
           className={`service-page__section${section.diagram ? ' service-page__section--visual' : ''}`}
           data-reveal
         >
@@ -74,6 +105,53 @@ export function ServicePageView({
                 {paragraph}
               </p>
             ))}
+            {section.areas ? (
+              <dl className="service-areas">
+                {section.areas.map((area) => (
+                  <div key={area.title} className="service-areas__row">
+                    <dt className="service-areas__title">{area.title}</dt>
+                    <dd className="service-areas__text">{area.text}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : null}
+            {section.packages ? (
+              <ul className="service-packages">
+                {section.packages.map((pkg) => (
+                  <li key={pkg.name} className="service-package">
+                    <h3 className="service-package__name">{pkg.name}</h3>
+                    <p className="service-package__price">{pkg.price}</p>
+                    <p className="service-package__fit">{pkg.fit}</p>
+                    <ul className="service-page__bullets service-package__points">
+                      {pkg.points.map((point) => (
+                        <li key={point}>{point}</li>
+                      ))}
+                    </ul>
+                    <a className="btn btn--ghost service-package__cta" href="#book">{pkg.cta}</a>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            {section.booking ? (
+              TIDYCAL_PATH ? (
+                <TidyCalEmbed path={TIDYCAL_PATH} title={section.heading} />
+              ) : (
+                <div className="service-booking__fallback">
+                  <p className="service-page__p">{section.booking.fallback}</p>
+                  <ContactModal locale={locale} f={copy.extra.form} label={section.booking.fallbackCta} variant="btn btn--accent" />
+                </div>
+              )
+            ) : null}
+            {section.faqs ? (
+              <div className="neta-faq__list service-faq">
+                {section.faqs.map(([q, a]) => (
+                  <details key={q} className="neta-faq__item">
+                    <summary>{q}</summary>
+                    <p>{a}</p>
+                  </details>
+                ))}
+              </div>
+            ) : null}
             {section.link ? (
               <p className="service-page__p">
                 <Link className="service-page__inline-link" href={localePath(locale, section.link.href)}>

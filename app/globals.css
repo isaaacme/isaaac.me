@@ -3913,3 +3913,118 @@ a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
 :root[data-preset='document'] body .service-bullet-icon {
   display: none;
 }
+
+/* ---- Help-calls blocks on the shared service page ----
+   Work areas, priced packages, booking embed and FAQ. */
+.service-page__section[id] {
+  scroll-margin-top: 110px;
+}
+.service-areas {
+  margin: 0 0 20px;
+}
+.service-areas__row {
+  display: grid;
+  grid-template-columns: minmax(150px, 190px) 1fr;
+  gap: 8px 28px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line-light);
+}
+.service-areas__row:first-child {
+  border-top: 0;
+  padding-top: 4px;
+}
+.service-areas__title {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.service-areas__text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+.service-packages {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.service-package {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 22px 22px;
+  border: 1px solid var(--line-light);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--paper) 55%, #fff);
+}
+.service-package__name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent-deep);
+}
+.service-package__price {
+  margin: 14px 0 6px;
+  font-family: var(--font-display);
+  font-size: clamp(38px, 4.6vw, 48px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: start;
+}
+[dir='rtl'] .service-package__price {
+  text-align: end;
+}
+/* Heblock's comma is wide; Heebo Black keeps "₪1,500" tight and matches the h2s. */
+[lang='he'] .service-package__price {
+  font-family: var(--font-sans);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+.service-package__fit {
+  margin: 0 0 18px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.service-page__bullets.service-package__points {
+  margin: 0 0 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-light);
+  gap: 8px;
+}
+.service-package__points li {
+  font-size: 15px;
+  line-height: 1.5;
+}
+.service-package__cta {
+  margin-top: auto;
+  justify-content: center;
+  text-align: center;
+}
+.service-booking__embed {
+  min-height: 560px;
+  margin-top: 8px;
+}
+.service-booking__fallback {
+  margin-top: 4px;
+}
+.service-faq.neta-faq__list {
+  margin-top: 4px;
+}
+@media (max-width: 760px) {
+  .service-packages {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .service-areas__row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
