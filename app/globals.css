@@ -4323,6 +4323,7 @@ a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
   grid-column: 1 / -1;
 }
 .booking-flow__field input,
+.booking-flow__field select,
 .booking-flow__field textarea {
   font: inherit;
   font-weight: 400;
@@ -4333,6 +4334,7 @@ a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
   color: var(--ink);
 }
 .booking-flow__field input:focus-visible,
+.booking-flow__field select:focus-visible,
 .booking-flow__field textarea:focus-visible {
   outline: 2px solid var(--accent-deep);
   outline-offset: 1px;
