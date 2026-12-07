@@ -55,3 +55,7 @@ Last audited with axe-core (wcag2a/2aa/21a/21aa + best-practice) via Playwright:
 ## Design notes
 
 - Classic header is a 960px centered glass pill: layered translucent gradients + `backdrop-filter: url(#liquid-glass) …` (SVG displacement defined in `site/chrome.tsx`), with a plain blur declaration before it as the fallback for browsers without SVG backdrop filters. Keep the pill's base opacity high enough for text contrast.
+
+## Search/Analytics audit access
+
+Service account `site-audit@isaaacme.iam.gserviceaccount.com` has read access to Search Console (isaaac.me) and GA4 (`properties/400189554`). Key lives at `~/.config/gsc/key.json` (never in the repo); config at `~/.config/gsc/config.json`; python env at `~/.config/gsc/venv`.
