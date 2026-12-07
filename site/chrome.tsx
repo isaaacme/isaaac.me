@@ -23,6 +23,16 @@ export function SiteHeader({ locale, copy }: { locale: Locale; copy: Copy }) {
       </Link>
       <nav className="site-header__nav" aria-label={copy.chrome.mainNav}>
         <Link href={localePath(locale, '/projects')}>{copy.extra.nav.work}</Link>
+        <details className="site-header__dropdown">
+          <summary>{SERVICES_GROUP_LABEL[locale]}</summary>
+          <div className="site-header__dropdown-menu">
+            {getServices(locale).map((service) => (
+              <Link key={service.slug} href={localePath(locale, servicePath(service.slug))}>
+                {service.navLabel}
+              </Link>
+            ))}
+          </div>
+        </details>
         <Link href={localePath(locale, '/posts')}>{copy.extra.nav.articles}</Link>
         <ContactModal
           locale={locale}

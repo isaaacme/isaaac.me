@@ -6,6 +6,7 @@ import { useState } from 'react';
 import type { Copy } from '@/content/copy';
 import { localePath, type Locale } from '@/lib/locale';
 import { LocaleSwitch } from './locale-switch';
+import { SERVICES_GROUP_LABEL, getServices, servicePath } from '@/content/services';
 
 export function MobileNav({ locale, copy }: { locale: Locale; copy: Copy }) {
   const [open, setOpen] = useState(false);
@@ -41,6 +42,12 @@ export function MobileNav({ locale, copy }: { locale: Locale; copy: Copy }) {
         <nav className="mobile-nav__panel" aria-label={copy.chrome.mainNav}>
           <Link href={localePath(locale, '/projects')}>{nav.work}</Link>
           <Link href={localePath(locale, '/posts')}>{nav.articles}</Link>
+          <p className="mobile-nav__group">{SERVICES_GROUP_LABEL[locale]}</p>
+          {getServices(locale).map((service) => (
+            <Link key={service.slug} className="mobile-nav__service" href={localePath(locale, servicePath(service.slug))}>
+              {service.navLabel}
+            </Link>
+          ))}
           <Link href={localePath(locale, '/contact')}>{nav.contact}</Link>
           <div className="mobile-nav__locale">
             <LocaleSwitch locale={locale} />

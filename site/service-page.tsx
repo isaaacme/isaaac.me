@@ -18,21 +18,23 @@ export function ServicePageView({
   const related = getServices(locale).filter((s) => s.slug !== service.slug);
   return (
     <div className="service-page-band"><article className="service-page">
-      <header className="page-hero page-hero--short">
+      <header className="page-hero page-hero--short service-hero">
+        <div className="service-hero__text">
+          <h1 className="page-hero__title">{service.h1}</h1>
+          {service.intro.map((paragraph) => (
+            <p key={paragraph.slice(0, 24)} className="page-hero__lead">
+              {paragraph}
+            </p>
+          ))}
+          <p className="service-page__hero-cta">
+            <Link className="btn btn--accent" href={localePath(locale, '/contact')}>
+              {service.primaryCta}
+            </Link>
+          </p>
+        </div>
         <div className="page-hero__spot" aria-hidden="true">
           <Spot name={service.spot} />
         </div>
-        <h1 className="page-hero__title">{service.h1}</h1>
-        {service.intro.map((paragraph) => (
-          <p key={paragraph.slice(0, 24)} className="page-hero__lead">
-            {paragraph}
-          </p>
-        ))}
-        <p className="service-page__hero-cta">
-          <Link className="btn btn--accent" href={localePath(locale, '/contact')}>
-            {service.primaryCta}
-          </Link>
-        </p>
       </header>
 
       {service.sections.map((section) => (
