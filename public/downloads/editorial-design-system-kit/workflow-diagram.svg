@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" role="img" aria-labelledby="title desc">
+  <title id="title">A four-step process from visual reference to reusable website system</title>
+  <desc id="desc">Reference image, JSON brief, reusable text files, and a tested site connected in sequence.</desc>
+  <rect width="1200" height="470" fill="#f7f3ec"/>
+  <text x="72" y="80" fill="#111111" font-family="Google Sans, Arial, sans-serif" font-size="42" font-weight="700">Make the method portable.</text>
+  <text x="72" y="118" fill="#696965" font-family="Google Sans, Arial, sans-serif" font-size="21">The page is the output. The useful thing is the system that can make the next page.</text>
+  <g font-family="Google Sans, Arial, sans-serif">
+    <g transform="translate(72 180)">
+      <rect width="245" height="196" rx="16" fill="#ffffff"/>
+      <rect x="24" y="26" width="197" height="76" rx="9" fill="#24201d"/>
+      <circle cx="52" cy="53" r="13" fill="#dcc39a"/>
+      <path d="M80 52h107M80 74h76" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+      <text x="24" y="138" fill="#111111" font-size="18" font-weight="700">1. Read the reference</text>
+      <text x="24" y="166" fill="#696965" font-size="15">Separate visual facts from guesses.</text>
+    </g>
+    <path d="M335 278h57" stroke="#111111" stroke-width="2"/>
+    <path d="m385 271 12 7-12 7" fill="none" stroke="#111111" stroke-width="2"/>
+    <g transform="translate(415 180)">
+      <rect width="245" height="196" rx="16" fill="#edf0ef"/>
+      <text x="24" y="47" fill="#111111" font-size="18" font-weight="700">2. Normalize as JSON</text>
+      <text x="24" y="78" fill="#696965" font-size="15">Goals, tokens, constraints,</text>
+      <text x="24" y="101" fill="#696965" font-size="15">open questions, and evidence.</text>
+      <path d="M25 128h16v35H25m61-35h-16v35h16M52 128v35" fill="none" stroke="#111111" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <path d="M678 278h57" stroke="#111111" stroke-width="2"/>
+    <path d="m728 271 12 7-12 7" fill="none" stroke="#111111" stroke-width="2"/>
+    <g transform="translate(758 180)">
+      <rect width="245" height="196" rx="16" fill="#f3eff1"/>
+      <text x="24" y="47" fill="#111111" font-size="18" font-weight="700">3. Save reusable files</text>
+      <text x="24" y="78" fill="#696965" font-size="15">Prompts, tokens, profiles,</text>
+      <text x="24" y="101" fill="#696965" font-size="15">and a review checklist.</text>
+      <path d="M28 135h44m-44 16h69m-69 16h52" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g transform="translate(1017 180)" font-family="Google Sans, Arial, sans-serif">
+    <rect width="126" height="196" rx="16" fill="#fbfdeb"/>
+    <text x="20" y="47" fill="#111111" font-size="18" font-weight="700">4.</text>
+    <text x="20" y="75" fill="#111111" font-size="18" font-weight="700">Build</text>
+    <text x="20" y="100" fill="#111111" font-size="18" font-weight="700">and test</text>
+    <path d="M20 132h86v35H20z" fill="#111111"/>
+    <path d="M33 146h59M33 159h39" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

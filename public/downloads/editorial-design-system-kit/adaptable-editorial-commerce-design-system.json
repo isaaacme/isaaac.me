@@ -1,0 +1,394 @@
+{
+  "documentType": "visualReferenceAndImplementationContract",
+  "version": "1.0.0",
+  "title": "Adaptable Editorial Commerce System",
+  "localization": {
+    "defaultLocale": "he-IL",
+    "defaultLanguage": "he",
+    "direction": "rtl",
+    "contentRule": "Provide all customer-facing copy, validation text, button labels, form labels, image alt text, and live-region messages in Hebrew. Preserve Latin brand wordmarks only when they are intentional brand assets.",
+    "implementationRule": "Set lang=he and dir=rtl at the document root. Use CSS logical properties for layout, retain logical focus order, and test mixed Hebrew, Latin brand names, prices, and numerals."
+  },
+  "reference": {
+    "sourceUrl": "https://cdn.dribbble.com/userupload/49057413/file/a530681fc3d94d1f398af5a03b95ea96.jpg?resize=2400x14033&vertical=center",
+    "sourceFormat": "single tall static website mockup",
+    "sourcePixelSize": { "width": 2400, "height": 14033 },
+    "displayedBrand": "Célune",
+    "displayedCategory": "skincare",
+    "inspectionLimits": [
+      "The reference is a static image, so hover, keyboard, loading, sticky, carousel, form and mobile behaviors are implementation proposals rather than observed behavior.",
+      "Color values, font identity, measurements and section boundaries are visual estimates. Treat them as starting tokens, then calibrate against the source image during implementation.",
+      "The mockup contains product images and claims from several unrelated brands. Replace them with one coherent brand's licensed assets and verified claims."
+    ],
+    "observedVisualFacts": [
+      "A full bleed lifestyle photograph anchors the first screen. A translucent horizontal navigation bar crosses the image near its top.",
+      "The hero places a large white multiline promise and a small warm yellow CTA toward the left, with overlapping white product cards toward the lower right.",
+      "A white introduction uses an oversized centered heading, a left column of copy and social proof, an irregular oval product photograph with a thin orbit line, and a right column of large numeric proof points.",
+      "A following editorial section has soft pastel cards: a narrow cream card, a dominant pale blue card with copy and a large close up image, and a narrow blush or lilac card.",
+      "A warm ivory category section pairs a heading and small editorial image or copy with broad horizontal category rows separated by fine rules. One row is expanded with description, image and pill CTA.",
+      "A white product discovery section centers a large heading and a three choice text tab bar, then presents six product cards in a three column by two row grid.",
+      "Product cards use very pale gray backgrounds, generous empty space around cutout products, rounded corners, circular bag buttons, occasional discount pills, names, categories and prices.",
+      "A white quality section begins with a large left aligned heading and a staggered three card composition: pale lavender text card, dark photographic feature card, and pale yellow green text card.",
+      "A warm ivory testimonial section uses a centered heading and deck, long customer quote and review details on the left, a large rounded close up photograph on the right, plus slide indicator dots.",
+      "A near black footer has brand summary, newsletter form, grouped navigation, small round social links and a monumental cropped wordmark spanning the bottom."
+    ],
+    "inferredForImplementation": [
+      "Navigation is usable on all breakpoints; the screenshot does not prove whether it is sticky.",
+      "The category rows should act as accessible accordions because one is shown expanded.",
+      "The product tab bar should switch collections if data supports multiple collections.",
+      "Circular bag buttons should open a cart action only in commerce modes.",
+      "Testimonial dots suggest a carousel, but static data is sufficient if only one verified testimonial exists."
+    ]
+  },
+  "designDNA": {
+    "mode": "persuade",
+    "character": ["quiet luxury", "editorial", "image led", "human", "airy", "precise"],
+    "primaryContrast": "Large dark sans serif statements on white or warm ivory, interrupted by photographic warmth and one dark ending.",
+    "signatureMoves": [
+      "Hero photograph owns the first screen; UI is overlaid sparingly.",
+      "One oversized statement leads each major section.",
+      "Alternate white and warm ivory sections instead of stacking identical cards.",
+      "Use one visual accent per action or content group, with yellow reserved mainly for calls to action.",
+      "Mix strict product grids with asymmetric editorial compositions.",
+      "Let product photography have breathing room; avoid busy decorative frames.",
+      "Finish with a very dark footer and oversized cropped wordmark."
+    ],
+    "avoid": [
+      "Do not copy skincare terminology, ingredient claims or product photography into unrelated categories.",
+      "Do not turn every section into a generic equal width card grid.",
+      "Do not use heavy shadows, glass effects, gradients, large icon sets or many competing accent colors.",
+      "Do not fabricate customer counts, review scores, medical outcomes, sustainability claims or press logos.",
+      "Do not retain shopping bag controls when the business sells appointments or services."
+    ]
+  },
+  "tokens": {
+    "usageRule": "Components and sections must reference semantic or component tokens. Primitive tokens are definitions, not values to scatter through UI code.",
+    "resolutionRule": "Apply one vertical profile's dot path overrides to semantic tokens first, then resolve references in braces recursively. Expose resolved semantic and component values as CSS custom properties using kebab case names such as --color-page and --button-accent-height. Never mutate primitive values to make a brand variant.",
+    "primitive": {
+      "color": {
+        "white": "#FFFFFF",
+        "ink": "#111111",
+        "inkSoft": "#2E2E2C",
+        "gray600": "#666666",
+        "gray400": "#A4A4A2",
+        "gray250": "#D9D9D4",
+        "gray100": "#F7F7F7",
+        "ivory": "#FCF9F1",
+        "warmCanvas": "#F4F1ED",
+        "yellow": "#F8D46A",
+        "yellowHover": "#EDC653",
+        "blueMist": "#EDF3FF",
+        "lavenderMist": "#F4EEFC",
+        "blushMist": "#FFF1F9",
+        "limeMist": "#FBFDEB",
+        "footerBlack": "#0D0D0C",
+        "footerMuted": "#B9B9B5",
+        "error": "#B43B34",
+        "success": "#276B4C"
+      },
+      "spacePx": { "0": 0, "1": 4, "2": 8, "3": 12, "4": 16, "5": 20, "6": 24, "8": 32, "10": 40, "12": 48, "16": 64, "20": 80, "24": 96, "30": 120, "36": 144 },
+      "radiusPx": { "none": 0, "xs": 8, "sm": 14, "md": 22, "lg": 30, "xl": 40, "pill": 999 },
+      "strokePx": { "hairline": 1, "focus": 2 },
+      "fontWeight": { "regular": 400, "medium": 500, "semibold": 600, "bold": 700 },
+      "durationMs": { "instant": 0, "fast": 140, "standard": 220, "slow": 360 },
+      "easing": { "standard": "cubic-bezier(0.2, 0.8, 0.2, 1)", "exit": "cubic-bezier(0.4, 0, 1, 1)" }
+    },
+    "semantic": {
+      "color": {
+        "page": "{primitive.color.white}",
+        "sectionWarm": "{primitive.color.ivory}",
+        "frame": "{primitive.color.warmCanvas}",
+        "surfaceProduct": "{primitive.color.gray100}",
+        "surfaceStoryBlue": "{primitive.color.blueMist}",
+        "surfaceStoryCream": "{primitive.color.limeMist}",
+        "surfaceStoryPink": "{primitive.color.blushMist}",
+        "surfaceBenefitLavender": "{primitive.color.lavenderMist}",
+        "surfaceBenefitLime": "{primitive.color.limeMist}",
+        "textPrimary": "{primitive.color.ink}",
+        "textSecondary": "{primitive.color.gray600}",
+        "textMuted": "{primitive.color.gray400}",
+        "textInverse": "{primitive.color.white}",
+        "border": "{primitive.color.gray250}",
+        "accent": "{primitive.color.yellow}",
+        "accentHover": "{primitive.color.yellowHover}",
+        "footer": "{primitive.color.footerBlack}",
+        "footerSecondary": "{primitive.color.footerMuted}",
+        "danger": "{primitive.color.error}",
+        "positive": "{primitive.color.success}"
+      },
+      "font": {
+        "family": "Google Sans, Noto Sans Hebrew, Arial, sans-serif",
+        "familyNote": "Load Google Sans through an explicit, approved webfont delivery path such as a stylesheet link or self-hosted licensed font files. Do not use local() as the only source. Use Noto Sans Hebrew, then Arial, as fallbacks so Hebrew glyph coverage is reliable.",
+        "direction": "rtl",
+        "display": { "size": "clamp(3.6rem, 6.25vw, 6.5rem)", "weight": 500, "lineHeight": 1.02, "letterSpacing": "-0.035em" },
+        "sectionTitle": { "size": "clamp(2.75rem, 4.5vw, 5.5rem)", "weight": 500, "lineHeight": 1.07, "letterSpacing": "-0.035em" },
+        "cardTitle": { "size": "clamp(1.3rem, 1.8vw, 2rem)", "weight": 600, "lineHeight": 1.2, "letterSpacing": "-0.025em" },
+        "stat": { "size": "clamp(2.6rem, 4vw, 4.6rem)", "weight": 500, "lineHeight": 1.03, "letterSpacing": "-0.03em" },
+        "bodyLarge": { "size": "clamp(1.125rem, 1.35vw, 1.375rem)", "weight": 400, "lineHeight": 1.55, "letterSpacing": "-0.01em" },
+        "body": { "size": "1rem", "weight": 400, "lineHeight": 1.55, "letterSpacing": "-0.005em" },
+        "small": { "size": "0.875rem", "weight": 400, "lineHeight": 1.45, "letterSpacing": "0" },
+        "label": { "size": "0.875rem", "weight": 600, "lineHeight": 1.2, "letterSpacing": "0" },
+        "wordmark": { "size": "clamp(7rem, 19vw, 19rem)", "weight": 400, "lineHeight": 0.8, "letterSpacing": "-0.04em" }
+      },
+      "layout": {
+        "pageMaxWidth": "1440px",
+        "contentMaxWidth": "1320px",
+        "readingMaxWidth": "680px",
+        "desktopGutter": "clamp(32px, 4vw, 72px)",
+        "tabletGutter": "32px",
+        "mobileGutter": "20px",
+        "gridColumnsDesktop": 12,
+        "gridGapDesktop": "24px",
+        "gridGapMobile": "16px",
+        "sectionGapDesktop": "clamp(112px, 10vw, 180px)",
+        "sectionGapMobile": "72px"
+      },
+      "surface": {
+        "productRadius": "{primitive.radiusPx.lg}",
+        "storyRadius": "{primitive.radiusPx.lg}",
+        "imageRadius": "{primitive.radiusPx.md}",
+        "pillRadius": "{primitive.radiusPx.pill}",
+        "borderWidth": "{primitive.strokePx.hairline}",
+        "shadow": "none"
+      },
+      "focus": { "outline": "2px solid {semantic.color.textPrimary}", "offset": "3px", "inverseOutline": "2px solid {semantic.color.textInverse}" },
+      "motion": { "hover": "{primitive.durationMs.fast}", "reveal": "{primitive.durationMs.slow}", "easing": "{primitive.easing.standard}", "reducedMotion": "Set durations to 0ms and never hide content behind an entrance state." }
+    },
+    "component": {
+      "header": { "heightDesktop": "84px", "heightMobile": "68px", "surfaceOverHero": "rgba(255,255,255,0.19)", "textOverHero": "#FFFFFF", "backdropBlur": "10px" },
+      "hero": { "viewportAttachment": "The hero begins at viewport y=0 with no spacer, top margin, preceding visual strip, or inherited section padding.", "minimumHeight": "100svh", "paddingBlock": "0", "headerPosition": "absolute at top: 0; inset-inline: 0, layered over the hero media", "contentTopInset": "Match header height so content never sits underneath navigation." },
+      "buttonAccent": { "height": "54px", "paddingInline": "24px", "background": "{semantic.color.accent}", "color": "{semantic.color.textPrimary}", "radius": "{semantic.surface.pillRadius}" },
+      "buttonIcon": { "size": "48px", "background": "{primitive.color.white}", "radius": "{semantic.surface.pillRadius}" },
+      "productCard": { "background": "{semantic.color.surfaceProduct}", "radius": "{semantic.surface.productRadius}", "imageAspect": "1 / 1.05", "padding": "24px", "minImageBreathingRoom": "12% of media box width" },
+      "categoryRow": { "minHeight": "96px", "border": "{semantic.color.border}", "expandedPaddingBlock": "36px" },
+      "newsletterField": { "minHeight": "60px", "border": "rgba(255,255,255,0.28)", "radius": "{semantic.surface.pillRadius}" }
+    },
+    "breakpoints": { "mobileMax": "767px", "tabletMin": "768px", "desktopMin": "1024px", "wideMin": "1440px" }
+  },
+  "components": {
+    "siteHeader": {
+      "structure": ["logo or wordmark", "primary navigation", "utility actions", "mobile menu button"],
+      "visual": "Transparent or translucent over hero, light text, centered wordmark in the reference. Maintain generous horizontal spacing and no box shadow.",
+      "behavior": "Use normal document flow unless a real product requirement calls for sticky navigation. If sticky, switch to an opaque high contrast surface after leaving the hero.",
+      "responsive": "On mobile use a compact wordmark, menu trigger and one primary utility action; move full navigation to an accessible disclosure or dialog.",
+      "accessibility": "Use nav landmark, descriptive labels, visible focus, and a real button for menu toggling."
+    },
+    "accentPill": {
+      "structure": ["optional dark circular arrow disc", "short verb label"],
+      "visual": "Warm yellow capsule with black text, sometimes with a black leading disc and double chevron. It is the strongest nonphotographic accent.",
+      "variants": ["plain", "withArrowDisc", "inverseOnDark"],
+      "states": ["default", "hover", "focusVisible", "disabled", "loading"],
+      "accessibility": "Minimum 44 by 44 px hit target; icon is decorative when the text states the action."
+    },
+    "productCard": {
+      "structure": ["media", "optional promotion badge", "action button", "name", "category or descriptor", "price", "optional compare at price"],
+      "visual": "One cutout item centered in a tall light gray rounded field, with understated metadata at the bottom. Price may take the far edge of the metadata row.",
+      "dataFields": ["id", "name", "category", "image", "imageAlt", "price", "currency", "compareAtPrice?", "badge?", "href", "availability"],
+      "commerceBehavior": "Card title and image link to detail; bag button adds to cart and confirms result without redirecting unexpectedly.",
+      "serviceBehavior": "Replace the bag button with View service or Book consultation; replace price only if there is a real fixed price.",
+      "states": ["default", "hover", "focusVisible", "soldOutOrUnavailable", "adding", "added", "error"],
+      "avoid": "Do not stretch product images to fill the whole card; do not hardcode identical names or false discounts."
+    },
+    "categoryAccordion": {
+      "structure": ["category title", "plus or chevron", "expanded description", "supporting image", "category CTA"],
+      "visual": "Large simple rows on ivory with single thin rules; the active row earns additional height and an editorial image.",
+      "behavior": "Only one row needs to be open at a time. Use native details where possible, or synchronized button aria-expanded and region IDs.",
+      "mobile": "Expanded content stacks text, CTA and image; image does not force horizontal overflow."
+    },
+    "collectionTabs": {
+      "structure": ["three or fewer collection choices", "small separators"],
+      "visual": "Centered text row below the section title. Active text is black; inactive text is muted gray; separators are tiny centered dots.",
+      "behavior": "Use accessible tabs only when panels switch without navigation; otherwise use normal links. Preserve URL state if collections are shareable."
+    },
+    "benefitCard": {
+      "structure": ["short title", "minimal line icon or image", "one compact paragraph"],
+      "variants": ["pastelText", "darkPhotographic"],
+      "visual": "Pastel cards are calm and sparse; the central photographic card is darker, taller and visually dominant.",
+      "contentRule": "Use concrete, evidence supported benefits, not vague virtue claims."
+    },
+    "testimonial": {
+      "structure": ["quote", "person attribution", "optional verified review metadata", "rating only if verified", "image", "pagination if multiple"],
+      "visual": "Quote and small metadata sit beside a large portrait or use photograph on ivory.",
+      "behavior": "If more than one quote exists, use manual previous and next controls and optional dots; no automatic rotation is needed.",
+      "fallback": "When no permissioned testimonials exist, swap the entire module for an editorial proof story or project case study."
+    },
+    "footer": {
+      "structure": ["brand summary", "newsletter or primary conversion", "grouped links", "social links", "oversized wordmark", "legal line"],
+      "visual": "Near black full width field with white text and restrained gray secondary text. The wordmark is intentionally cropped by the viewport width and is the final visual gesture.",
+      "conversionRule": "Use email signup only when email delivery and consent handling exist; otherwise use the business's real primary action.",
+      "accessibility": "Newsletter needs an explicit label, submission state, error copy and consent copy where required."
+    }
+  },
+  "pageTemplate": {
+    "routeRole": "premium home page or flagship landing page",
+    "sectionOrder": ["hero", "brandIntroduction", "editorialStory", "categoryExplorer", "featuredCollection", "qualityProof", "socialProof", "footer"],
+    "sections": [
+      {
+        "id": "hero",
+        "background": "full bleed editorial photograph",
+        "desktopLayout": "Hero media fills a wide stage approximately 70 to 85vh. Header overlays near the top. Main white headline and small accent CTA anchor the lower left. Two or three white item previews overlap the lower right and may cross the image's bottom edge.",
+        "mobileLayout": "Keep subject visible with intentional object position. Place headline on a controlled dark scrim or an opaque text block if contrast needs it. Show at most one preview card or a horizontal scroll list below the main CTA.",
+        "contentSlots": ["heroImage", "heroImageAlt", "headline", "primaryAction", "previewItems"],
+        "relativeHierarchy": ["photography", "headline", "CTA", "previews", "navigation"],
+        "imageDirection": "Natural close crop with a human or tangible subject, warm neutral setting, editorial light, visible texture, and clear negative space for headline. Avoid generic stock and fake product composites.",
+        "implementationNote": "Use a real image element with responsive sizes and object fit cover. Add an intentional gradient only where needed to guarantee text contrast."
+      },
+      {
+        "id": "brandIntroduction",
+        "background": "{semantic.color.page}",
+        "desktopLayout": "Oversized centered two line thesis spans the content width. Under it, make a three zone arrangement: left explanatory copy and small proof cluster, middle organic oval photograph, right two or three numeric proof points. The oval may be outlined by one thin offset orbit line.",
+        "mobileLayout": "Stack title, copy, image and proof in that reading order. Reduce proof to a compact two column grid. Keep the orbit line decorative and clipped safely.",
+        "contentSlots": ["brandThesis", "shortExplanation", "heroObjectImage", "proofItems[]", "supportingAction?"],
+        "proofPolicy": "Proof items require sourced values. If none exist, use qualitative service principles or remove the numeric block.",
+        "compositionDetails": ["very large top and bottom whitespace", "text left aligned", "thin rule beside proof column", "oval crop rather than standard rectangular card"]
+      },
+      {
+        "id": "editorialStory",
+        "background": "{semantic.color.page}",
+        "desktopLayout": "A short section introduction precedes three unequal cards. The middle pale blue card is widest and contains a number, title, short description, text link and wide close up image. Side cards are narrower with soft cream and blush or lilac surfaces.",
+        "mobileLayout": "Convert to a one column stack or a clearly labeled horizontal snap carousel. Keep each card's text before its image in DOM order.",
+        "contentSlots": ["sectionIntro", "stories[2..3]"],
+        "storyFields": ["eyebrowOrNumber", "title", "body", "image", "imageAlt", "action"],
+        "visualRule": "The middle story gets the visual emphasis; do not make all three cards identical."
+      },
+      {
+        "id": "categoryExplorer",
+        "background": "{semantic.color.sectionWarm}",
+        "desktopLayout": "Warm ivory band. Heading occupies the left; a compact editorial image and note can sit at the upper right. Below, make broad ruled category rows. Show one expanded row with description, secondary product or service image and yellow action.",
+        "mobileLayout": "Heading and supporting note stack, followed by full width accordion rows. Expanded content uses one column.",
+        "contentSlots": ["heading", "intro?", "categories[3..6]"],
+        "categoryFields": ["id", "name", "description", "image", "imageAlt", "actionLabel", "href"],
+        "categoryExamplesByMode": { "product": ["types", "materials", "collections"], "service": ["service lines", "care stages", "client needs"] }
+      },
+      {
+        "id": "featuredCollection",
+        "background": "{semantic.color.page}",
+        "desktopLayout": "Centered large title, text tabs with dot separators, then a three column by two row card grid at the reference's density. Cards have broad gaps and restrained metadata.",
+        "tabletLayout": "Two columns with unchanged card hierarchy.",
+        "mobileLayout": "One or two columns based on available width; never squeeze names and prices. If one column, show at least a partial next item only for a deliberate carousel.",
+        "contentSlots": ["heading", "collections[]", "items[up to 6 initially]", "viewAllAction?"],
+        "dataNote": "The original mockup reuses unrelated beauty product photographs; a production adaptation must use one coherent catalog."
+      },
+      {
+        "id": "qualityProof",
+        "background": "{semantic.color.page}",
+        "desktopLayout": "Large left aligned heading above a staggered three card row. Left lavender and right pale lime cards hold concise benefit copy and fine line illustrations. A central tall dark photograph overlaps their vertical rhythm and carries white overlay copy.",
+        "mobileLayout": "Stack cards in meaningful reading order. Make the dark photographic card a full width anchor between the lighter cards.",
+        "contentSlots": ["heading", "benefits[2..3]"],
+        "claimsRule": "Every quality, clinical, ethical or sustainability claim must be verified before publishing."
+      },
+      {
+        "id": "socialProof",
+        "background": "{semantic.color.sectionWarm}",
+        "desktopLayout": "Centered section title and short deck. Below, split left text content from a large rounded close up photograph on the right. Place quote, byline, review metadata and optional pagination in the left column. A small secondary portrait may overlap the large photo's lower edge.",
+        "mobileLayout": "Headline and deck first, then photograph, then quote and review metadata. Keep all carousel controls within reach and labeled.",
+        "contentSlots": ["heading", "deck", "testimonials[]", "editorialImage"],
+        "fallback": "Use a verified customer story, case study, or service process story when review evidence is unavailable."
+      },
+      {
+        "id": "footer",
+        "background": "{semantic.color.footer}",
+        "desktopLayout": "Two upper zones: brand summary and social controls on the left, newsletter form on the right. Below, grouped link columns. The brand wordmark expands across almost the entire lower width and is deliberately cropped. Finish with a legal line.",
+        "mobileLayout": "Stack brand summary, primary conversion, link groups and social controls. Scale wordmark to width without causing document overflow; crop inside an overflow hidden wrapper only.",
+        "contentSlots": ["brandSummary", "newsletterOrPrimaryAction", "linkGroups", "socialLinks", "wordmark", "legalLinks"]
+      }
+    ]
+  },
+  "contentModel": {
+    "site": { "brandName": "string", "logoAsset": "image or text wordmark", "locale": "BCP 47 language tag", "direction": "ltr or rtl", "currency": "ISO 4217 currency code", "primaryConversion": "shop, inquire, book or subscribe" },
+    "media": { "src": "licensed local or CDN asset", "alt": "descriptive text for meaningful images or empty for decorative images", "focalPoint": "0..1 x and y", "aspectRatio": "width / height", "credit": "optional rights metadata" },
+    "item": { "id": "stable identifier", "kind": "product, service, treatment, appointment or collection", "name": "short display name", "descriptor": "short category or use", "image": "media object", "price": "optional structured amount", "compareAtPrice": "optional real prior price", "availability": "available, inquiry, waitlist, soldOut or unavailable", "href": "canonical destination", "action": "addToCart, book, inquire or view" },
+    "proof": { "type": "verified metric, credential, testimonial, case study or principle", "value": "only if verified", "label": "plain language explanation", "source": "internal evidence pointer or public URL", "approvedForPublication": "boolean" },
+    "sectionToggle": "Each section is optional except hero, a path to offerings, a trust or method section, and a final conversion. Remove absent modules without leaving spacing holes."
+  },
+  "verticalProfiles": {
+    "skincare": {
+      "mode": "commerce",
+      "overrides": { "semantic.color.accent": "#F8D46A", "semantic.color.sectionWarm": "#FCF9F1", "semantic.color.surfaceStoryBlue": "#EDF3FF" },
+      "heroSubject": "Human face with visible skin texture and product in use",
+      "categoryAxis": "cleansers, serums, moisturizers, sun care",
+      "featuredItemAction": "addToCart",
+      "proofTypes": ["verified customer reviews", "sourced ingredient or formula information", "real order volume if approved"],
+      "qualityStory": "texture, formulation and everyday ritual"
+    },
+    "jewelry": {
+      "mode": "commerce",
+      "overrides": { "semantic.color.accent": "#DCC39A", "semantic.color.sectionWarm": "#F7F3EC", "semantic.color.surfaceStoryBlue": "#EDF0EF", "semantic.color.surfaceBenefitLavender": "#F3EFF1" },
+      "heroSubject": "Close editorial portrait with jewelry worn naturally; emphasize metal light, craftsmanship and skin tone",
+      "categoryAxis": "rings, necklaces, earrings, objects or collections",
+      "featuredItemAction": "viewOptionsOrAddToCart",
+      "proofTypes": ["verified metal and stone specifications", "craft process", "authentic customer stories"],
+      "qualityStory": "materials, hand finishing and care",
+      "contentCautions": ["Show scale on body", "Represent gemstone color faithfully", "Expose material and size choices before adding configurable items to cart"]
+    },
+    "premiumVeterinary": {
+      "mode": "bookingOrInquiry",
+      "overrides": { "semantic.color.accent": "#C9D8B2", "semantic.color.sectionWarm": "#F8F7F1", "semantic.color.surfaceStoryBlue": "#EDF2F1", "semantic.color.surfaceBenefitLavender": "#F0F3F2", "semantic.color.footer": "#15201C" },
+      "heroSubject": "Calm, respectful veterinarian and animal interaction in a real high quality clinic, with negative space for a clear care promise",
+      "categoryAxis": "preventive care, dentistry, diagnostics, surgery, senior care or species specific services",
+      "featuredItemAction": "bookOrViewService",
+      "proofTypes": ["clinician credentials", "facility capabilities", "real client stories with consent", "clear care process"],
+      "qualityStory": "clinical standards, comfort, continuity and communication",
+      "requiredAdaptations": [
+        "Replace product prices and bag icons with service descriptions, booking or inquiry actions.",
+        "Surface emergency instructions and contact information clearly when applicable.",
+        "Do not present medical outcome guarantees or invented review scores.",
+        "Use genuine staff, clinic and patient photography with appropriate consent."
+      ]
+    }
+  },
+  "responsiveAndInteractionRules": {
+    "desktop": "At 1024px and above, retain asymmetric compositions, three item collection grid and large editorial whitespace.",
+    "tablet": "At 768 to 1023px, reduce intro to two columns then stack proof; use two item collection grid; prevent the side story cards from becoming narrow unreadable strips.",
+    "mobile": "At 767px and below, preserve full content and CTA order; stack editorial zones; use 20px side gutters; prevent horizontal page overflow at 390px and 320px.",
+    "rtl": "Use logical CSS properties, correct source order and content direction. Reverse spatial composition only when it improves reading flow; keep photographs' focal points intentional.",
+    "motion": "Use only small hover shifts and optional opacity or translate entrances. All content is visible without JavaScript and with reduced motion.",
+    "contrast": "Ensure white hero text has stable contrast over all image crops; use a controlled dark overlay or opaque label zone as needed. Do not rely on pastel surface color alone for meaning.",
+    "loading": "Reserve image aspect ratios to avoid layout shift; display skeletons only for data that actually loads asynchronously.",
+    "forms": "Validate inline, preserve entered values, show success and failure messages, and make newsletter consent explicit where required."
+  },
+  "approximateGeometry": {
+    "measurementStatus": "Inferred from the 2400px wide image and intended as a proportional recipe, not pixel exact source measurements.",
+    "desktopAt1440": {
+      "hero": { "height": "760-900px", "headlineMaxWidth": "520px", "previewCardWidth": "210-250px", "previewCardOverlap": "Lower third of hero image" },
+      "brandIntroduction": { "headingMaxWidth": "850px", "bodyColumn": "28%", "ovalMediaColumn": "44%", "proofColumn": "20%", "columnGap": "4%" },
+      "editorialStory": { "leftCard": "22%", "middleCard": "52%", "rightCard": "22%", "gap": "2%" },
+      "categoryExplorer": { "headingColumn": "32%", "rowsColumn": "68%", "rowCount": "3-6" },
+      "featuredCollection": { "columns": 3, "rowsInitiallyVisible": 2, "cardGap": "20-28px", "cardMediaToMetadataRatio": "about 4:1" },
+      "qualityProof": { "sideCards": "about 26% each", "middleMediaCard": "about 42%", "middleCardOffset": "48-80px lower than side-card top" },
+      "socialProof": { "quoteColumn": "40%", "imageColumn": "55%", "gap": "5%" },
+      "footer": { "upperContentColumns": "roughly 1:1", "wordmarkHeight": "220-300px" }
+    },
+    "whitespaceRhythm": "Give the introduction and collection headings unusually large top and bottom breathing room. Keep product metadata compact. Use the warm category and testimonial bands as pacing changes."
+  },
+  "implementationContract": {
+    "architecture": [
+      "Define primitive, semantic and component tokens in one typed theme object or design token file; generate CSS custom properties from the semantic layer.",
+      "Build the page from named sections receiving structured data, not hardcoded skincare copy.",
+      "Give product and service actions distinct behavior through item.kind and item.action; do not disguise a booking button as a cart button.",
+      "Keep each section optional, but preserve the visual alternation and the page's narrative arc when sections are omitted.",
+      "Use a media registry so each vertical can supply a coherent hero, editorial story, item cutouts and social proof images.",
+      "Use semantic HTML: header, nav, main, section, article, lists, buttons, form and footer."
+    ],
+    "suggestedFiles": ["design-tokens.ts", "brand-profiles.ts", "content-schema.ts", "components/*", "sections/*", "page-template.tsx"],
+    "recommendedBuildSequence": [
+      "Establish tokens and profile override resolution.",
+      "Build global frame, typography, buttons and header.",
+      "Build hero and editorial introduction with final assets.",
+      "Build category explorer and product or service cards from structured data.",
+      "Build quality, social proof and footer modules.",
+      "Verify desktop and mobile composition, focus states, image crops and reduced motion."
+    ],
+    "promptForCodingLLM": "Implement a responsive, accessible flagship site from this JSON. Treat reference.observedVisualFacts as visual evidence and reference.inferredForImplementation as proposed behavior. Resolve all component colors and dimensions through tokens. Keep section components content agnostic and drive them from contentModel plus one verticalProfiles entry. Match the reference's editorial hierarchy, whitespace, asymmetry, soft surfaces, image emphasis, bright pill actions and monumental dark footer. Load Google Sans through an explicit approved webfont delivery path; do not claim it by using only a local() declaration. Set lang=he and dir=rtl, use the Hebrew copy and RTL rules in localization, and preserve Latin wordmarks only when intentional. The first hero must attach directly to the top of the viewport at y=0, occupy exactly at least 100svh without inherited generic section padding, use its header as an absolute overlay at the top edge, and never add a spacer or introductory strip above it. Do not copy source product assets or unverified claims. Show desktop at 1440px and mobile at 390px, and report where real assets or evidence are still needed."
+  },
+  "acceptanceCriteria": [
+    "A brand can switch between skincare, jewelry and premium veterinary configurations without editing section layout code.",
+    "All visible colors, typography, spacing, radii and motion settings are token driven; no scattered one off values in components.",
+    "Hero, introduction, editorial story, category explorer, collection or service grid, quality proof, social proof and footer preserve the source's relative hierarchy.",
+    "The collection supports real product actions and the veterinary profile supports real service actions.",
+    "The layout has no horizontal overflow at 320px, 390px, 768px, 1024px or 1440px.",
+    "All controls work by keyboard, show focus, and retain readable states with reduced motion.",
+    "Images use responsive loading and have appropriate alt text; first screen image is prioritized and lower images are lazy loaded.",
+    "No invented statistics, review scores, medical claims, discounts, credentials or customer quotes appear."
+  ]
+}

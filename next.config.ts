@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { EN_ONLY_POSTS } from './lib/locale';
 
 // Legacy URL map for the isaaac-ai → rebuild migration.
 // Old locales: he (root), en (/en), ru, fr, es. The rebuild keeps he + en;
@@ -15,8 +16,7 @@ const RENAMED_POSTS: Record<string, string> = {
   'your-thoughts-are-the-best-ui-he': 'your-thoughts-are-the-best-ui',
 };
 
-// Posts that exist only in English — Hebrew/other-locale URLs must land on /en.
-const EN_ONLY_POSTS = ['design-clone-to-system'];
+// EN_ONLY_POSTS: Hebrew/other-locale URLs must land on /en.
 
 const postRedirects = SOURCE_LOCALES.flatMap((loc) => {
   const t = targetPrefix(loc);
@@ -27,11 +27,10 @@ const postRedirects = SOURCE_LOCALES.flatMap((loc) => {
       destination: `${t}/posts/${newSlug}`,
       permanent: true,
     })),
-    ...EN_ONLY_POSTS.filter(() => loc !== '/en').map((slug) => ({
-      source: `${loc}/resources/${slug}`,
-      destination: `/en/posts/${slug}`,
-      permanent: true,
-    })),
+    ...EN_ONLY_POSTS.filter(() => loc !== '/en').flatMap((slug) => [
+      { source: `${loc}/resources/${slug}`, destination: `/en/posts/${slug}`, permanent: true },
+      { source: `${loc}/posts/${slug}`, destination: `/en/posts/${slug}`, permanent: true },
+    ]),
     { source: `${loc}/resources`, destination: `${t}/posts`, permanent: true },
     { source: `${loc}/resources/:path*`, destination: `${t}/posts/:path*`, permanent: true },
     { source: `${loc}/ai/resources`, destination: `${t}/posts`, permanent: true },

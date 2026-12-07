@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="אב טיפוס עברי למערכת מסחר ושירותי פרימיום, המבוססת על טוקנים עיצוביים." />
+    <title>אוריה, מערכת מסחר עריכתית</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" />
+    <style>
+      :root {
+        --page: #ffffff;
+        --warm: #f7f3ec;
+        --surface: #f7f7f7;
+        --story: #edf0ef;
+        --lavender: #f3eff1;
+        --lime: #fbfdeb;
+        --ink: #111111;
+        --muted: #696965;
+        --line: #deded9;
+        --accent: #dcc39a;
+        --accent-hover: #c9ae82;
+        --footer: #0d0d0c;
+        --footer-muted: #b9b9b5;
+        --radius-lg: 16px;
+        --radius-md: 12px;
+        --radius-pill: 999px;
+        --gutter: clamp(20px, 4vw, 68px);
+        --max: 1320px;
+        --ease: cubic-bezier(.2,.8,.2,1);
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; color: var(--ink); background: var(--page); font-family: "Google Sans", "Noto Sans Hebrew", Arial, sans-serif; font-size: 16px; }
+      main { margin: 0; }
+      button, input { font: inherit; }
+      button, a { -webkit-tap-highlight-color: transparent; }
+      a { color: inherit; text-decoration: none; }
+      img { display: block; width: 100%; height: 100%; object-fit: cover; }
+      button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+      .shell { width: min(var(--max), calc(100% - 2 * var(--gutter))); margin-inline: auto; }
+      .display { margin: 0; font-size: clamp(3.4rem, 7vw, 7rem); line-height: .97; letter-spacing: -.035em; font-weight: 500; text-wrap: balance; }
+      .section-title { margin: 0; max-width: 900px; font-size: clamp(2.8rem, 5.25vw, 5.5rem); line-height: 1.02; letter-spacing: -.035em; font-weight: 500; text-wrap: balance; }
+      .body-copy { color: var(--muted); font-size: clamp(1rem, 1.3vw, 1.2rem); line-height: 1.55; }
+      .pill { display: inline-flex; min-height: 52px; align-items: center; gap: 12px; padding: 6px 20px 6px 7px; border: 0; border-radius: var(--radius-pill); background: var(--accent); color: var(--ink); cursor: pointer; font-weight: 650; transition: background .16s var(--ease), transform .16s var(--ease); }
+      .pill:hover { background: var(--accent-hover); transform: translateY(-2px); }
+      .pill__arrow { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 50%; background: var(--ink); color: white; font-size: 25px; line-height: 1; }
+      .pill__arrow svg, .product__action svg, .newsletter button svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+
+      .profile-bar { position: fixed; z-index: 20; top: 15px; left: 50%; display: flex; gap: 5px; padding: 5px; border-radius: var(--radius-pill); background: rgba(16,16,15,.76); backdrop-filter: blur(12px); transform: translateX(-50%); box-shadow: 0 6px 32px rgba(0,0,0,.16); }
+      .profile-bar button { min-height: 34px; border: 0; border-radius: var(--radius-pill); padding: 0 12px; color: #fff; background: transparent; cursor: pointer; font-size: 12px; font-weight: 650; }
+      .profile-bar button[aria-pressed="true"] { color: var(--ink); background: #fff; }
+
+      .hero { position: relative; min-height: max(800px, 100svh); padding-block: 0; background: #2b211c; color: white; }
+      .hero::after { position: absolute; z-index: 1; inset: 0; content: ""; background: linear-gradient(90deg, rgba(0,0,0,.66) 0%, rgba(0,0,0,.32) 44%, rgba(0,0,0,.04) 78%); }
+      .hero__media { position: absolute; inset: 0; }
+      .hero__media img { filter: saturate(.82) contrast(.98); }
+      .hero__header { position: absolute; z-index: 4; top: 0; inset-inline: 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 84px; border-bottom: 1px solid rgba(255,255,255,.24); background: rgba(255,255,255,.12); backdrop-filter: blur(10px); }
+      .hero__nav { display: flex; gap: clamp(16px, 2vw, 34px); font-size: 14px; }
+      .hero__mark { font-size: 24px; font-weight: 600; letter-spacing: -.04em; direction: ltr; }
+      .hero__utility { justify-self: end; display: flex; align-items: center; gap: 16px; font-size: 14px; }
+      .hero__content { position: relative; z-index: 2; display: flex; min-height: max(800px, 100svh); flex-direction: column; justify-content: flex-end; padding-top: 84px; padding-bottom: 86px; }
+      .hero__title { width: min(560px, 100%); }
+      .hero__deck { width: min(390px, 100%); margin: 26px 0; color: rgba(255,255,255,.82); font-size: 18px; line-height: 1.45; }
+      .hero .pill { color: var(--ink); }
+      .hero__cards { position: absolute; z-index: 3; left: max(var(--gutter), calc((100vw - var(--max)) / 2)); bottom: -68px; display: flex; direction: rtl; gap: 18px; width: min(580px, 45vw); }
+      .preview { width: 50%; overflow: hidden; border-radius: 16px; background: #fff; color: var(--ink); box-shadow: 0 20px 55px rgba(0,0,0,.28); }
+      .preview__media { height: 198px; background: #f4f2ee; }
+      .preview__body { padding: 18px; }
+      .preview__price { color: #8d6c38; font-weight: 700; }
+      .preview__name { margin-top: 9px; font-size: 18px; font-weight: 600; letter-spacing: -.035em; }
+
+      section { padding-block: clamp(96px, 11vw, 174px); }
+      .introduction { overflow: hidden; }
+      .introduction .section-title { margin-inline: auto; text-align: center; }
+      .intro-grid { display: grid; grid-template-columns: 1.05fr 1.7fr .76fr; align-items: center; gap: clamp(28px, 4vw, 72px); margin-top: 76px; }
+      .trust { margin-top: 36px; }
+      .trust__number, .stat__number { display: block; font-size: clamp(2.8rem, 4vw, 4.5rem); letter-spacing: -.03em; line-height: 1; }
+      .trust__faces { display: inline-flex; vertical-align: middle; margin-inline-start: 10px; direction: ltr; }
+      .trust__faces span { width: 31px; height: 31px; margin-inline-start: -8px; border: 2px solid white; border-radius: 50%; background: linear-gradient(135deg, #a55f3d, #f1c8a3); }
+      .trust__faces span:nth-child(2) { background: linear-gradient(135deg, #3b3033, #d2a678); }
+      .trust__faces span:nth-child(3) { background: linear-gradient(135deg, #a97b57, #f6d5ae); }
+      .intro-media { position: relative; aspect-ratio: .84; overflow: hidden; border-radius: 48% 52% 44% 56% / 45% 41% 59% 55%; }
+      .intro-media::after { position: absolute; inset: -2% 3% 3% -3%; border: 1px solid var(--ink); border-radius: 49% 51% 45% 55% / 45% 43% 57% 55%; content: ""; transform: rotate(-10deg); pointer-events: none; }
+      .stats { display: grid; gap: 38px; padding-inline-start: 35px; border-inline-start: 1px solid var(--line); }
+      .stat__label { margin: 9px 0 0; color: var(--muted); line-height: 1.35; }
+
+      .stories { padding-top: 40px; }
+      .story-grid { display: grid; grid-template-columns: .74fr 1.8fr .74fr; gap: 24px; align-items: stretch; overflow: hidden; }
+      .story-card { display: flex; min-height: 620px; flex-direction: column; justify-content: space-between; overflow: hidden; border-radius: var(--radius-lg); padding: 32px; background: var(--lavender); }
+      .story-card--main { background: var(--story); }
+      .story-card--cream { background: var(--lime); }
+      .story-card h3 { margin: 0 0 20px; font-size: clamp(1.65rem, 2.25vw, 2.6rem); line-height: 1.05; letter-spacing: -.035em; }
+      .text-link { display: inline-flex; gap: 10px; margin-top: 23px; font-weight: 650; }
+      .story-card__image { height: 300px; margin: 35px -8px -8px; overflow: hidden; border-radius: var(--radius-md); }
+      .story-card--side .story-card__image { height: 235px; margin: 40px -32px -32px; border-radius: 0; }
+
+      .categories { background: var(--warm); }
+      .category-top { display: grid; grid-template-columns: 1fr 280px; gap: 60px; align-items: end; margin-bottom: 72px; }
+      .category-aside { display: grid; grid-template-columns: 82px 1fr; align-items: center; gap: 18px; color: var(--muted); font-size: 14px; line-height: 1.4; }
+      .category-aside__image { height: 82px; overflow: hidden; border-radius: 10px; }
+      details.category { border-top: 1px solid var(--line); }
+      details.category:last-child { border-bottom: 1px solid var(--line); }
+      details.category summary { display: flex; min-height: 103px; align-items: center; justify-content: space-between; cursor: pointer; font-size: clamp(2rem, 3.5vw, 4rem); font-weight: 500; letter-spacing: -.035em; list-style: none; }
+      details.category summary::-webkit-details-marker { display: none; }
+      details.category summary::after { width: 24px; height: 24px; content: ""; background: linear-gradient(var(--ink), var(--ink)) center / 100% 1px no-repeat, linear-gradient(var(--ink), var(--ink)) center / 1px 100% no-repeat; }
+      details.category[open] summary::after { background: linear-gradient(var(--ink), var(--ink)) center / 100% 1px no-repeat; }
+      .category__expanded { display: grid; grid-template-columns: 1.25fr .85fr; gap: 55px; align-items: center; padding: 0 0 38px; }
+      .category__expanded .body-copy { max-width: 580px; }
+      .category__image { aspect-ratio: 1.7; overflow: hidden; border-radius: 14px; }
+
+      .collection-heading { text-align: center; }
+      .tabs { display: flex; justify-content: center; gap: 20px; margin: 26px 0 68px; color: var(--muted); font-size: 18px; }
+      .tabs a { color: inherit; }
+      .tabs a[aria-current="page"] { color: var(--ink); font-weight: 650; }
+      .tabs a + a::before { display: inline-block; margin-inline-end: 20px; color: var(--ink); content: "·"; }
+      .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+      .product { position: relative; display: flex; min-height: 480px; flex-direction: column; justify-content: flex-end; overflow: hidden; border-radius: var(--radius-lg); padding: 23px; background: var(--surface); }
+      .product__image { position: absolute; inset: 23px 23px 114px; display: grid; place-items: center; }
+      .product__image img { object-fit: contain; mix-blend-mode: multiply; }
+      .product__action { position: absolute; top: 20px; right: 20px; display: grid; width: 47px; height: 47px; place-items: center; border: 0; border-radius: 50%; background: white; color: var(--ink); cursor: pointer; font-size: 20px; }
+      .product__badge { position: absolute; top: 28px; left: 25px; padding: 6px 12px; border-radius: var(--radius-pill); background: white; color: var(--muted); font-size: 13px; }
+      .product__meta { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; position: relative; }
+      .product__name { font-size: 19px; font-weight: 600; letter-spacing: -.025em; }
+      .product__kind { margin-top: 5px; color: var(--muted); }
+      .product__price { color: #977634; font-size: 18px; font-weight: 650; }
+
+      .quality { padding-top: 70px; }
+      .quality .section-title { max-width: 660px; }
+      .benefit-grid { display: grid; grid-template-columns: .82fr 1.5fr .82fr; gap: 28px; align-items: center; margin-top: 68px; }
+      .benefit { display: flex; min-height: 420px; flex-direction: column; justify-content: space-between; overflow: hidden; border-radius: var(--radius-lg); padding: 29px; background: var(--lavender); }
+      .benefit--lime { background: var(--lime); }
+      .benefit__icon { width: 92px; height: 92px; border: 1.5px solid var(--ink); border-radius: 48% 52% 54% 46%; }
+      .benefit h3 { margin: 0 0 16px; font-size: 27px; line-height: 1.05; letter-spacing: -.03em; }
+      .benefit--photo { position: relative; min-height: 530px; padding: 0; background: #222; color: white; transform: translateY(42px); }
+      .benefit--photo::after { position: absolute; inset: 0; content: ""; background: linear-gradient(0deg, rgba(0,0,0,.66), rgba(0,0,0,.05) 70%); }
+      .benefit--photo img { position: absolute; inset: 0; }
+      .benefit--photo div { position: relative; z-index: 1; display: flex; height: 100%; flex-direction: column; justify-content: space-between; padding: 31px; }
+      .benefit--photo h3 { font-size: clamp(1.8rem, 2.8vw, 3.1rem); }
+      .benefit--photo p { max-width: 420px; font-size: 18px; line-height: 1.45; }
+
+      .proof { background: var(--warm); }
+      .proof-header { text-align: center; }
+      .proof-header .body-copy { max-width: 600px; margin: 20px auto 0; }
+      .proof-grid { display: grid; grid-template-columns: .78fr 1.35fr; gap: clamp(30px, 6vw, 110px); align-items: center; margin-top: 70px; }
+      .quote { font-size: clamp(1.6rem, 2.3vw, 2.6rem); line-height: 1.3; letter-spacing: -.03em; }
+      .quote__byline { margin: 28px 0 0; color: var(--muted); font-size: 15px; }
+      .quote__rating { margin-top: 50px; font-size: 15px; font-weight: 700; }
+      .proof-dots { display: flex; gap: 6px; margin-top: 40px; }
+      .proof-dots span { width: 10px; height: 10px; border-radius: 50%; background: #d6d3cc; }
+      .proof-dots span:first-child { width: 34px; border-radius: var(--radius-pill); background: var(--ink); }
+      .proof-media { position: relative; aspect-ratio: .98; }
+      .proof-media > img { overflow: hidden; border-radius: var(--radius-lg); }
+      .proof-media__small { position: absolute; right: 24px; bottom: -24px; width: 118px; height: 118px; overflow: hidden; border: 5px solid var(--warm); border-radius: 50%; }
+
+      footer { overflow: hidden; padding-top: 100px; color: white; background: var(--footer); }
+      .footer-top { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; }
+      .footer-copy { max-width: 335px; color: var(--footer-muted); font-size: 17px; line-height: 1.5; }
+      .socials { display: flex; gap: 10px; margin-top: 28px; }
+      .socials a { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid #4e4e4b; border-radius: 50%; font-size: 13px; }
+      .footer-title { margin: 0; font-size: 27px; letter-spacing: -.03em; }
+      .newsletter { display: flex; height: 62px; margin-top: 20px; overflow: hidden; border: 1px solid #535350; border-radius: var(--radius-pill); }
+      .newsletter input { min-width: 0; flex: 1; border: 0; outline: 0; padding: 0 24px; background: transparent; color: white; }
+      .newsletter input::placeholder { color: var(--footer-muted); }
+      .newsletter button { width: 63px; border: 0; border-radius: 50%; background: var(--accent); color: var(--ink); cursor: pointer; font-size: 28px; }
+      .footer-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; margin-top: 85px; }
+      .footer-links h3 { margin: 0 0 22px; font-size: 16px; }
+      .footer-links a { display: block; margin: 0 0 16px; color: var(--footer-muted); }
+      .wordmark-wrap { height: clamp(180px, 20vw, 330px); margin-top: 74px; overflow: hidden; }
+      .wordmark { margin-inline-start: -.04em; color: white; font-size: clamp(9rem, 22vw, 21rem); font-weight: 500; line-height: .75; letter-spacing: -.04em; white-space: nowrap; direction: ltr; }
+      .legal { display: flex; justify-content: space-between; padding: 26px 0 30px; color: var(--footer-muted); font-size: 12px; }
+
+      @media (max-width: 767px) {
+        .profile-bar { width: max-content; max-width: calc(100% - 20px); overflow-x: auto; }
+        .profile-bar button { padding-inline: 10px; }
+        .hero { min-height: 100svh; }
+        .hero__header { grid-template-columns: 1fr; min-height: 68px; }
+        .hero__nav { display: none; }
+        .hero__mark { justify-self: center; }
+        .hero__utility { display: none; }
+        .hero__content { min-height: 100svh; padding-top: 68px; padding-bottom: 152px; }
+        .hero__deck { font-size: 16px; }
+        .hero__cards { left: var(--gutter); bottom: -100px; width: calc(100% - 2 * var(--gutter)); }
+        .preview { min-width: 220px; }
+        .preview:nth-child(2) { display: none; }
+        section { padding-block: 90px; }
+        .intro-grid, .proof-grid, .footer-top { grid-template-columns: 1fr; }
+        .intro-grid { gap: 38px; margin-top: 48px; }
+        .intro-media { width: min(100%, 420px); margin: auto; }
+        .stats { grid-template-columns: repeat(2, 1fr); padding: 26px 0 0; border-top: 1px solid var(--line); border-inline-start: 0; }
+        .story-grid { display: flex; overflow-x: auto; padding: 0 var(--gutter) 10px; margin-inline: calc(-1 * var(--gutter)); scroll-snap-type: x mandatory; }
+        .story-card { min-width: 86%; min-height: 570px; scroll-snap-align: start; }
+        .category-top { grid-template-columns: 1fr; gap: 28px; margin-bottom: 42px; }
+        .category__expanded { grid-template-columns: 1fr; gap: 24px; }
+        details.category summary { min-height: 82px; font-size: 2.2rem; }
+        .tabs { gap: 11px; margin: 22px 0 38px; font-size: 15px; }
+        .tabs a + a::before { margin-inline-end: 11px; }
+        .product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .product { min-height: 310px; border-radius: 19px; padding: 14px; }
+        .product__image { inset: 14px 14px 74px; }
+        .product__action { top: 12px; right: 12px; width: 37px; height: 37px; font-size: 16px; }
+        .product__badge { top: 16px; left: 15px; padding: 4px 8px; font-size: 10px; }
+        .product__name { font-size: 15px; }
+        .product__kind, .product__price { font-size: 12px; }
+        .benefit-grid { grid-template-columns: 1fr; margin-top: 42px; }
+        .benefit { min-height: 260px; }
+        .benefit--photo { min-height: 390px; transform: none; }
+        .proof-grid { margin-top: 46px; }
+        .proof-media { order: -1; }
+        .footer-top { gap: 60px; }
+        .footer-links { grid-template-columns: 1fr 1fr; margin-top: 62px; }
+        .legal { gap: 14px; flex-direction: column; }
+      }
+
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0ms !important; animation-duration: 0ms !important; } }
+    </style>
+  </head>
+  <body>
+    <div class="profile-bar" aria-label="בחירת תחום לדוגמה">
+      <button type="button" data-profile="jewelry" aria-pressed="true">תכשיטים</button>
+      <button type="button" data-profile="skincare" aria-pressed="false">טיפוח</button>
+      <button type="button" data-profile="veterinary" aria-pressed="false">וטרינריה</button>
+    </div>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__media"><img id="hero-image" src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1800&q=85" alt="תכשיט זהב באור רך" /></div>
+        <header class="hero__header">
+          <nav class="shell hero__nav" aria-label="ניווט ראשי"><a href="#explore">קולקציות</a><a href="#craft">יצירה</a><a href="#story">הסיפור</a></nav>
+          <a class="hero__mark" id="brand-mark" href="#top" aria-label="דף הבית של אוריה">ORIA</a>
+          <div class="shell hero__utility"><span id="utility-label">חיפוש</span><a href="#explore" id="utility-action" aria-label="פתיחת תיק הקניות">תיק (0)</a></div>
+        </header>
+        <div class="shell hero__content" id="top">
+          <h1 class="display hero__title" id="hero-title">דברים שנשארים קרובים.</h1>
+          <p class="hero__deck" id="hero-deck">תכשיטים שנועדו לקבל משמעות בתוך החיים עצמם.</p>
+          <a class="pill" id="hero-cta" href="#explore"><span class="pill__arrow" aria-hidden="true"></span><span>לגלות את הקולקציה</span></a>
+        </div>
+        <div class="hero__cards" id="preview-cards" aria-label="פריטים נבחרים"></div>
+      </section>
+
+      <section class="introduction" id="story" aria-labelledby="intro-title">
+        <div class="shell">
+          <h2 class="section-title" id="intro-title">פריטים שנבחרו לחיים שלך.</h2>
+          <div class="intro-grid">
+            <div>
+              <p class="body-copy" id="intro-copy">אוריה יוצרת פריטים יומיומיים שנעים לחיות איתם. דברים יפים שנשלפים מהקופסה, בלי לחכות לרגע מיוחד.</p>
+              <div class="trust"><span class="trust__number" id="trust-number">95K+</span><span class="trust__faces" aria-hidden="true"><span></span><span></span><span></span></span><p class="body-copy" id="trust-copy">אנשים שכבר פינו מקום לאוריה בתוך הטקסים שלהם.</p></div>
+            </div>
+            <div class="intro-media"><img id="intro-image" src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1100&q=85" alt="טבעות זהב וידיים באור חם" /></div>
+            <div class="stats" id="stats"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="stories" aria-label="סיפורי המותג"><div class="shell"><div class="story-grid" id="story-grid"></div></div></section>
+
+      <section class="categories" id="craft" aria-labelledby="category-title">
+        <div class="shell">
+          <div class="category-top"><div><h2 class="section-title" id="category-title">פריטים לכל צורה של זיכרון.</h2></div><div class="category-aside"><div class="category-aside__image"><img id="category-aside-image" src="https://images.unsplash.com/photo-1619119069152-a2b331eb392a?auto=format&fit=crop&w=400&q=80" alt="תקריב של עגיל זהב" /></div><span id="category-aside-copy">אפשר להתחיל מצורה, מסיפור או מהאדם שמקבל את המתנה.</span></div></div>
+          <div id="category-list"></div>
+        </div>
+      </section>
+
+      <section id="explore" aria-labelledby="collection-title">
+        <div class="shell">
+          <div class="collection-heading"><h2 class="section-title" id="collection-title">לגלות את הדברים שנשארים.</h2><div class="tabs" aria-label="קולקציות"><a href="#explore">חדשים</a><a href="#explore" aria-current="page">אהובים</a><a href="#explore">למתנה</a></div><p id="action-message" role="status" aria-live="polite"></p></div>
+          <div class="product-grid" id="product-grid"></div>
+        </div>
+      </section>
+
+      <section class="quality" aria-labelledby="quality-title"><div class="shell"><h2 class="section-title" id="quality-title">דיוק בכל פרט, מהתחלה ועד הסוף.</h2><div class="benefit-grid" id="benefit-grid"></div></div></section>
+
+      <section class="proof" aria-labelledby="proof-title"><div class="shell"><div class="proof-header"><h2 class="section-title" id="proof-title">למה חוזרים אליהם.</h2><p class="body-copy" id="proof-deck">אמון שקט שנבנה לאט, דרך שימוש אמיתי.</p></div><div class="proof-grid"><div><blockquote class="quote" id="quote">״אני עונדת אותו כמעט כל יום. הוא הרגיש שלי כל כך מהר, כאילו תמיד היה חלק מהסיפור.״</blockquote><p class="quote__byline" id="quote-byline">סשה מ׳, לקוחה מאומתת</p><p class="quote__rating" id="quote-rating">4.8/5 · 1,200 ביקורות מאומתות</p><div class="proof-dots" aria-label="המלצה 1 מתוך 4"><span></span><span></span><span></span><span></span></div></div><div class="proof-media"><img id="proof-image" src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=1100&q=85" alt="תקריב של תכשיט באור טבעי" /><div class="proof-media__small"><img id="proof-small-image" src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=300&q=80" alt="דיוקן לקוחה" /></div></div></div></div></section>
+    </main>
+
+    <footer><div class="shell"><div class="footer-top"><div><a class="hero__mark" id="footer-mark" href="#top">ORIA</a><p class="footer-copy" id="footer-copy">קולקציה מוקפדת של פריטים שמרוויחים את המקום שלהם בחיים שלך.</p><div class="socials" aria-label="רשתות חברתיות"><a href="#" aria-label="אינסטגרם">ig</a><a href="#" aria-label="פינטרסט">p</a><a href="#" aria-label="טיקטוק">tt</a></div></div><div><h2 class="footer-title" id="newsletter-title">מכתב קטן, מדי פעם.</h2><p class="footer-copy" id="newsletter-copy">פריטים חדשים, סיפורי סטודיו ותזכורות שימושיות, רק כשיש משהו ראוי לשתף.</p><form class="newsletter" id="newsletter-form"><label class="sr-only" for="email">כתובת אימייל</label><input id="email" required type="email" autocomplete="email" placeholder="כתובת האימייל שלך" /><button type="submit" aria-label="הרשמה"><span class="pill__arrow" aria-hidden="true"></span></button></form><p id="newsletter-message" role="status" aria-live="polite"></p></div></div><div class="footer-links" id="footer-links"></div></div><div class="wordmark-wrap"><div class="wordmark" id="wordmark">ORIA</div></div><div class="shell legal"><span>© 2026 <span id="legal-brand">אוריה</span>. כל הזכויות שמורות.</span><span>אב טיפוס, התוכן והטענות להמחשה בלבד.</span></div></footer>
+
+    <style>.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }</style>
+    <script>
+      const profilesArchive = {
+        jewelry: {
+          name: 'ORIA', palette: { accent:'#dcc39a', accentHover:'#c9ae82', warm:'#f7f3ec', story:'#edf0ef', lavender:'#f3eff1', lime:'#fbfdeb', footer:'#0d0d0c' },
+          hero: { eyebrow:'Fine objects for a life well worn', title:'Made to hold a little meaning.', deck:'Thoughtful pieces in warm gold, made to become part of your everyday language.', cta:'Explore pieces', image:'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1800&q=85', alt:'Gold jewelry worn in soft afternoon light' },
+          intro: { title:'Objects chosen for the way you live.', copy:'Oria makes everyday objects with a sense of ease. The intention is simple: beautiful things you reach for without saving them for later.', image:'https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1100&q=85', alt:'Gold rings and hands in warm light', trust:'95k+', trustCopy:'People have made room for Oria in their daily rituals.', stats:[['18k','gifts made personal'],['14 days','easy returns']] },
+          categories: { title:'Pieces for every kind of keeping.', aside:'Explore by form, story, or the person you are buying for.', list:[['Rings','A small circle with a lot of room for meaning. Made to layer, mark a moment, or simply keep close.','Explore rings'],['Necklaces','Easy chains and singular pendants for everyday ritual.','Explore necklaces'],['Earrings','Soft light, close to the face.','Explore earrings'],['Gifts','Thoughtful forms for the people who make up your world.','Explore gifts']] },
+          stories:[['01.','Made to keep','Small objects become part of the stories we tell about ourselves.','https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&w=700&q=80'],['02.','Everyday forms','Clean lines and soft volume, designed to be lived in rather than saved.','https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1100&q=85'],['03.','A little light','Pieces that sit quietly and still change the way a day feels.','https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=80']],
+          items:[['Crescent ring','14k gold','https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=700&q=85','$168',''],['Sola chain','Fine gold','https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=700&q=85','$220','Best loved'],['Tide hoops','Polished vermeil','https://images.unsplash.com/photo-1635767798638-3e25273a8236?auto=format&fit=crop&w=700&q=85','$142',''],['Mira pendant','Recycled silver','https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=85','$186',''],['Soft signet','14k gold','https://images.unsplash.com/photo-1619119069152-a2b331eb392a?auto=format&fit=crop&w=700&q=85','$298','New'],['Knot stud','Satin gold','https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=85','$98','']],
+          quality: { title:'Made carefully, from the first detail to the last.', benefits:[['Material truth','Clear metals, honest specifications, and care that lasts.'],['Craft that stays close','Small-batch work with attention in the places you feel, not just see.'],['Objects with a future','Designed to be repaired, re-worn and passed along.']] },
+          proof: { title:'The things people come back for.', deck:'A small, steady kind of trust built over time.', quote:'“I wear it almost every day. It became mine so quickly, like it had always been part of the story.”', byline:'Sasha M., verified customer', rating:'4.8/5 · 1,200 verified reviews', image:'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=1100&q=85', alt:'Jewelry detail in natural sunlight' },
+          footer: { copy:'A considered collection of objects that earn their place in your daily life.', title:'A note, now and then.', deck:'New pieces, studio stories, and useful reminders delivered with restraint.', groups:[['Shop',['All pieces','Best loved','New forms','Gifts']],['About',['Our story','Materials','Care guide','Journal']],['Help',['Shipping','Returns','Contact','Terms']]] }
+        },
+        skincare: {
+          name:'LUMA', palette:{accent:'#f4cf63',accentHover:'#e9bd43',warm:'#fcf9f1',story:'#edf3ff',lavender:'#f4eefc',lime:'#fbfdeb',footer:'#0d0d0c'},
+          hero:{eyebrow:'A considered ritual for everyday skin',title:'Keep what makes you glow.',deck:'Simple, thoughtful skincare made to meet real skin where it is.',cta:'Shop the ritual',image:'https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?auto=format&fit=crop&w=1800&q=85',alt:'Woman applying skincare in warm light'},
+          intro:{title:'Skincare with room to breathe.',copy:'Luma pares the ritual down to what earns a place on your shelf: effective essentials, clear choices, and a little pleasure in the ordinary.',image:'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=1100&q=85',alt:'Skincare bottles and soft shadow',trust:'38k+',trustCopy:'Customers have made Luma part of their daily routine.',stats:[['96%','say it feels easy to keep'],['3 steps','in the essential ritual']]},
+          categories:{title:'Find your everyday essential.',aside:'Choose by need, texture, or the part of the day you are in.',list:[['Cleanse','A calm first step that clears without stripping.','Explore cleansers'],['Treat','Targeted formulas for the changes you can see and feel.','Explore treatments'],['Moisturize','Comfort, softness, and a strong skin barrier.','Explore moisturizers'],['Protect','Daily protection made to disappear into real life.','Explore protection']]},
+          stories:[['01.','Skin, simplified','A thoughtful edit for the moments you already have.','https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=700&q=80'],['02.','Everyday essentials','Ritual becomes easier when every step has a clear reason to stay.','https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=1100&q=85'],['03.','A softer kind of care','Texture, warmth, and a little time for yourself.','https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=700&q=80']],
+          items:[['Cloud cleanser','Cream wash','https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=700&q=85','$28',''],['Daily serum','Barrier support','https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=700&q=85','$46','Best loved'],['Soft cream','Rich moisture','https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=700&q=85','$38',''],['Night oil','Restorative blend','https://images.unsplash.com/photo-1570194065650-d99fb4bedf0a?auto=format&fit=crop&w=700&q=85','$54',''],['Mineral SPF','Daily protection','https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=700&q=85','$32','New'],['Lip veil','Comfort balm','https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=700&q=85','$18','']],
+          quality:{title:'Care that earns a place in your routine.',benefits:[['Clear choices','Easy to understand textures and a routine you can actually keep.'],['Purposeful formulas','Every product has a clear job in the ritual.'],['Gentle by design','Comfort first, with care for the skin you live in.']]},
+          proof:{title:'Why the ritual stays.',deck:'Notes from customers who came for a product and kept the practice.',quote:'“Nothing in my cabinet felt this easy. It is one of the few routines I have actually kept.”',byline:'Mia R., verified customer',rating:'4.7/5 · 860 verified reviews',image:'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1100&q=85',alt:'A person applying facial serum'},
+          footer:{copy:'A quiet approach to skincare for the life already happening around you.',title:'A gentler note.',deck:'Ritual advice, new formulas, and useful reminders when there is something worth sharing.',groups:[['Shop',['All skincare','Best loved','New arrivals','Ritual sets']],['Learn',['Our approach','Ingredients','Routines','Journal']],['Help',['Shipping','Returns','Contact','Terms']]]}
+        },
+        veterinary: {
+          name:'MORROW', palette:{accent:'#c9d8b2',accentHover:'#b4c99a',warm:'#f8f7f1',story:'#edf2f1',lavender:'#f0f3f2',lime:'#f4f7e8',footer:'#15201c'},
+          hero:{eyebrow:'Thoughtful veterinary care for the whole life of your animal',title:'Care that makes room for calm.',deck:'A more considered kind of veterinary practice: clear, capable, and close to home.',cta:'Meet our care',image:'https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&w=1800&q=85',alt:'Veterinarian gently examining a dog'},
+          intro:{title:'The care you want beside you.',copy:'Morrow is a modern veterinary practice for the ordinary appointments and the moments that need more. We explain clearly, listen carefully, and make a plan you can follow.',image:'https://images.unsplash.com/photo-1606425271394-c3ca9aa1ad96?auto=format&fit=crop&w=1100&q=85',alt:'Veterinarian caring for a dog',trust:'12 years',trustCopy:'of care provided by our experienced clinical team.',stats:[['4.9/5','verified client rating'],['6 days','of routine appointments']]},
+          categories:{title:'Care for every stage of life.',aside:'Explore the services your animal may need, when they need them.',list:[['Wellness care','Preventive appointments, vaccines, nutrition, and an ongoing view of health.','Explore wellness care'],['Diagnostics','Clear next steps supported by modern imaging and laboratory services.','Explore diagnostics'],['Dental care','Thoughtful oral health care for more comfortable everyday life.','Explore dental care'],['Senior care','Practical, attentive plans for changing needs over time.','Explore senior care']]},
+          stories:[['01.','A quieter visit','The environment matters. We make the first minute feel easier.','https://images.unsplash.com/photo-1560807707-8cc77767d783?auto=format&fit=crop&w=700&q=80'],['02.','Care, explained','You deserve to understand the plan and feel part of the decision.','https://images.unsplash.com/photo-1583511655826-05700d52f4d9?auto=format&fit=crop&w=1100&q=85'],['03.','Here for the long view','Support that grows with your animal and your questions.','https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=700&q=80']],
+          items:[['First wellness visit','Preventive care','https://images.unsplash.com/photo-1606425271394-c3ca9aa1ad96?auto=format&fit=crop&w=700&q=85','Book',''],['Dental consultation','Oral health','https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&w=700&q=85','Book','Popular'],['Senior care plan','Ongoing support','https://images.unsplash.com/photo-1583511655826-05700d52f4d9?auto=format&fit=crop&w=700&q=85','Learn',''],['Diagnostic visit','Clear next steps','https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=700&q=85','Book',''],['Puppy & kitten care','A thoughtful start','https://images.unsplash.com/photo-1560807707-8cc77767d783?auto=format&fit=crop&w=700&q=85','Learn','New'],['Comfort visit','Quality of life','https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=700&q=85','Talk to us','']],
+          quality:{title:'Clinical care with a human center.',benefits:[['Careful listening','A full picture begins with what you notice at home.'],['Clear communication','We explain options, tradeoffs, and the next step in plain language.'],['Comfort in the details','A calm environment and a team that remembers your animal.']]},
+          proof:{title:'Trusted in the everyday moments.',deck:'Experiences shared with permission by people who bring us their animals.',quote:'“They met our dog where he was. We left with a plan that made sense and a much calmer dog.”',byline:'Theo’s family, client story shared with permission',rating:'4.9/5 · verified client feedback',image:'https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&w=1100&q=85',alt:'Veterinarian caring for a dog'},
+          footer:{copy:'A veterinary practice built around clear care, calm appointments, and the relationship you have with your animal.',title:'Practical care notes.',deck:'Seasonal guidance and clinic updates, shared when useful.',groups:[['Care',['All services','Wellness','Diagnostics','Senior care']],['Practice',['Our team','Our approach','Resources','Contact']],['Help',['Appointments','Emergencies','Patient portal','Privacy']]]}
+        }
+      };
+
+      const profiles = {
+        jewelry: {
+          ...profilesArchive.jewelry,
+          hero:{...profilesArchive.jewelry.hero,title:'דברים שנשארים קרובים.',deck:'תכשיטים שנועדו לקבל משמעות בתוך החיים עצמם.',cta:'לגלות את הקולקציה',alt:'תכשיט זהב באור רך'},
+          intro:{...profilesArchive.jewelry.intro,title:'פריטים שנבחרו לחיים שלך.',copy:'אוריה יוצרת פריטים יומיומיים שנעים לחיות איתם. דברים יפים שנשלפים מהקופסה, בלי לחכות לרגע מיוחד.',alt:'טבעות זהב וידיים באור חם',trust:'95K+',trustCopy:'אנשים שכבר פינו מקום לאוריה בתוך הטקסים שלהם.',stats:[['18K','מתנות שקיבלו משמעות'],['14 ימים','להחזרה נוחה']]},
+          categories:{title:'פריטים לכל צורה של זיכרון.',aside:'אפשר להתחיל מצורה, מסיפור או מהאדם שמקבל את המתנה.',list:[['טבעות','מעגל קטן עם מקום להרבה משמעות. לשכבות, לרגע מסוים, או פשוט כדי לשמור קרוב.','לגלות טבעות'],['שרשראות','שרשראות עדינות ותליונים יחידים שהופכים לחלק מהטקס היומיומי.','לגלות שרשראות'],['עגילים','אור רך, קרוב לפנים.','לגלות עגילים'],['מתנות','צורות מלאות מחשבה לאנשים שמרכיבים את העולם שלך.','לגלות מתנות']]},
+          stories:[['נוצר כדי להישאר','פריטים קטנים הופכים לחלק מהסיפורים שאנחנו מספרים על עצמנו.',profilesArchive.jewelry.stories[0][3]],['צורות יומיומיות','קווים נקיים ונפח רך, שנועדו לחיות איתם ולא לשמור לרגע מיוחד.',profilesArchive.jewelry.stories[1][3]],['קצת אור','פריטים שיושבים בשקט, ובכל זאת משנים את התחושה של יום שלם.',profilesArchive.jewelry.stories[2][3]]],
+          items:[['טבעת קרסנט','זהב 14 קראט',profilesArchive.jewelry.items[0][2],'₪620',''],['שרשרת סולה','זהב עדין',profilesArchive.jewelry.items[1][2],'₪810','אהובה במיוחד'],['חישוקי טייד','ורמיי מלוטש',profilesArchive.jewelry.items[2][2],'₪520',''],['תליון מירה','כסף ממוחזר',profilesArchive.jewelry.items[3][2],'₪690',''],['סיגנט רך','זהב 14 קראט',profilesArchive.jewelry.items[4][2],'₪1,100','חדש'],['עגיל נוט','זהב בגימור סאטן',profilesArchive.jewelry.items[5][2],'₪360','']],
+          quality:{title:'דיוק בכל פרט, מההתחלה ועד הסוף.',benefits:[['חומר שמדבר אמת','מתכות ברורות, מפרט גלוי וטיפול שמחזיק לאורך זמן.'],['מלאכה שנשארת קרובה','עבודה בכמויות קטנות, עם תשומת לב גם למקומות שלא רואים מיד.'],['פריטים עם עתיד','מיועדים לתיקון, לענידה מחדש ולהעברה הלאה.']]},
+          proof:{...profilesArchive.jewelry.proof,title:'למה חוזרים אליהם.',deck:'אמון שקט שנבנה לאט, דרך שימוש אמיתי.',quote:'״אני עונדת אותו כמעט כל יום. הוא הרגיש שלי כל כך מהר, כאילו תמיד היה חלק מהסיפור.״',byline:'סשה מ׳, לקוחה מאומתת',rating:'4.8/5 · 1,200 ביקורות מאומתות',alt:'תקריב של תכשיט באור טבעי'},
+          footer:{copy:'קולקציה מוקפדת של פריטים שמרוויחים את המקום שלהם בחיים שלך.',title:'מכתב קטן, מדי פעם.',deck:'פריטים חדשים, סיפורי סטודיו ותזכורות שימושיות, רק כשיש משהו ראוי לשתף.',groups:[['קנייה',['כל הפריטים','אהובים במיוחד','צורות חדשות','מתנות']],['עלינו',['הסיפור שלנו','חומרים','מדריך טיפול','יומן']],['עזרה',['משלוחים','החזרות','יצירת קשר','תנאים']]]}
+        },
+        skincare: {
+          ...profilesArchive.skincare,
+          hero:{...profilesArchive.skincare.hero,title:'לשמור על מה שגורם לך לזהור.',deck:'טיפוח פשוט ומדויק שפוגש את העור כפי שהוא.',cta:'לגלות את הטקס',alt:'אישה מורחת מוצר טיפוח באור חם'},
+          intro:{...profilesArchive.skincare.intro,title:'טיפוח עם מקום לנשום.',copy:'לומה מצמצמת את הטקס למה שבאמת ראוי להישאר על המדף: מוצרים חיוניים, בחירה ברורה וקצת עונג בתוך היומיום.',alt:'בקבוקי טיפוח וצל רך',trust:'38K+',trustCopy:'לקוחות שכבר הפכו את לומה לחלק מהשגרה שלהם.',stats:[['96%','מדווחים שקל להתמיד'],['3 שלבים','בטקס החיוני']]},
+          categories:{title:'למצוא את המוצר של היומיום.',aside:'אפשר לבחור לפי צורך, מרקם, או השעה ביום.',list:[['ניקוי','צעד ראשון רגוע שמנקה בלי לייבש.','לגלות ניקוי'],['טיפול','פורמולות ממוקדות לשינויים שאפשר לראות ולהרגיש.','לגלות טיפולים'],['לחות','נוחות, רכות ומחסום עור חזק.','לגלות לחות'],['הגנה','הגנה יומית שנעלמת לתוך החיים עצמם.','לגלות הגנה']]},
+          stories:[['עור, בפשטות','עריכה מדויקת לרגעים שכבר יש לך.','https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=700&q=80'],['חיוניים ליומיום','הטקס נעשה קל יותר כשכל שלב יודע למה הוא שם.','https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=1100&q=85'],['טיפול רך יותר','מרקם, חום וקצת זמן בשבילך.','https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=700&q=80']],
+          items:[['ניקוי קלאוד','תחליב רחצה',profilesArchive.skincare.items[0][2],'₪104',''],['סרום יומי','תמיכה במחסום העור',profilesArchive.skincare.items[1][2],'₪172','אהוב במיוחד'],['קרם סופט','לחות עשירה',profilesArchive.skincare.items[2][2],'₪142',''],['שמן לילה','תערובת משקמת',profilesArchive.skincare.items[3][2],'₪204',''],['SPF מינרלי','הגנה יומית',profilesArchive.skincare.items[4][2],'₪118','חדש'],['ליפ וייל','באלם מנחם',profilesArchive.skincare.items[5][2],'₪68','']],
+          quality:{title:'טיפוח שמרוויח את המקום שלו בשגרה.',benefits:[['בחירות ברורות','מרקמים שקל להבין וטקס שאפשר באמת להתמיד בו.'],['פורמולות עם מטרה','לכל מוצר יש תפקיד ברור בתוך הטקס.'],['עדינות כברירת מחדל','נוחות לפני הכול, עם הקשבה לעור שחי איתך.']]},
+          proof:{...profilesArchive.skincare.proof,title:'למה הטקס נשאר.',deck:'מילים מלקוחות שהגיעו בשביל מוצר ונשארו בשביל השגרה.',quote:'״שום דבר בארון שלי לא הרגיש כל כך קל. זה אחד הטקסים הבודדים שבאמת נשארו איתי.״',byline:'מיה ר׳, לקוחה מאומתת',rating:'4.7/5 · 860 ביקורות מאומתות',alt:'אישה מורחת סרום על הפנים'},
+          footer:{copy:'גישה שקטה לטיפוח עבור החיים שכבר מתרחשים סביבך.',title:'מכתב רך יותר.',deck:'עצות לטקס, פורמולות חדשות ותזכורות שימושיות, כשיש משהו ששווה לשתף.',groups:[['קנייה',['כל מוצרי הטיפוח','אהובים במיוחד','חדשים','מארזי טקס']],['ללמוד',['הגישה שלנו','רכיבים','טקסים','יומן']],['עזרה',['משלוחים','החזרות','יצירת קשר','תנאים']]]}
+        },
+        veterinary: {
+          ...profilesArchive.veterinary,
+          hero:{...profilesArchive.veterinary.hero,title:'טיפול שמשאיר מקום לרוגע.',deck:'מרפאה וטרינרית מסוג אחר: ברורה, מקצועית וקרובה לבית.',cta:'להכיר את הטיפול',alt:'וטרינרית בודקת כלב בעדינות'},
+          intro:{...profilesArchive.veterinary.intro,title:'הטיפול שתרצו לצדכם.',copy:'מורו היא מרפאה וטרינרית מודרנית, לבדיקות השגרתיות ולרגעים שבהם צריך יותר. אנחנו מקשיבים, מסבירים ובונים תכנית שאפשר לעקוב אחריה.',alt:'וטרינרית מטפלת בכלב',trust:'12 שנים',trustCopy:'של טיפול שניתן בידי צוות קליני מנוסה.',stats:[['4.9/5','דירוג לקוחות מאומת'],['6 ימים','של תורים שגרתיים']]},
+          categories:{title:'טיפול לכל שלב בחיים.',aside:'אפשר לגלות את השירותים שבעל החיים שלך עשוי להזדקק להם, בזמן הנכון.',list:[['רפואה מונעת','בדיקות שגרה, חיסונים, תזונה ותמונה מתמשכת של הבריאות.','לגלות רפואה מונעת'],['אבחון','החלטות ברורות יותר בעזרת הדמיה ומעבדה מתקדמות.','לגלות אבחון'],['טיפול שיניים','בריאות פה מחושבת לחיים יומיומיים נוחים יותר.','לגלות טיפול שיניים'],['טיפול בגיל המבוגר','תכניות קשובות ומעשיות לצרכים שמשתנים לאורך השנים.','לגלות טיפול לגיל המבוגר']]},
+          stories:[['ביקור שקט יותר','הסביבה חשובה. אנחנו דואגים שהדקה הראשונה תרגיש קלה יותר.','https://images.unsplash.com/photo-1560807707-8cc77767d783?auto=format&fit=crop&w=700&q=80'],['טיפול שמובן לכם','מגיע לכם להבין את התכנית ולהיות חלק מההחלטה.','https://images.unsplash.com/photo-1583511655826-05700d52f4d9?auto=format&fit=crop&w=1100&q=85'],['כאן לטווח הארוך','תמיכה שגדלה יחד עם בעל החיים ועם כל השאלות שלכם.','https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=700&q=80']],
+          items:[['בדיקת רווחה ראשונה','רפואה מונעת',profilesArchive.veterinary.items[0][2],'לקביעת תור',''],['ייעוץ שיניים','בריאות הפה',profilesArchive.veterinary.items[1][2],'לקביעת תור','פופולרי'],['תכנית לגיל המבוגר','תמיכה מתמשכת',profilesArchive.veterinary.items[2][2],'לפרטים',''],['ביקור אבחון','הצעד הבא, בבהירות',profilesArchive.veterinary.items[3][2],'לקביעת תור',''],['טיפול לגורים','התחלה קשובה',profilesArchive.veterinary.items[4][2],'לפרטים','חדש'],['ביקור נוחות','איכות חיים',profilesArchive.veterinary.items[5][2],'לשיחה','']],
+          quality:{title:'רפואה מקצועית, עם מרכז אנושי.',benefits:[['הקשבה זהירה','תמונה מלאה מתחילה במה שאתם רואים בבית.'],['תקשורת ברורה','אנחנו מסבירים אפשרויות, שיקולים ואת הצעד הבא בשפה פשוטה.'],['נוחות בפרטים','סביבה רגועה וצוות שזוכר את בעל החיים שלכם.']]},
+          proof:{...profilesArchive.veterinary.proof,title:'אמון ברגעים היומיומיים.',deck:'חוויות שנמסרו ברשות, מאנשים שמביאים אלינו את בעלי החיים שלהם.',quote:'״פגשו את הכלב שלנו בדיוק במקום שבו היה. יצאנו עם תכנית ברורה ועם כלב הרבה יותר רגוע.״',byline:'המשפחה של תאו, סיפור לקוח שנמסר ברשות',rating:'4.9/5 · משוב לקוחות מאומת',alt:'וטרינרית מטפלת בכלב'},
+          footer:{copy:'מרפאה וטרינרית שנבנתה סביב טיפול ברור, ביקורים רגועים והקשר שיש לכם עם בעל החיים שלכם.',title:'עדכוני טיפול שימושיים.',deck:'הנחיות עונתיות ועדכוני מרפאה, רק כשיש בהם תועלת.',groups:[['טיפול',['כל השירותים','רפואה מונעת','אבחון','טיפול לגיל המבוגר']],['המרפאה',['הצוות שלנו','הגישה שלנו','משאבים','יצירת קשר']],['עזרה',['תורים','מקרי חירום','אזור לקוחות','פרטיות']]]}
+        }
+      };
+
+      const $ = id => document.getElementById(id);
+      const setText = (id, text) => { $(id).textContent = text; };
+      const setImage = (id, src, alt) => { const image = $(id); image.src = src; image.alt = alt || ''; };
+      const photo = (src, alt='') => `<img src="${src}" alt="${alt}" loading="lazy">`;
+      const arrowIcon = () => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7M8 12h9" /></svg>`;
+      const bagIcon = () => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l-1 11h-11zM9 9V6.5a3 3 0 0 1 6 0V9" /></svg>`;
+      function renderProfile(key) {
+        const p = profiles[key];
+        Object.entries(p.palette).forEach(([name, value]) => document.documentElement.style.setProperty(`--${name.replace(/[A-Z]/g, letter => '-' + letter.toLowerCase())}`, value));
+        document.title = `${p.name}, אב טיפוס למערכת עריכתית`;
+        setText('brand-mark', p.name); setText('footer-mark', p.name); setText('wordmark', p.name); setText('legal-brand', p.name); $('brand-mark').setAttribute('aria-label', `דף הבית של ${p.name}`);
+        setText('hero-title', p.hero.title); setText('hero-deck', p.hero.deck); $('hero-cta').innerHTML = `<span class="pill__arrow">${arrowIcon()}</span><span>${p.hero.cta}</span>`; setImage('hero-image', p.hero.image, p.hero.alt);
+        $('preview-cards').innerHTML = p.items.slice(0, 2).map(item => `<article class="preview"><div class="preview__media">${photo(item[2], item[0])}</div><div class="preview__body"><div class="preview__price">${item[3]}</div><div class="preview__name">${item[0]}</div><div class="product__kind">${item[1]}</div></div></article>`).join('');
+        setText('intro-title', p.intro.title); setText('intro-copy', p.intro.copy); setText('trust-number', p.intro.trust); setText('trust-copy', p.intro.trustCopy); setImage('intro-image', p.intro.image, p.intro.alt);
+        $('stats').innerHTML = p.intro.stats.map(([n,l]) => `<div class="stat"><span class="stat__number">${n}</span><p class="stat__label">${l}</p></div>`).join('');
+        $('story-grid').innerHTML = p.stories.map((s,i) => `<article class="story-card ${i===1?'story-card--main': i===0?'story-card--cream story-card--side':'story-card--side'}"><div><h3>${s[0]}</h3><p class="body-copy">${s[1]}</p><a class="text-link" href="#explore">לקריאה נוספת <span aria-hidden="true">${arrowIcon()}</span></a></div><div class="story-card__image">${photo(s[2], '')}</div></article>`).join('');
+        setText('category-title', p.categories.title); setText('category-aside-copy', p.categories.aside); setImage('category-aside-image', p.stories[0][2], '');
+        $('category-list').innerHTML = p.categories.list.map((c,i) => `<details class="category" ${i===0?'open':''}><summary>${c[0]}</summary><div class="category__expanded"><div><p class="body-copy">${c[1]}</p><a class="pill" href="#explore"><span class="pill__arrow">${arrowIcon()}</span><span>${c[2]}</span></a></div><div class="category__image">${photo(p.stories[i%p.stories.length][2],'')}</div></div></details>`).join('');
+        $('product-grid').innerHTML = p.items.map(item => `<article class="product"><div class="product__image">${photo(item[2], item[0])}</div>${item[4]?`<span class="product__badge">${item[4]}</span>`:''}<button class="product__action" aria-label="${key==='veterinary'?'לפרטים על '+item[0]:'להוסיף את '+item[0]+' לתיק'}" type="button" data-item="${item[0]}">${key==='veterinary'?arrowIcon():bagIcon()}</button><div class="product__meta"><div><div class="product__name">${item[0]}</div><div class="product__kind">${item[1]}</div></div><div class="product__price">${item[3]}</div></div></article>`).join('');
+        document.querySelectorAll('.product__action').forEach(button => button.addEventListener('click', () => { const action = key === 'veterinary' ? `עמוד הפרטים עבור ${button.dataset.item} אינו מחובר באב הטיפוס.` : `${button.dataset.item} נוסף לתיק באב הטיפוס.`; setText('action-message', action); }));
+        setText('quality-title', p.quality.title);
+        $('benefit-grid').innerHTML = `<article class="benefit"><div class="benefit__icon" aria-hidden="true"></div><div><h3>${p.quality.benefits[0][0]}</h3><p class="body-copy">${p.quality.benefits[0][1]}</p></div></article><article class="benefit benefit--photo"><img src="${p.proof.image}" alt=""><div><h3>${p.quality.benefits[1][0]}</h3><p>${p.quality.benefits[1][1]}</p></div></article><article class="benefit benefit--lime"><div class="benefit__icon" aria-hidden="true"></div><div><h3>${p.quality.benefits[2][0]}</h3><p class="body-copy">${p.quality.benefits[2][1]}</p></div></article>`;
+        setText('proof-title', p.proof.title); setText('proof-deck', p.proof.deck); setText('quote', p.proof.quote); setText('quote-byline', p.proof.byline); setText('quote-rating', p.proof.rating); setImage('proof-image', p.proof.image, p.proof.alt); setImage('proof-small-image', p.intro.image, '');
+        setText('footer-copy', p.footer.copy); setText('newsletter-title', p.footer.title); setText('newsletter-copy', p.footer.deck);
+        $('footer-links').innerHTML = p.footer.groups.map(g => `<div><h3>${g[0]}</h3>${g[1].map(link=>`<a href="#">${link}</a>`).join('')}</div>`).join('');
+        setText('utility-action', key==='veterinary' ? 'לקביעת תור' : 'תיק (0)'); $('utility-action').setAttribute('aria-label', key==='veterinary' ? 'לקביעת תור' : 'פתיחת תיק הקניות');
+        document.querySelectorAll('[data-profile]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.profile === key)));
+      }
+      document.querySelectorAll('[data-profile]').forEach(button => button.addEventListener('click', () => renderProfile(button.dataset.profile)));
+      $('newsletter-form').addEventListener('submit', event => { event.preventDefault(); setText('newsletter-message', 'תודה, אב הטיפוס אינו שולח אימייל בפועל.'); });
+      renderProfile('jewelry');
+    </script>
+  </body>
+</html>
