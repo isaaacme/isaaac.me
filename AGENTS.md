@@ -15,6 +15,7 @@ Bilingual (Hebrew default, RTL / English under `/en`) portfolio for isaaac.me, b
 
 - ALWAYS open the local production build in a browser and visually inspect the full page before committing or pushing UI work. `npm run build` then `PORT=3100 node dist/standalone/server.js` and open the affected routes — desktop and mobile widths, scrolled through the whole page, not just the first viewport.
 - Never ship a page whose styles were only verified by class-name inspection or scaled-down screenshots. If a screenshot looks broken, assume it is broken until a real browser render says otherwise.
+- Before starting the local server, check nothing else holds the port (`lsof -nP -iTCP:3100 -sTCP:LISTEN`). A stale server from an earlier build makes `EADDRINUSE` easy to miss, and checks then silently test old output.
 
 ## Commands
 
@@ -31,7 +32,7 @@ Bilingual (Hebrew default, RTL / English under `/en`) portfolio for isaaac.me, b
 
 ## Routing & SEO
 
-- Legacy URL map (308s, incl. `#work` fragments and renamed post slugs) and 410 rewrites (`/greenhouse`, `/adventure(s)` → `/gone`) live in `next.config.ts`. Don't remove them; they carry the old site's search equity.
+- Legacy URL map (308s, incl. `#work` fragments and renamed post slugs; the `/resources/*` → `/posts/*` catch-all skips paths with a file extension so article images under `public/resources/` still serve) and 410 rewrites (`/greenhouse`, `/adventure(s)` → `/gone`) live in `next.config.ts`. Don't remove them; they carry the old site's search equity.
 - vinext can't serve `.html` from `public/`; the Search Console token `google9c88bbf1b336b3c3.html` is a `beforeFiles` rewrite to `app/gsc-verification/route.ts`.
 - `app/sitemap.ts` emits apex URLs with hreflang alternates; canonicals/OG/JSON-LD come from the seo helper.
 
@@ -64,3 +65,5 @@ Last audited with axe-core (wcag2a/2aa/21a/21aa + best-practice) via Playwright:
 ## Search/Analytics audit access
 
 Service account `site-audit@isaaacme.iam.gserviceaccount.com` has read access to Search Console (isaaac.me) and GA4 (`properties/400189554`). Key lives at `~/.config/gsc/key.json` (never in the repo); config at `~/.config/gsc/config.json`; python env at `~/.config/gsc/venv`.
+
+Cloudflare: the `cf` CLI (`~/.local/bin/cf`) is logged in via OAuth and can read zone analytics for `isaaac.me` (zone `272be0e9b5e2f34b976079145d108560`). To see exactly what a crawler requested and got (path, edge/origin status, security action), query the GraphQL API's `httpRequestsAdaptiveGroups` / `firewallEventsAdaptive` with that token. Wrangler (`npx wrangler`) has a separate OAuth login for Workers tasks. Bot Fight Mode blocks `Python-urllib`; use `curl` or a browser UA for production checks.
