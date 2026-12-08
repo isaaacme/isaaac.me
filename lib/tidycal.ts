@@ -28,7 +28,6 @@ async function api<T>(path: string, init?: RequestInit): Promise<T> {
       Authorization: `Bearer ${token()}`,
       'Content-Type': 'application/json',
       Accept: 'application/json',
-      ...init?.headers,
     },
   });
   if (!res.ok) {
@@ -38,7 +37,8 @@ async function api<T>(path: string, init?: RequestInit): Promise<T> {
   return res.json() as Promise<T>;
 }
 
-type TimeslotsResponse = { data?: { timeslots?: string[] } | string[] };
+type Timeslot = { starts_at: string; ends_at: string; available_bookings: number };
+type TimeslotsResponse = { data?: Timeslot[] };
 
 /**
  * Bookable start times (UTC ISO strings) for the booking type between two
@@ -50,8 +50,7 @@ export async function listSlots(startsAt: string, endsAt: string): Promise<strin
   const json = await api<TimeslotsResponse>(
     `/booking-types/${bookingTypeId()}/timeslots?${params}`,
   );
-  const payload = Array.isArray(json.data) ? json.data : (json.data?.timeslots ?? []);
-  return payload.map(String);
+  return (json.data ?? []).map((slot) => new Date(slot.starts_at).toISOString());
 }
 
 export async function createBooking(input: {
