@@ -27,7 +27,7 @@ export async function GET(request: Request) {
   const credit = creditToken ? getCredit(creditToken) : null;
   if (!credit) return Response.json({ error: 'not_found' }, { status: 404 });
   return Response.json(
-    { remaining: credit.remaining, name: credit.name },
+    { remaining: credit.remaining, name: credit.name, expiresAt: credit.expiresAt },
     { headers: { 'Cache-Control': 'no-store' } },
   );
 }
@@ -54,6 +54,9 @@ export async function POST(request: Request) {
 
   const credit = creditToken ? getCredit(creditToken) : null;
   if (!credit) return Response.json({ error: 'not_found' }, { status: 404 });
+  if (credit.expiresAt < new Date().toISOString()) {
+    return Response.json({ error: 'expired' }, { status: 409 });
+  }
   if (credit.remaining <= 0) return Response.json({ error: 'no_credits' }, { status: 409 });
   if (Number.isNaN(slot.getTime())) return Response.json({ error: 'invalid_slot' }, { status: 422 });
 

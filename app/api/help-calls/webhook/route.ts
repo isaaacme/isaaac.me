@@ -81,8 +81,8 @@ export async function POST(request: Request) {
         to: hold.email,
         subject: hebrew ? 'הקישור לתיאום יתר השיחות שלך — isaaac.me' : 'Your link for booking the rest of your calls — isaaac.me',
         text: hebrew
-          ? `היי ${hold.name},\n\nתודה! התשלום עבר והשיחה הראשונה נקבעה.\n\nנשארו לך ${remaining} שיחות בתשלום. לתיאום כל אחת מהן, בכל זמן שנוח לך:\n${link}\n\nהקישור אישי — שמור עליו. הוא יעבוד עד שניצלת את כל השיחות.\n\n— isaac`
-          : `Hi ${hold.name},\n\nThanks! Payment went through and your first call is booked.\n\nYou have ${remaining} pre-paid calls left. Book each one whenever suits you here:\n${link}\n\nThis link is personal — keep it safe. It works until you've used all your calls.\n\n— isaac`,
+          ? `היי ${hold.name},\n\nתודה! התשלום עבר והשיחה הראשונה נקבעה.\n\nנשארו לך ${remaining} שיחות בתשלום, בתוקף לחודשיים. לתיאום כל אחת מהן, בכל זמן שנוח לך:\n${link}\n\nהקישור אישי — שמור עליו. הוא יעבוד עד שניצלת את כל השיחות.\n\n— isaac`
+          : `Hi ${hold.name},\n\nThanks! Payment went through and your first call is booked.\n\nYou have ${remaining} pre-paid calls left, valid for two months. Book each one whenever suits you here:\n${link}\n\nThis link is personal — keep it safe. It works until you've used all your calls.\n\n— isaac`,
       });
     }
 
@@ -110,7 +110,7 @@ export async function POST(request: Request) {
       await sendMail({
         to: owner,
         subject: `ACTION NEEDED: paid but unbooked — ${hold.name}`,
-        text: `Order ${order.id} was paid but the TidyCal booking failed.\nSlot: ${hold.slotIso}\nName: ${hold.name}\nEmail: ${hold.email}\nPhone: ${hold.phone}\nError: ${err instanceof Error ? err.message : err}\n\nRebook manually or refund.`,
+        text: `Order ${order.id} was paid but the TidyCal booking failed.\nSlot: ${hold.slotIso}\nName: ${hold.name}\nEmail: ${hold.email}\nPhone: ${hold.phone}\nError: ${err instanceof Error ? err.message : String(err)}\n\nRebook manually or refund.`,
       });
     }
   }

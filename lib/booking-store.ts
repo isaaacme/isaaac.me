@@ -48,6 +48,8 @@ export type Credit = {
   remaining: number;
   orderId: string;
   createdAt: string;
+  /** Bundle calls expire 2 months after purchase — see the help-calls FAQ. */
+  expiresAt: string;
 };
 
 type Data = {
@@ -148,9 +150,15 @@ export function activeHeldSlots(now = new Date()): string[] {
     .map((o) => o.hold.slotIso);
 }
 
-export function createCredit(input: Omit<Credit, 'token' | 'createdAt'>): Credit {
+export function createCredit(input: Omit<Credit, 'token' | 'createdAt' | 'expiresAt'>): Credit {
   const data = load();
-  const credit: Credit = { ...input, token: token(24), createdAt: new Date().toISOString() };
+  const now = new Date();
+  const credit: Credit = {
+    ...input,
+    token: token(24),
+    createdAt: now.toISOString(),
+    expiresAt: new Date(now.getTime() + 62 * 24 * 60 * 60 * 1000).toISOString(),
+  };
   data.credits.push(credit);
   persist();
   return credit;

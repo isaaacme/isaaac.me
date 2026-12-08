@@ -16,6 +16,7 @@ const t = {
     doneBody: (slot: string, left: number) =>
       left > 0 ? `נקבע ל־${slot}. נשארו עוד ${left} שיחות — אפשר לחזור לקישור הזה כשתרצה לתאם.` : `נקבע ל־${slot}. ניצלת את כל השיחות בחבילה.`,
     errSlotGone: 'הזמן שנבחר כבר לא פנוי — בחרו זמן אחר.',
+    errExpired: 'תוקף החבילה פג (חודשיים מהרכישה). אם נראה לך שזו טעות — כתוב לנו.',
     errGeneric: 'משהו השתבש. נסו שוב.',
   },
   en: {
@@ -30,6 +31,7 @@ const t = {
     doneBody: (slot: string, left: number) =>
       left > 0 ? `Set for ${slot}. You have ${left} calls left — come back to this link whenever you want to schedule.` : `Set for ${slot}. You\u2019ve used all the calls in your bundle.`,
     errSlotGone: 'That time is no longer free — pick another.',
+    errExpired: 'The bundle expired (two months from purchase). If that seems wrong — write to us.',
     errGeneric: 'Something went wrong. Try again.',
   },
 };
@@ -107,6 +109,8 @@ export function RedeemFlow({ locale }: { locale: 'he' | 'en' }) {
         setError(copy.errSlotGone);
         setSlot(null);
         setRefreshKey((k) => k + 1);
+      } else if (json.error === 'expired') {
+        setError(copy.errExpired);
       } else if (json.error === 'no_credits') {
         setInvalid(true);
       } else {

@@ -46,7 +46,7 @@ export type ServicePage = {
   /** Hero CTA target; defaults to the contact page. In-page anchors start with '#'. */
   primaryHref?: string;
   secondaryCta?: { label: string; href: string };
-  /** Bottom-of-viewport booking bar shown between the hero and `href`'s section. */
+  /** Bottom-of-viewport booking bar, shown once the visitor scrolls past the top. */
   stickyCta?: { text: string; cta: string; href: string };
   sections: ServiceSection[];
   finalHeading: string;
@@ -342,6 +342,8 @@ export const SERVICES_HE: ServicePage[] = [
           ['צריך ידע טכני כדי להגיע לשיחה?', 'לא. מספיק להגיע עם הבעיה ועם גישה לכלים הרלוונטיים. אני מסביר כל צעד תוך כדי, כדי שתוכלו להמשיך גם לבד.'],
           ['מה ההבדל בין שיחת עזרה לפרויקט?', 'שיחת עזרה מיועדת לתקלה או לשאלה ספציפית, ואתם עובדים יחד איתי. אם צריך לבנות אתר, אוטומציה או הדרכה לצוות מההתחלה, מתאים יותר לדבר על פרויקט.'],
           ['השיחות בעברית?', 'כן, ואפשר גם באנגלית.'],
+          ['אפשר לבטל או לזוז?', 'כן. אפשר לבטל או לשנות את המועד עד 24 שעות לפני השיחה ולקבל החזר מלא או קרדיט. בביטול מאוחר יותר השיחה יורדת — חרב עלי וגם עליך.'],
+          ['לכמה זמן השיחות בחבילה בתוקף?', 'חודשיים מיום הרכישה. שווה לתאם אותן מראש ולא לשכוח אותן.'],
         ],
       },
     ],
@@ -640,6 +642,8 @@ export const SERVICES_EN: ServicePage[] = [
           ['Do I need technical knowledge?', 'No. Come with the problem and access to the relevant tools. I explain each step as we go, so you can keep going on your own.'],
           ['How is a help call different from a project?', 'A help call is for a specific problem or question, and you work on it together with me. If you need a website, an automation or team training built from scratch, a project is the better fit.'],
           ['Which language are calls in?', 'English or Hebrew.'],
+          ['Can I cancel or reschedule?', 'Yes. Cancel or move the call up to 24 hours before it starts for a full refund or credit. Later than that, the call is counted — the time is held for you either way.'],
+          ['How long are bundle calls valid?', 'Two months from purchase. Worth scheduling them ahead so they don’t slip.'],
         ],
       },
     ],
