@@ -7,7 +7,7 @@ import {
   createCredit,
 } from '@/lib/booking-store';
 import { createBooking } from '@/lib/tidycal';
-import { sendMail, ownerEmail } from '@/lib/mail';
+import { sendMail, ownerEmail, brandedEmail } from '@/lib/mail';
 import type { PaymentWebhook } from '@/lib/greeninvoice';
 
 /**
@@ -83,6 +83,29 @@ export async function POST(request: Request) {
         text: hebrew
           ? `היי ${hold.name},\n\nתודה! התשלום עבר והשיחה הראשונה נקבעה.\n\nנשארו לך ${remaining} שיחות בתשלום, בתוקף לחודשיים. לתיאום כל אחת מהן, בכל זמן שנוח לך:\n${link}\n\nהקישור אישי — שמור עליו. הוא יעבוד עד שניצלת את כל השיחות.\n\n— isaac`
           : `Hi ${hold.name},\n\nThanks! Payment went through and your first call is booked.\n\nYou have ${remaining} pre-paid calls left, valid for two months. Book each one whenever suits you here:\n${link}\n\nThis link is personal — keep it safe. It works until you've used all your calls.\n\n— isaac`,
+        html: brandedEmail(
+          hebrew
+            ? {
+                hebrew: true,
+                title: 'התשלום עבר — והשיחה הראשונה נקבעה',
+                paragraphs: [
+                  `היי ${hold.name},`,
+                  `תודה! נשארו לך ${remaining} שיחות בתשלום, בתוקף לחודשיים. בכל פעם שתרצה לתאם את הבאה — הקישור האישי שלך כאן למטה.`,
+                ],
+                cta: { label: 'תיאום שיחה', url: link },
+                footnote: 'הקישור אישי — שווה לשמור אותו. הוא ימשיך לעבוד עד שניצלת את כל השיחות.',
+              }
+            : {
+                hebrew: false,
+                title: 'Payment received — first call booked',
+                paragraphs: [
+                  `Hi ${hold.name},`,
+                  `Thanks! You have ${remaining} pre-paid calls left, valid for two months. Whenever you want to book the next one, your personal link is below.`,
+                ],
+                cta: { label: 'Book a call', url: link },
+                footnote: "The link is personal — keep it safe. It works until you've used all your calls.",
+              },
+        ),
       });
     }
 

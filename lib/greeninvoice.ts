@@ -72,8 +72,12 @@ export type PaymentFormResult = { url: string; id: string | null };
 /** Create a one-off hosted payment page; the customer is redirected to `url`. */
 export async function createPaymentForm(input: PaymentFormInput): Promise<PaymentFormResult> {
   const token = await accessToken();
+  const pluginId = process.env.GI_PLUGIN_ID;
   const body = {
-    type: 320, // Tax invoice + receipt — issued automatically on payment.
+    // Receipt — the business is VAT-exempt (עוסק פטור), so tax-invoice types
+    // are rejected and there is no VAT component in prices at all.
+    type: 400,
+    ...(pluginId ? { pluginId } : {}),
     amount: input.amount,
     currency: 'ILS',
     vatType: 0, // VAT included in prices.
