@@ -42,7 +42,7 @@ export const PACKAGES: Record<
   test: {
     id: 'test',
     calls: 1,
-    price: 1,
+    price: 5,
     he: { name: 'בדיקת מערכת (₪1)', incomeDescription: 'בדיקת מערכת הזמנות' },
     en: { name: 'System test (₪1)', incomeDescription: 'Booking system test' },
   },
