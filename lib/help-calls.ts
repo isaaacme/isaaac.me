@@ -3,7 +3,7 @@
  * No secrets in this file — it is imported by client components too.
  */
 
-export type PackageId = 'single' | 'bundle3' | 'bundle5';
+export type PackageId = 'single' | 'bundle3' | 'bundle5' | 'test';
 
 export const PACKAGES: Record<
   PackageId,
@@ -37,6 +37,14 @@ export const PACKAGES: Record<
     price: 1500,
     he: { name: 'חבילת 5 שיחות', incomeDescription: 'חבילת 5 שיחות עזרה טכניות — שעה כל אחת' },
     en: { name: '5-call bundle', incomeDescription: 'Bundle of 5 one-hour technical help calls' },
+  },
+  // Hidden smoke-test package — only rendered when the page URL contains ?test.
+  test: {
+    id: 'test',
+    calls: 1,
+    price: 1,
+    he: { name: 'בדיקת מערכת (₪1)', incomeDescription: 'בדיקת מערכת הזמנות' },
+    en: { name: 'System test (₪1)', incomeDescription: 'Booking system test' },
   },
 };
 

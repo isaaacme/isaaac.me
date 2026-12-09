@@ -109,7 +109,9 @@ export function BookingFlow({ locale }: { locale: 'he' | 'en' }) {
       <fieldset className="booking-flow__step">
         <legend className="booking-flow__legend">{copy.pickPackage}</legend>
         <div className="booking-flow__packages">
-          {(Object.keys(PACKAGES) as PackageId[]).map((id) => {
+          {(Object.keys(PACKAGES) as PackageId[])
+          .filter((id) => id !== 'test' || (typeof window !== 'undefined' && window.location.search.includes('test')))
+          .map((id) => {
             const p = PACKAGES[id];
             return (
               <button
