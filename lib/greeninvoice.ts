@@ -35,7 +35,8 @@ async function accessToken(): Promise<string> {
   if (!clientId || !clientSecret) throw new Error('GI_KEY_ID / GI_SECRET are not configured');
   const res = await fetch(`${AUTH[env()]}/idp/v1/oauth/token`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    headers: { 'Content-Type': 'application/json',
+        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36', Accept: 'application/json' },
     body: JSON.stringify({
       grant_type: 'client_credentials',
       client_id: clientId,
@@ -97,7 +98,9 @@ export async function createPaymentForm(input: PaymentFormInput): Promise<Paymen
     headers: {
       Authorization: `Bearer ${token}`,
       'Content-Type': 'application/json',
+        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
       Accept: 'application/json',
+        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
     },
     body: JSON.stringify(body),
   });

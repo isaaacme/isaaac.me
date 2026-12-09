@@ -28,6 +28,9 @@ async function api<T>(path: string, init?: RequestInit): Promise<T> {
       Authorization: `Bearer ${token()}`,
       'Content-Type': 'application/json',
       Accept: 'application/json',
+      // tidycal.com sits behind Cloudflare bot protection; without a
+      // browser UA, datacenter-IP requests get challenged instead of served.
+      'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
     },
   });
   if (!res.ok) {
