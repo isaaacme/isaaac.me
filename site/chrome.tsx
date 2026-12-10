@@ -110,7 +110,7 @@ export function SiteFooter({ locale, copy }: { locale: Locale; copy: Copy }) {
       </div>
 
       <div className="studio-footer__bottom">
-        <p>© {year} Isaac Feldman</p>
+        <p>© {year} {copy.site.personName}</p>
         <p>{copy.extra.footer.rights}</p>
         <a href="#top">{copy.extra.footer.backToTop} <span aria-hidden="true">↑</span></a>
       </div>
