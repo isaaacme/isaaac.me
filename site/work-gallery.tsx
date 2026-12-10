@@ -56,8 +56,11 @@ export function WorkGallery({
         current === nextPaginationVisible ? current : nextPaginationVisible,
       );
 
-      anchors.forEach((anchor, index) => {
-        const anchorTop = anchor.getBoundingClientRect().top + window.scrollY;
+      const anchorTops = anchors.map(
+        (anchor) => anchor.getBoundingClientRect().top + window.scrollY,
+      );
+
+      anchorTops.forEach((anchorTop, index) => {
         const cardStart = Math.max(sectionTop, anchorTop) - stickyTop;
         if (window.scrollY >= cardStart - 1) nextActiveIndex = index;
       });
@@ -75,15 +78,21 @@ export function WorkGallery({
 
       const animationDistance = 10000;
 
-      cards.forEach((card, index) => {
-        const anchor = anchors[index];
-        if (!anchor) return;
-        const anchorTop = anchor.getBoundingClientRect().top + window.scrollY;
+      const writes = cards.map((card, index) => {
+        const anchorTop = anchorTops[index];
+        if (anchorTop === undefined) return null;
         const cardStart = Math.max(sectionTop, anchorTop) - stickyTop;
         const progress = clamp01((window.scrollY - cardStart) / animationDistance);
-        const rotation = progress * 100;
-        card.style.setProperty('--gallery-scale', String(1 - progress));
-        card.style.setProperty('--gallery-rotate', `${rotation}deg`);
+        return {
+          card,
+          scale: String(1 - progress),
+          rotate: `${progress * 100}deg`,
+        };
+      });
+      writes.forEach((write) => {
+        if (!write) return;
+        write.card.style.setProperty('--gallery-scale', write.scale);
+        write.card.style.setProperty('--gallery-rotate', write.rotate);
       });
 
       setActiveIndex((current) =>
