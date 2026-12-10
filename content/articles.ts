@@ -22,7 +22,7 @@ const files = (
   eager: true,
 }) as Record<string, string>;
 
-function parseFrontmatter(raw: string): { data: Record<string, string>; body: string } {
+export function parseFrontmatter(raw: string): { data: Record<string, string>; body: string } {
   const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
   if (!match) return { data: {}, body: raw };
   const data: Record<string, string> = {};
@@ -41,6 +41,12 @@ function parseFrontmatter(raw: string): { data: Record<string, string>; body: st
   return { data, body: match[2] };
 }
 
+export function renderArticleHtml(body: string): string {
+  return (marked.parse(body, { async: false }) as string)
+    .replace(/<pre(?=[\s>])/g, '<pre tabindex="0"')
+    .replace(/<table(?=[\s>])/g, '<table tabindex="0"');
+}
+
 const articles: Article[] = Object.entries(files)
   .map(([path, raw]) => {
     const fileMatch = path.match(/([^/]+)\.(he|en)\.md$/);
@@ -53,10 +59,7 @@ const articles: Article[] = Object.entries(files)
       description: data.description ?? '',
       date: data.date ?? '',
       kind: data.kind ?? '',
-      html: (marked.parse(body, { async: false }) as string).replace(
-        /<pre(?=[\s>])/g,
-        '<pre tabindex="0"',
-      ),
+      html: renderArticleHtml(body),
     };
   })
   .filter((a): a is Article => a !== null);

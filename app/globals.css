@@ -2041,10 +2041,14 @@ a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
   margin: 2em auto;
 }
 .prose table {
+  display: block;
   width: 100%;
+  max-width: 100%;
   margin: 2em 0;
+  overflow-x: auto;
   border-collapse: collapse;
   font-size: 15px;
+  scrollbar-width: thin;
 }
 .prose th, .prose td {
   padding: 10px 14px;
@@ -2113,6 +2117,26 @@ a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
   font-family: var(--font-mono);
   font-size: 13px;
   color: rgb(255 255 255 / 65%);
+}
+.article-language-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: -4px 0 20px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: rgb(255 255 255 / 52%);
+}
+.article-language-links a {
+  color: rgb(255 255 255 / 78%);
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 28%);
+  text-underline-offset: 4px;
+}
+.article-language-links a:is(:hover, :focus-visible) {
+  color: var(--accent-bright);
+  text-decoration-color: currentColor;
 }
 .project-hero__services {
   display: flex;

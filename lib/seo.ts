@@ -8,13 +8,24 @@ export function absoluteUrl(locale: Locale, path: string): string {
   return `${siteUrl}${localePath(locale, path)}`;
 }
 
+const EXTRA_LANGUAGE_ALTERNATES: Record<string, Record<string, string>> = {
+  '/posts/vibe-coding-visual-website-builders': {
+    es: `${siteUrl}/es/resources/vibe-coding-visual-website-builders`,
+  },
+};
+
 /** hreflang map for a path that exists in both locales. */
 export function languageAlternates(path: string): Record<string, string> {
   return {
     he: absoluteUrl('he', path),
     en: absoluteUrl('en', path),
+    ...EXTRA_LANGUAGE_ALTERNATES[path],
     'x-default': absoluteUrl('he', path),
   };
+}
+
+export function extraLanguageAlternates(path: string): Record<string, string> {
+  return EXTRA_LANGUAGE_ALTERNATES[path] ?? {};
 }
 
 // Posts with dedicated share cards ported from the previous site; the rest

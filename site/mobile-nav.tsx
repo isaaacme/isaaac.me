@@ -8,7 +8,15 @@ import { localePath, type Locale } from '@/lib/locale';
 import { LocaleSwitch } from './locale-switch';
 import { SERVICES_GROUP_LABEL, getServices, servicePath } from '@/content/services';
 
-export function MobileNav({ locale, copy }: { locale: Locale; copy: Copy }) {
+export function MobileNav({
+  locale,
+  copy,
+  showLocaleSwitch = true,
+}: {
+  locale: Locale;
+  copy: Copy;
+  showLocaleSwitch?: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const burgerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLElement>(null);
@@ -77,9 +85,11 @@ export function MobileNav({ locale, copy }: { locale: Locale; copy: Copy }) {
           </Link>
         ))}
         <Link href={localePath(locale, '/contact')}>{nav.contact}</Link>
-        <div className="mobile-nav__locale">
-          <LocaleSwitch locale={locale} />
-        </div>
+        {showLocaleSwitch ? (
+          <div className="mobile-nav__locale">
+            <LocaleSwitch locale={locale} />
+          </div>
+        ) : null}
       </nav>
     </div>
   );

@@ -136,15 +136,13 @@ The tool suits especially studios, designers able to think in HTML and CSS, and 
 
 ## Where the tool is strong, and where to stop and check
 
-- **Stacki A local Astro project** Edits the existing files; what can't be modeled stays in code Any agent working on the same repository An Astro team wanting visual editing without a cloud or a new format
-
-- **Instatic A new site, static export or imported folder** The editor holds a model; publishing writes portable HTML to your server MCP server with capability-limited tools A studio wanting a visual CMS, self-hosting and static output
-
-- **TeleportHQ Plain HTML, CSS and JavaScript** Converts to an editor model and exports code in several formats Suits mainly static code an agent created, not ongoing React sync Prototyping, marketing pages and an orderly design-to-dev handoff
-
-- **Webstudio A Webstudio project and data connections** Export to a static site or JavaScript app; self-hosting option MCP and a CLI that operate on the same project Design and development people wanting full CSS, an external CMS and agents
-
-- **Nordcraft A visual development project** Component model, HTML/CSS/JS, hosting or self-hosting An AI agent integrated into the editor Studios and product teams building interfaces and data flows
+| Tool | Best input | What happens to the project | Agent connection | Best fit |
+| --- | --- | --- | --- | --- |
+| **Stacki** | A local Astro project | Edits the existing files; what can't be modeled stays in code | Any agent working on the same repository | An Astro team wanting visual editing without a cloud or a new format |
+| **Instatic** | A new site, static export or imported folder | The editor holds a model; publishing writes portable HTML to your server | MCP server with capability-limited tools | A studio wanting a visual CMS, self-hosting and static output |
+| **TeleportHQ** | Plain HTML, CSS and JavaScript | Converts to an editor model and exports code in several formats | Suits mainly static code an agent created, not ongoing React sync | Prototyping, marketing pages and an orderly design-to-dev handoff |
+| **Webstudio** | A Webstudio project and data connections | Export to a static site or JavaScript app; self-hosting option | MCP and a CLI that operate on the same project | Design and development people wanting full CSS, an external CMS and agents |
+| **Nordcraft** | A visual development project | Component model, HTML/CSS/JS, hosting or self-hosting | An AI agent integrated into the editor | Studios and product teams building interfaces and data flows |
 
 The table describes the documented workflows at publication time, not a performance test or an absolute ranking. Pricing, product limits and export capability change; for a real project you should re-check them before choosing.
 

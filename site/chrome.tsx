@@ -8,7 +8,15 @@ import { LocaleSwitch } from './locale-switch';
 import { MobileNav } from './mobile-nav';
 import { SketchFilters } from './sketch';
 
-export function SiteHeader({ locale, copy }: { locale: Locale; copy: Copy }) {
+export function SiteHeader({
+  locale,
+  copy,
+  showLocaleSwitch = true,
+}: {
+  locale: Locale;
+  copy: Copy;
+  showLocaleSwitch?: boolean;
+}) {
   return (
     <header className="site-header">
       <svg aria-hidden="true" width="0" height="0" style={{ position: 'absolute' }} focusable="false">
@@ -32,7 +40,7 @@ export function SiteHeader({ locale, copy }: { locale: Locale; copy: Copy }) {
           label={copy.extra.nav.contact}
           variant="site-header__navlink"
         />
-        <LocaleSwitch locale={locale} />
+        {showLocaleSwitch ? <LocaleSwitch locale={locale} /> : null}
       </nav>
       <div className="site-header__mobile">
         <ContactModal
@@ -41,7 +49,7 @@ export function SiteHeader({ locale, copy }: { locale: Locale; copy: Copy }) {
           label={copy.extra.nav.contact}
           variant="btn btn--accent site-header__cta"
         />
-        <MobileNav locale={locale} copy={copy} />
+        <MobileNav locale={locale} copy={copy} showLocaleSwitch={showLocaleSwitch} />
       </div>
     </header>
   );
@@ -65,6 +73,9 @@ export function SiteFooter({ locale, copy }: { locale: Locale; copy: Copy }) {
             <Link href={localePath(locale, '/projects')}>{copy.extra.nav.work}</Link>
             <Link href={localePath(locale, '/posts')}>{copy.extra.nav.articles}</Link>
             <Link href={localePath(locale, '/contact')}>{copy.extra.nav.contact}</Link>
+            {locale === 'he' ? (
+              <Link href="/locations/netanya">{copy.chrome.footer.links.netanya}</Link>
+            ) : null}
           </div>
         </div>
         <div className="studio-footer__group">

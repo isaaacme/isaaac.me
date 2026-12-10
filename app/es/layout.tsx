@@ -31,7 +31,7 @@ export default function EsLayout({
     <html lang="es" dir="ltr" data-scroll-behavior="smooth">
       <body>
         <a className="skip-link" href="#main">{copy.chrome.skipLink}</a>
-        <SiteHeader locale="en" copy={copy} />
+        <SiteHeader locale="en" copy={copy} showLocaleSwitch={false} />
         <main id="main" className="site-stage">{children}</main>
         <ScrollFx />
         <SiteFooter locale="en" copy={copy} />

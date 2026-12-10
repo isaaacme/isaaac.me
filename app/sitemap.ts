@@ -1,8 +1,9 @@
 import type { MetadataRoute } from 'next';
-import { getArticles, getArticleSlugs } from '@/content/articles';
+import { getArticles, getArticleSlugs, parseFrontmatter } from '@/content/articles';
+import spanishVisualArticleRaw from '@/content/articles/vibe-coding-visual-website-builders.es.md?raw';
 import { projects } from '@/content/projects';
 import { SERVICES_HE } from '@/content/services';
-import { absoluteUrl } from '@/lib/seo';
+import { absoluteUrl, extraLanguageAlternates } from '@/lib/seo';
 import type { Locale } from '@/lib/locale';
 
 const locales: Locale[] = ['he', 'en'];
@@ -15,33 +16,46 @@ function entries(
   const active = opts.locales ?? locales;
   return active.map((locale) => ({
     url: absoluteUrl(locale, path),
-    lastModified: opts.lastModified,
+    ...(opts.lastModified ? { lastModified: opts.lastModified } : {}),
     priority,
     alternates: {
-      languages: Object.fromEntries(
-        active.map((l) => [l, absoluteUrl(l, path)]),
-      ) as Record<string, string>,
+      languages: {
+        ...(Object.fromEntries(
+          active.map((l) => [l, absoluteUrl(l, path)]),
+        ) as Record<string, string>),
+        ...extraLanguageAlternates(path),
+      },
     },
   }));
 }
 
+function contentDate(value: string | undefined): Date | undefined {
+  if (!value) return undefined;
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? undefined : date;
+}
+
+function latestDate(dates: (Date | undefined)[]): Date | undefined {
+  const timestamps = dates.filter((date): date is Date => Boolean(date)).map((date) => date.getTime());
+  return timestamps.length ? new Date(Math.max(...timestamps)) : undefined;
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
+  const spanishLastModified = contentDate(parseFrontmatter(spanishVisualArticleRaw).data.date);
   const spanishArticle: MetadataRoute.Sitemap = [
     {
       url: 'https://isaaac.me/es/resources/vibe-coding-visual-website-builders',
-      lastModified,
+      ...(spanishLastModified ? { lastModified: spanishLastModified } : {}),
       priority: 0.7,
       alternates: {
         languages: {
           es: 'https://isaaac.me/es/resources/vibe-coding-visual-website-builders',
-          en: 'https://isaaac.me/en/posts/vibe-coding-open-source-resource-guide',
-          he: 'https://isaaac.me/posts/vibe-coding-open-source-resource-guide',
+          en: 'https://isaaac.me/en/posts/vibe-coding-visual-website-builders',
+          he: 'https://isaaac.me/posts/vibe-coding-visual-website-builders',
         },
       },
     },
   ];
-
 
   const staticPaths: [string, number][] = [
     ['/', 1],
@@ -53,27 +67,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const postSlugs = getArticleSlugs();
-  const hePostSlugs = new Set(getArticles('he').map((a) => a.slug));
-  const enPostSlugs = new Set(getArticles('en').map((a) => a.slug));
+  const heArticles = getArticles('he');
+  const enArticles = getArticles('en');
+  const hePostSlugs = new Set(heArticles.map((a) => a.slug));
+  const enPostSlugs = new Set(enArticles.map((a) => a.slug));
+  const articleDates: Record<Locale, Map<string, string>> = {
+    he: new Map(heArticles.map((a) => [a.slug, a.date])),
+    en: new Map(enArticles.map((a) => [a.slug, a.date])),
+  };
 
   return [
     ...spanishArticle,
-    ...staticPaths.flatMap(([path, priority]) =>
-      entries(path, priority, { lastModified }),
-    ),
-    ...SERVICES_HE.flatMap((service) =>
-      entries(`/services/${service.slug}`, 0.8, { lastModified }),
-    ),
-    ...entries('/locations/netanya', 0.8, { lastModified, locales: ['he'] }),
-    ...projects.flatMap((p) =>
-      entries(`/projects/${p.slug}`, 0.7, { lastModified }),
-    ),
+    ...staticPaths.flatMap(([path, priority]) => entries(path, priority)),
+    ...SERVICES_HE.flatMap((service) => entries(`/services/${service.slug}`, 0.8)),
+    ...entries('/locations/netanya', 0.8, { locales: ['he'] }),
+    ...projects.flatMap((p) => entries(`/projects/${p.slug}`, 0.7)),
     ...postSlugs.flatMap((slug) => {
       const path = `/posts/${slug}`;
       const active: Locale[] = [
         ...(hePostSlugs.has(slug) ? (['he'] as const) : []),
         ...(enPostSlugs.has(slug) ? (['en'] as const) : []),
       ];
+      const lastModified = latestDate(
+        active.map((locale) => contentDate(articleDates[locale].get(slug))),
+      );
       return entries(path, 0.6, { lastModified, locales: active });
     }),
   ];

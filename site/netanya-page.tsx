@@ -49,6 +49,7 @@ const businessJsonLd = {
   '@id': 'https://isaaac.me/#business',
   name: 'isaaac/ai',
   url: 'https://isaaac.me/',
+  image: 'https://isaaac.me/images/isaac/portrait.webp',
   description: 'עיצוב ובניית אתרים, קידום טכני, אוטומציות והטמעת AI לעסקים בנתניה, בשרון ובכל הארץ.',
   areaServed: [
     { '@type': 'City', name: 'Netanya' },
@@ -56,6 +57,13 @@ const businessJsonLd = {
     { '@type': 'Country', name: 'Israel' },
   ],
   address: { '@type': 'PostalAddress', addressLocality: 'Netanya', addressCountry: 'IL' },
+  founder: { '@type': 'Person', name: 'Isaac Feldman', url: 'https://isaaac.me/' },
+  sameAs: [
+    'https://www.linkedin.com/in/isaac-feldman/',
+    'https://github.com/isaaacme',
+    'https://x.com/isaaacme',
+  ],
+  knowsAbout: ['בניית אתרים', 'SEO טכני', 'אוטומציה לעסקים', 'הטמעת AI'],
   knowsLanguage: ['he', 'en'],
 };
 

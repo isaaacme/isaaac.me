@@ -6,8 +6,8 @@ import { NetanyaPageView } from '@/site/netanya-page';
 export const metadata: Metadata = pageMetadata({
   locale: 'he',
   path: '/locations/netanya',
-  title: 'בניית אתרים וקידום בגוגל בנתניה',
-  description: 'בניית אתרים, SEO טכני ואוטומציות AI לעסקים בנתניה והשרון: אתרים שנמצאים בחיפוש, לא רק נראים. נפגשים בעיר, עובדים בכל הארץ.',
+  title: 'בניית אתרים וקידום בגוגל בנתניה | יצחק פלדמן',
+  description: 'אתרים לעסקים בנתניה והשרון עם SEO טכני ומדידה מהיום הראשון. פגישה פרונטלית בעיר, הצעה ברורה ובלי חוזה חודשי. פרויקטים מ־3,000 ₪.',
   ogTitle: 'אתרים שנמצאים בגוגל. בנויים בנתניה, מול הים.',
   locales: ['he'],
 });
