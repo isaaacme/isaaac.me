@@ -29,9 +29,27 @@ const articleJsonLd = {
   mainEntityOfPage: CANONICAL,
 };
 
+const OG_IMAGE = `${siteUrl}/og/posts-vibe-coding-visual-website-builders.jpg`;
+
 export const metadata: Metadata = {
   title: data.title,
   description: data.description,
+  openGraph: {
+    title: data.title,
+    description: data.description,
+    url: CANONICAL,
+    siteName: 'isaaac/ai',
+    locale: 'es_ES',
+    type: 'article',
+    ...(data.date ? { publishedTime: data.date } : {}),
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: `${data.title} — isaaac/ai` }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: data.title,
+    description: data.description,
+    images: [OG_IMAGE],
+  },
   alternates: {
     canonical: CANONICAL,
     languages: {
