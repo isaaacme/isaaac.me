@@ -234,15 +234,22 @@ a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
 }
 
 .site-header__nav {
+  flex: 1;
   display: flex;
   align-items: center;
-  gap: clamp(8px, 1.2vw, 18px);
+  justify-content: space-evenly;
+  gap: 8px;
   white-space: nowrap;
-  flex-shrink: 0;
   font-family: var(--font-mono);
   font-size: 13px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+}
+
+.site-header__desktop-locale {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
 }
 
 .site-header__nav a {
@@ -2738,6 +2745,7 @@ a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
 
 @media (min-width: 761px) and (max-width: 1000px) {
   .site-header__nav { display: none; }
+  .site-header__desktop-locale { display: none; }
   .site-header__mobile { display: flex; }
 }
 
@@ -2746,6 +2754,9 @@ a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
     padding: 8px 14px;
   }
   .site-header__nav {
+    display: none;
+  }
+  .site-header__desktop-locale {
     display: none;
   }
   .site-header__mobile {

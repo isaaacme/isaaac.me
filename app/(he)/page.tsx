@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
   description: copy.home.meta.description,
   ogDescription: copy.home.meta.ogDescription,
   imageAlt: copy.home.meta.imageAlt,
-  image: '/og/home.png',
+  image: '/og/home-he.png',
 });
 
 export default function Page() {

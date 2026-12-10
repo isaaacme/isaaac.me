@@ -40,8 +40,12 @@ export function SiteHeader({
           label={copy.extra.nav.contact}
           variant="site-header__navlink"
         />
-        {showLocaleSwitch ? <LocaleSwitch locale={locale} /> : null}
       </nav>
+      {showLocaleSwitch ? (
+        <div className="site-header__desktop-locale">
+          <LocaleSwitch locale={locale} />
+        </div>
+      ) : null}
       <div className="site-header__mobile">
         <ContactModal
           locale={locale}

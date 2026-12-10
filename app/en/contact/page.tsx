@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
   description: copy.contact.meta.description,
   ogDescription: copy.contact.meta.ogDescription,
   imageAlt: copy.contact.meta.imageAlt,
-  image: '/og/contact.png',
+  image: '/og/contact-en.png',
 });
 
 export default function Page() {

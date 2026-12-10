@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
   description: copy.legal.privacy.description,
   ogDescription: copy.legal.privacy.ogDescription,
   imageAlt: copy.legal.privacy.imageAlt,
-  image: '/og/privacy.png',
+  image: '/og/privacy-en.png',
 });
 
 export default function Page() {

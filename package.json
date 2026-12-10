@@ -10,7 +10,8 @@
     "build": "vinext build",
     "start": "node dist/standalone/server.js",
     "lint": "oxlint",
-    "format": "oxfmt"
+    "format": "oxfmt",
+    "og": "node scripts/generate-og.mjs && python3 scripts/render-og.py public/og"
   },
   "dependencies": {
     "@base-ui/react": "1.7.0",

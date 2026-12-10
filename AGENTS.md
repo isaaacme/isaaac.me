@@ -68,3 +68,11 @@ Last audited with axe-core (wcag2a/2aa/21a/21aa + best-practice) via Playwright:
 Service account `site-audit@isaaacme.iam.gserviceaccount.com` has read access to Search Console (isaaac.me) and GA4 (`properties/400189554`). Key lives at `~/.config/gsc/key.json` (never in the repo); config at `~/.config/gsc/config.json`; python env at `~/.config/gsc/venv`.
 
 Cloudflare: the `cf` CLI (`~/.local/bin/cf`) is logged in via OAuth and can read zone analytics for `isaaac.me` (zone `272be0e9b5e2f34b976079145d108560`). To see exactly what a crawler requested and got (path, edge/origin status, security action), query the GraphQL API's `httpRequestsAdaptiveGroups` / `firewallEventsAdaptive` with that token. Wrangler (`npx wrangler`) has a separate OAuth login for Workers tasks. Bot Fight Mode blocks `Python-urllib`; use `curl` or a browser UA for production checks.
+
+## OG share cards
+
+- Cards live in `public/og/` and are generated, never hand-edited: `npm run og` regenerates the whole set (needs Chrome installed; renders exact 1200×630 PNGs into `public/og`).
+- Pipeline: `scripts/generate-og.mjs` holds the template, the hand-drawn spot illustrations (faithful ports of `site/spots.tsx` + `site/sketch.tsx`), and all card copy. It writes HTML to `/tmp/og-render/` plus `lib/og-posts.generated.ts`; `scripts/render-og.py` rasterizes with headless Chrome.
+- Naming: posts `posts-{slug}-{locale}.png`, pages `{page}-{locale}.png`, projects `projects-{slug}.png` (language-neutral).
+- When adding an article or project: add its card copy/spot to the configs in `generate-og.mjs` and run `npm run og` before deploying. `postOgImage()` falls back to the generic per-locale posts card for anything missing, so a forgotten regeneration degrades rather than breaks.
+- Titles in the configs are deliberately short renditions for small-preview legibility, not full article titles; last line is the red accent line.

@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
   description: copy.legal.accessibility.description,
   ogDescription: copy.legal.accessibility.ogDescription,
   imageAlt: copy.legal.accessibility.imageAlt,
-  image: '/og/accessibility.png',
+  image: '/og/accessibility-en.png',
 });
 
 export default function Page() {

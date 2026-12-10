@@ -29,7 +29,7 @@ const articleJsonLd = {
   mainEntityOfPage: CANONICAL,
 };
 
-const OG_IMAGE = `${siteUrl}/og/posts-vibe-coding-visual-website-builders.jpg`;
+const OG_IMAGE = `${siteUrl}/og/posts-vibe-coding-visual-website-builders-es.png`;
 
 export const metadata: Metadata = {
   title: data.title,

@@ -28,7 +28,7 @@ export async function generateMetadata({
     title: article.title,
     description: article.description,
     imageAlt: `${article.title} — isaaac/ai`,
-    image: postOgImage(slug),
+    image: postOgImage(slug, locale),
     type: 'article',
     publishedTime: article.date || undefined,
     locales: other ? undefined : [locale],

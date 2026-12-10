@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMetadata({
   ogTitle: copy.projectsIndex.meta.ogTitle,
   ogDescription: copy.projectsIndex.meta.ogDescription,
   imageAlt: copy.projectsIndex.meta.imageAlt,
-  image: '/og/projects.png',
+  image: '/og/projects-he.png',
 });
 
 export default function Page() {
