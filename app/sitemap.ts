@@ -80,7 +80,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...spanishArticle,
     ...staticPaths.flatMap(([path, priority]) => entries(path, priority)),
     ...SERVICES_HE.flatMap((service) => entries(`/services/${service.slug}`, 0.8)),
-    ...entries('/locations/netanya', 0.8, { locales: ['he'] }),
+    ...entries('/locations/netanya', 0.8),
     ...projects.flatMap((p) => entries(`/projects/${p.slug}`, 0.7)),
     ...postSlugs.flatMap((slug) => {
       const path = `/posts/${slug}`;

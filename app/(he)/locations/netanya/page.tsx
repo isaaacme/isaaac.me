@@ -9,7 +9,6 @@ export const metadata: Metadata = pageMetadata({
   title: 'בניית אתרים וקידום בגוגל בנתניה | יצחק פלדמן',
   description: 'אתרים לעסקים בנתניה והשרון עם SEO טכני ומדידה מהיום הראשון. פגישה פרונטלית בעיר, הצעה ברורה ובלי חוזה חודשי. פרויקטים מ־3,000 ₪.',
   ogTitle: 'אתרים שנמצאים בגוגל. בנויים בנתניה, מול הים.',
-  locales: ['he'],
 });
 
 export default function Page() {

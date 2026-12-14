@@ -34,7 +34,7 @@ const RULE_PATHS: Record<LinkKey, string> = {
   netanya: '/locations/netanya',
 };
 
-function computeMatches(pathname: string, locale: Locale): LinkKey[] {
+function computeMatches(pathname: string): LinkKey[] {
   let decoded = pathname;
   try {
     decoded = decodeURIComponent(pathname);
@@ -43,7 +43,6 @@ function computeMatches(pathname: string, locale: Locale): LinkKey[] {
   }
   const keys: LinkKey[] = [];
   for (const [pattern, key] of RULES) {
-    if (key === 'netanya' && locale === 'en') continue; // Hebrew-only page
     if (pattern.test(decoded) && !keys.includes(key)) keys.push(key);
     if (keys.length === 2) break;
   }
@@ -55,7 +54,7 @@ let cache: { key: string; matches: LinkKey[] } | null = null;
 function getClientMatches(locale: Locale): LinkKey[] {
   const key = `${locale}:${window.location.pathname}`;
   if (!cache || cache.key !== key) {
-    cache = { key, matches: computeMatches(window.location.pathname, locale) };
+    cache = { key, matches: computeMatches(window.location.pathname) };
   }
   return cache.matches;
 }
