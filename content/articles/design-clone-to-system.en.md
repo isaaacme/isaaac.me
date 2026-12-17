@@ -30,7 +30,7 @@ This experiment was meant to test a different path. I took one design reference 
 </figure>
 </div>
 
-These aren't shots of a finished product. The prototype was generated in a single run and I deliberately fixed nothing in it: it has mistakes and inaccuracies, because it's a one-shot demonstration. But that's exactly what makes the comparison interesting: you can see how close the result is to the source, and how little change is needed to close the gap.
+These aren't shots of a finished product. The prototype was generated in a single run. I kept the design output intact and later added a visible demo label and removed the mock sign-up field so nobody mistakes it for a live store. But that's exactly what makes the comparison interesting: you can see how close the result is to the source, and how little change is needed to close the gap.
 
 ## First of all: separate what you see from what you guess
 

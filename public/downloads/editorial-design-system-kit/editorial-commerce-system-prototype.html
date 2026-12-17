@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="אב טיפוס עברי למערכת מסחר ושירותי פרימיום, המבוססת על טוקנים עיצוביים." />
-    <title>אוריה, מערכת מסחר עריכתית</title>
+    <title>אב טיפוס עיצובי בלבד | חנות הדגמה</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" />
@@ -47,9 +47,9 @@
       .pill { display: inline-flex; min-height: 52px; align-items: center; gap: 12px; padding: 6px 20px 6px 7px; border: 0; border-radius: var(--radius-pill); background: var(--accent); color: var(--ink); cursor: pointer; font-weight: 650; transition: background .16s var(--ease), transform .16s var(--ease); }
       .pill:hover { background: var(--accent-hover); transform: translateY(-2px); }
       .pill__arrow { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 50%; background: var(--ink); color: white; font-size: 25px; line-height: 1; }
-      .pill__arrow svg, .product__action svg, .newsletter button svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+      .pill__arrow svg, .product__action svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
 
-      .profile-bar { position: fixed; z-index: 20; top: 15px; left: 50%; display: flex; gap: 5px; padding: 5px; border-radius: var(--radius-pill); background: rgba(16,16,15,.76); backdrop-filter: blur(12px); transform: translateX(-50%); box-shadow: 0 6px 32px rgba(0,0,0,.16); }
+      .profile-bar { width: max-content; max-width: calc(100% - 20px); margin: 10px auto; display: flex; gap: 5px; padding: 5px; border-radius: var(--radius-pill); background: #222; }
       .profile-bar button { min-height: 34px; border: 0; border-radius: var(--radius-pill); padding: 0 12px; color: #fff; background: transparent; cursor: pointer; font-size: 12px; font-weight: 650; }
       .profile-bar button[aria-pressed="true"] { color: var(--ink); background: #fff; }
 
@@ -161,10 +161,6 @@
       .socials { display: flex; gap: 10px; margin-top: 28px; }
       .socials a { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid #4e4e4b; border-radius: 50%; font-size: 13px; }
       .footer-title { margin: 0; font-size: 27px; letter-spacing: -.03em; }
-      .newsletter { display: flex; height: 62px; margin-top: 20px; overflow: hidden; border: 1px solid #535350; border-radius: var(--radius-pill); }
-      .newsletter input { min-width: 0; flex: 1; border: 0; outline: 0; padding: 0 24px; background: transparent; color: white; }
-      .newsletter input::placeholder { color: var(--footer-muted); }
-      .newsletter button { width: 63px; border: 0; border-radius: 50%; background: var(--accent); color: var(--ink); cursor: pointer; font-size: 28px; }
       .footer-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; margin-top: 85px; }
       .footer-links h3 { margin: 0 0 22px; font-size: 16px; }
       .footer-links a { display: block; margin: 0 0 16px; color: var(--footer-muted); }
@@ -218,6 +214,7 @@
     </style>
   </head>
   <body>
+    <aside class="demo-notice" aria-label="הדגמת עיצוב" style="background:#222;color:white;text-align:center;padding:12px 16px;font:600 14px/1.5 system-ui">אב טיפוס עיצובי בלבד. המותגים, המחירים והביקורות להמחשה. אין הרשמה, רכישות או איסוף פרטים. <span lang="en" dir="ltr">Design demo only. No sign-ups, purchases, or data collection.</span></aside>
     <div class="profile-bar" aria-label="בחירת תחום לדוגמה">
       <button type="button" data-profile="jewelry" aria-pressed="true">תכשיטים</button>
       <button type="button" data-profile="skincare" aria-pressed="false">טיפוח</button>
@@ -272,10 +269,10 @@
 
       <section class="quality" aria-labelledby="quality-title"><div class="shell"><h2 class="section-title" id="quality-title">דיוק בכל פרט, מהתחלה ועד הסוף.</h2><div class="benefit-grid" id="benefit-grid"></div></div></section>
 
-      <section class="proof" aria-labelledby="proof-title"><div class="shell"><div class="proof-header"><h2 class="section-title" id="proof-title">למה חוזרים אליהם.</h2><p class="body-copy" id="proof-deck">אמון שקט שנבנה לאט, דרך שימוש אמיתי.</p></div><div class="proof-grid"><div><blockquote class="quote" id="quote">״אני עונדת אותו כמעט כל יום. הוא הרגיש שלי כל כך מהר, כאילו תמיד היה חלק מהסיפור.״</blockquote><p class="quote__byline" id="quote-byline">סשה מ׳, לקוחה מאומתת</p><p class="quote__rating" id="quote-rating">4.8/5 · 1,200 ביקורות מאומתות</p><div class="proof-dots" aria-label="המלצה 1 מתוך 4"><span></span><span></span><span></span><span></span></div></div><div class="proof-media"><img id="proof-image" src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=1100&q=85" alt="תקריב של תכשיט באור טבעי" /><div class="proof-media__small"><img id="proof-small-image" src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=300&q=80" alt="דיוקן לקוחה" /></div></div></div></div></section>
+      <section class="proof" aria-labelledby="proof-title"><div class="shell"><div class="proof-header"><h2 class="section-title" id="proof-title">למה חוזרים אליהם.</h2><p class="body-copy" id="proof-deck">אמון שקט שנבנה לאט, דרך שימוש אמיתי.</p></div><div class="proof-grid"><div><p class="body-copy">המלצה לדוגמה, לא ביקורת של לקוח אמיתי.</p><blockquote class="quote" id="quote">״אני עונדת אותו כמעט כל יום. הוא הרגיש שלי כל כך מהר, כאילו תמיד היה חלק מהסיפור.״</blockquote><p class="quote__byline" id="quote-byline">סשה מ׳, לקוחה מאומתת</p><p class="quote__rating" id="quote-rating">4.8/5 · 1,200 ביקורות מאומתות</p><div class="proof-dots" aria-label="המלצה 1 מתוך 4"><span></span><span></span><span></span><span></span></div></div><div class="proof-media"><img id="proof-image" src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=1100&q=85" alt="תקריב של תכשיט באור טבעי" /><div class="proof-media__small"><img id="proof-small-image" src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=300&q=80" alt="דיוקן לקוחה" /></div></div></div></div></section>
     </main>
 
-    <footer><div class="shell"><div class="footer-top"><div><a class="hero__mark" id="footer-mark" href="#top">ORIA</a><p class="footer-copy" id="footer-copy">קולקציה מוקפדת של פריטים שמרוויחים את המקום שלהם בחיים שלך.</p><div class="socials" aria-label="רשתות חברתיות"><a href="#" aria-label="אינסטגרם">ig</a><a href="#" aria-label="פינטרסט">p</a><a href="#" aria-label="טיקטוק">tt</a></div></div><div><h2 class="footer-title" id="newsletter-title">מכתב קטן, מדי פעם.</h2><p class="footer-copy" id="newsletter-copy">פריטים חדשים, סיפורי סטודיו ותזכורות שימושיות, רק כשיש משהו ראוי לשתף.</p><form class="newsletter" id="newsletter-form"><label class="sr-only" for="email">כתובת אימייל</label><input id="email" required type="email" autocomplete="email" placeholder="כתובת האימייל שלך" /><button type="submit" aria-label="הרשמה"><span class="pill__arrow" aria-hidden="true"></span></button></form><p id="newsletter-message" role="status" aria-live="polite"></p></div></div><div class="footer-links" id="footer-links"></div></div><div class="wordmark-wrap"><div class="wordmark" id="wordmark">ORIA</div></div><div class="shell legal"><span>© 2026 <span id="legal-brand">אוריה</span>. כל הזכויות שמורות.</span><span>אב טיפוס, התוכן והטענות להמחשה בלבד.</span></div></footer>
+    <footer><div class="shell"><div class="footer-top"><div><a class="hero__mark" id="footer-mark" href="#top">ORIA</a><p class="footer-copy" id="footer-copy">קולקציה מוקפדת של פריטים שמרוויחים את המקום שלהם בחיים שלך.</p><div class="socials" aria-label="רשתות חברתיות"><a href="#" aria-label="אינסטגרם">ig</a><a href="#" aria-label="פינטרסט">p</a><a href="#" aria-label="טיקטוק">tt</a></div></div><div><h2 class="footer-title">תצוגת עיצוב בלבד</h2><p class="footer-copy">אין הרשמה לרשימת תפוצה, ולא נאסף מידע אישי.</p></div></div><div class="footer-links" id="footer-links"></div></div><div class="wordmark-wrap"><div class="wordmark" id="wordmark">ORIA</div></div><div class="shell legal"><span>© 2026 <span id="legal-brand">אוריה</span>. כל הזכויות שמורות.</span><span>אב טיפוס, התוכן והטענות להמחשה בלבד.</span></div></footer>
 
     <style>.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }</style>
     <script>
@@ -374,13 +371,13 @@
         setText('quality-title', p.quality.title);
         $('benefit-grid').innerHTML = `<article class="benefit"><div class="benefit__icon" aria-hidden="true"></div><div><h3>${p.quality.benefits[0][0]}</h3><p class="body-copy">${p.quality.benefits[0][1]}</p></div></article><article class="benefit benefit--photo"><img src="${p.proof.image}" alt=""><div><h3>${p.quality.benefits[1][0]}</h3><p>${p.quality.benefits[1][1]}</p></div></article><article class="benefit benefit--lime"><div class="benefit__icon" aria-hidden="true"></div><div><h3>${p.quality.benefits[2][0]}</h3><p class="body-copy">${p.quality.benefits[2][1]}</p></div></article>`;
         setText('proof-title', p.proof.title); setText('proof-deck', p.proof.deck); setText('quote', p.proof.quote); setText('quote-byline', p.proof.byline); setText('quote-rating', p.proof.rating); setImage('proof-image', p.proof.image, p.proof.alt); setImage('proof-small-image', p.intro.image, '');
-        setText('footer-copy', p.footer.copy); setText('newsletter-title', p.footer.title); setText('newsletter-copy', p.footer.deck);
+        setText('footer-copy', p.footer.copy);
         $('footer-links').innerHTML = p.footer.groups.map(g => `<div><h3>${g[0]}</h3>${g[1].map(link=>`<a href="#">${link}</a>`).join('')}</div>`).join('');
         setText('utility-action', key==='veterinary' ? 'לקביעת תור' : 'תיק (0)'); $('utility-action').setAttribute('aria-label', key==='veterinary' ? 'לקביעת תור' : 'פתיחת תיק הקניות');
         document.querySelectorAll('[data-profile]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.profile === key)));
       }
       document.querySelectorAll('[data-profile]').forEach(button => button.addEventListener('click', () => renderProfile(button.dataset.profile)));
-      $('newsletter-form').addEventListener('submit', event => { event.preventDefault(); setText('newsletter-message', 'תודה, אב הטיפוס אינו שולח אימייל בפועל.'); });
+
       renderProfile('jewelry');
     </script>
   </body>
