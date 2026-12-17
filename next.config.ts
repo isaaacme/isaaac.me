@@ -10,6 +10,10 @@ const targetPrefix = (source: string) => (source === '/en' ? '/en' : '');
 
 // Articles renamed during the port (old slug → new slug).
 const RENAMED_POSTS: Record<string, string> = {
+  'pi-coding-agent': 'pi-coding-agent-ai-agent-harness-local-models',
+  // Truncated legacy URLs (broken off in emails/messages) with obvious intent.
+  'pi-coding-': 'pi-coding-agent-ai-agent-harness-local-models',
+  'ai-design-field-': 'ai-design-field-guide',
   'technical-seo-guide-he': 'technical-seo-guide',
   '10-things-every-vibe-coder-should-know-he': '10-things-every-vibe-coder-should-know',
   'vibe-coding-open-source-resource-guide-he': 'vibe-coding-open-source-resource-guide',
@@ -46,6 +50,8 @@ const postRedirects = SOURCE_LOCALES.flatMap((loc) => {
 
 // [old path, new path] — new path is Hebrew-rooted; /en sources keep /en.
 const PAGE_MAP: [string, string][] = [
+  ['/home', '/'],
+  ['/white-label', '/contact'],
   ['/work', '/#work'],
   ['/ai/work', '/#work'],
   ['/design/work', '/#work'],
@@ -131,15 +137,21 @@ const localeStripRedirects = DEAD_LOCALES.flatMap((loc) => [
     : [{ source: `${loc}/:path*`, destination: '/:path*', permanent: true }]),
 ]);
 
-// Legacy service URLs. Hebrew-rooted slugs (incl. ru/fr/es, which target the
+// Legacy service URLs. Non-ASCII sources are written percent-encoded because
+// vinext matches the raw encoded request path (Hebrew literals never fire).
+// Hebrew-rooted slugs (incl. ru/fr/es, which target the
 // Hebrew site) with clear successors map to the new service pages; discontinued
 // offerings land on /contact. English keeps its old behavior because no English
 // service pages exist yet — do not redirect English users to Hebrew pages.
 const LEGACY_SERVICE_MAP: [string, string][] = [
   ['/services/web-development', '/services/websites'],
+  ['/services/web-digital-systems', '/services/websites'],
+  ['/services/design', '/services/websites'],
+  ['/services/ai-implementation', '/services/ai-training'],
+  ['/services/ai-automation-agents', '/services/automation'],
   ['/services/ux-ui', '/services/websites'],
-  ['/services/פיתוח-אתרי-אינטרנט', '/services/websites'],
-  ['/services/אוטומציות-ואינטגרציות', '/services/automation'],
+  ['/services/%D7%A4%D7%99%D7%AA%D7%95%D7%97-%D7%90%D7%AA%D7%A8%D7%99-%D7%90%D7%99%D7%A0%D7%98%D7%A8%D7%A0%D7%98', '/services/websites'],
+  ['/services/%D7%90%D7%95%D7%98%D7%95%D7%9E%D7%A6%D7%99%D7%95%D7%AA-%D7%95%D7%90%D7%99%D7%A0%D7%98%D7%92%D7%A8%D7%A6%D7%99%D7%95%D7%AA', '/services/automation'],
   ['/services/ai-mentoring', '/services/ai-training'],
   ['/services/seo', '/posts/technical-seo-guide'],
   ['/services/technical-seo', '/posts/technical-seo-guide'],
@@ -158,6 +170,7 @@ const serviceRedirects = SOURCE_LOCALES.flatMap((loc) => {
   }
   const t = targetPrefix(loc);
   return [
+    { source: `${loc}/service/:path*`, destination: `${t}/services/:path*`, permanent: true },
     { source: `${loc}/services`, destination: `${t}/#needs`, permanent: true },
     ...LEGACY_SERVICE_MAP.map(([src, dst]) => ({
       source: `${loc}${src}`,

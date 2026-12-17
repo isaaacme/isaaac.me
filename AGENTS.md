@@ -34,6 +34,7 @@ Bilingual (Hebrew default, RTL / English under `/en`) portfolio for isaaac.me, b
 ## Routing & SEO
 
 - Legacy URL map (308s, incl. `#work` fragments and renamed post slugs; the `/resources/*` → `/posts/*` catch-all skips paths with a file extension so article images under `public/resources/` still serve) and 410 rewrites (`/greenhouse`, `/adventure(s)` → `/gone`) live in `next.config.ts`. Don't remove them; they carry the old site's search equity.
+- vinext matches redirect sources against the raw percent-encoded request path, so non-ASCII sources must be written percent-encoded in `next.config.ts` — Hebrew literals compile but never fire.
 - vinext can't serve `.html` from `public/`; the Search Console token `google9c88bbf1b336b3c3.html` is a `beforeFiles` rewrite to `app/gsc-verification/route.ts`.
 - `app/sitemap.ts` emits apex URLs with hreflang alternates; canonicals/OG/JSON-LD come from the seo helper.
 

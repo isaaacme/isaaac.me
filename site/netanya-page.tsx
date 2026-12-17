@@ -20,11 +20,15 @@ type NetanyaPageCopy = {
   serviceBlurbs: Record<ServiceKey, string>;
   deliveryAria: string;
   delivery: [string, string][];
+  whichSiteHeading: string;
+  whichSiteParagraphs: [string, string];
   localHeading: string;
   localIntro: string;
   localPoints: [string, string][];
   areasLabel: string;
   areas: string;
+  existingSiteHeading: string;
+  existingSiteParagraphs: [string, string];
   processHeading: string;
   steps: [string, string, StepSpot][];
   workHeading: string;
@@ -57,6 +61,11 @@ const netanyaCopy: Record<Locale, NetanyaPageCopy> = {
       ['אתר תדמית', 'החל משבועיים'],
       ['מערכות ופורטלים', 'לפי אפיון ופגישות'],
     ],
+    whichSiteHeading: 'איזה אתר העסק שלכם צריך?',
+    whichSiteParagraphs: [
+      'דף נחיתה מתאים כשיש הצעה אחת וצעד אחד ברור שתרצו שהמבקרים יעשו. אתר תדמית נותן מקום להציג כמה שירותים, להסביר למי הם מתאימים ולאפשר לאנשים להכיר את העסק לפני שהם פונים. אם צריך כניסה למשתמשים, חיבור לכלים אחרים או תהליך עבודה מורכב יותר, ייתכן שצריך מערכת ולא אתר תדמית.',
+      'לא חייבים להגיע לשיחה עם החלטה מוכנה. נתחיל ממה שהלקוחות שלכם צריכים להבין ולעשות, ואז נבחר מבנה שמתאים למטרה.',
+    ],
     localHeading: 'היתרון המקומי',
     localIntro: 'אפשר לבנות אתר מכל מקום. אבל כששנינו באזור, יש דברים שקורים רק פנים אל פנים.',
     localPoints: [
@@ -66,6 +75,11 @@ const netanyaCopy: Record<Locale, NetanyaPageCopy> = {
     ],
     areasLabel: 'אזורי שירות:',
     areas: 'נתניה · קריית השרון · כפר סבא · רעננה · הרצליה · חדרה — וגם מרחוק, בכל הארץ.',
+    existingSiteHeading: 'כבר יש לכם אתר ואתם רוצים שימצאו אותו בגוגל?',
+    existingSiteParagraphs: [
+      'לפני שמשנים כותרות או מוסיפים עמודים, כדאי להבין מה קורה עכשיו: אילו עמודים גוגל מצליח למצוא, האם יש בעיות טכניות, ומה אנשים מחפשים כשהם מגיעים לעסק כמו שלכם. משם אפשר להחליט מה כדאי לתקן קודם — במבנה האתר, בתוכן או במדידה.',
+      'העמוד הזה מתאר גם בניית אתרים עם בסיס לחיפוש וגם בדיקה של אתר קיים. אם אתם מחפשים קידום שוטף, כדאי לברר בשיחה האם זה השירות המתאים לצורך שלכם ומה הוא יכלול.',
+    ],
     processHeading: 'איך התהליך עובד',
     steps: [
       ['שיחת היכרות', 'אני לומד מה העסק צריך, מה האתר אמור לקדם ומה המצב היום. בטלפון, בזום או בבית קפה בעיר.', 'talk'],
@@ -108,6 +122,11 @@ const netanyaCopy: Record<Locale, NetanyaPageCopy> = {
       ['Brochure site', 'From two weeks'],
       ['Systems and portals', 'Per spec and meetings'],
     ],
+    whichSiteHeading: 'What kind of website does your business need?',
+    whichSiteParagraphs: [
+      'A landing page works when you have one offer and one clear next step for visitors. A brochure site gives you room to explain several services and help people get to know the business before they reach out. If visitors need accounts, integrations or a more complex workflow, you may need a system rather than a brochure site.',
+      'You do not have to decide before we talk. We can start with what your customers need to understand and do, then choose a structure that fits.',
+    ],
     localHeading: 'The local advantage',
     localIntro: 'A website can be built from anywhere. But when we are in the same area, some things only happen face to face.',
     localPoints: [
@@ -117,6 +136,11 @@ const netanyaCopy: Record<Locale, NetanyaPageCopy> = {
     ],
     areasLabel: 'Service areas:',
     areas: 'Netanya · Kiryat HaSharon · Kfar Saba · Ra’anana · Herzliya · Hadera — and remotely anywhere in Israel.',
+    existingSiteHeading: 'Already have a site but want people to find it on Google?',
+    existingSiteParagraphs: [
+      'Before changing headings or adding pages, it helps to see what is happening now: which pages Google can find, whether there are technical problems, and what people search for when looking for a business like yours. Then we can decide what to address first — the site structure, the content or the measurement.',
+      'This page covers both building a site with a foundation for search and checking an existing site. If you need ongoing SEO, let’s discuss whether that is the right service for you and what it would involve.',
+    ],
     processHeading: 'How the process works',
     steps: [
       ['Intro call', 'I learn what the business needs, what the site should drive and where things stand today. By phone, on Zoom or in a café in town.', 'talk'],
@@ -233,6 +257,13 @@ export function NetanyaPageView({ locale, copy }: { locale: Locale; copy: Copy }
         </ul>
       </section>
 
+      <section className="service-page__section" aria-labelledby="neta-which-site" data-reveal>
+        <h2 id="neta-which-site" className="service-page__h2">{text.whichSiteHeading}</h2>
+        {text.whichSiteParagraphs.map((paragraph) => (
+          <p key={paragraph.slice(0, 24)} className="service-page__p">{paragraph}</p>
+        ))}
+      </section>
+
       <section className="service-page__section neta-local" aria-labelledby="neta-local" data-reveal>
         <div className="neta-local__head">
           <h2 id="neta-local" className="service-page__h2">{text.localHeading}</h2>
@@ -250,6 +281,13 @@ export function NetanyaPageView({ locale, copy }: { locale: Locale; copy: Copy }
         <p className="neta-areas">
           <strong>{text.areasLabel}</strong> {text.areas}
         </p>
+      </section>
+
+      <section className="service-page__section" aria-labelledby="neta-existing-site" data-reveal>
+        <h2 id="neta-existing-site" className="service-page__h2">{text.existingSiteHeading}</h2>
+        {text.existingSiteParagraphs.map((paragraph) => (
+          <p key={paragraph.slice(0, 24)} className="service-page__p">{paragraph}</p>
+        ))}
       </section>
 
       <section className="service-page__section" aria-labelledby="neta-process" data-reveal>
