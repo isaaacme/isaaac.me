@@ -19,7 +19,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return pageMetadata({
     locale: 'he',
     path: `/projects/${slug}`,
-    title: localized.title,
+    title: localized.seoTitle ?? localized.title,
+    ogTitle: localized.title,
     description: localized.description,
     imageAlt: copy.project.imageAlt.replace('{title}', localized.title),
     image: `/og/projects-${slug}.png`,
