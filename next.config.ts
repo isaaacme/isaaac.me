@@ -185,6 +185,8 @@ const GONE_SEGMENTS = ['/greenhouse', '/adventure', '/adventures'];
 
 const nextConfig: NextConfig = {
   output: 'standalone',
+  // Keep indexable metadata in the initial HTML head for crawlers and cached pages.
+  htmlLimitedBots: /.*/,
   async headers() {
     return [
       {
