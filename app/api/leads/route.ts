@@ -26,6 +26,7 @@ const labels: Record<string, string> = {
   phone: 'Phone',
   help: 'Needs help with',
   message: 'Message',
+  site: 'Site',
   locale: 'Locale',
 };
 
@@ -115,6 +116,7 @@ export async function POST(request: Request) {
     const email = clean(body.email, 254);
     const message = cleanBlock(body.message, 4000);
     const help = clean(body.help, 140);
+    const site = clean(body.site, 200);
     const locale = body.locale === 'en' ? 'en' : 'he';
     const emailDomain = email.slice(email.lastIndexOf('@') + 1);
 
@@ -126,6 +128,7 @@ export async function POST(request: Request) {
       emailDomain,
       hasPhone: typeof body.phone === 'string' && body.phone.trim() !== '',
       help,
+      hasSite: Boolean(site),
       messageLen: message.length,
     });
 
@@ -163,7 +166,7 @@ export async function POST(request: Request) {
       return Response.json({ error: 'not_configured' }, { status: 500 });
     }
 
-    const lines = Object.entries({ name, email, phone, help, message, locale })
+    const lines = Object.entries({ name, email, phone, site, help, message, locale })
       .filter(([, value]) => value)
       .map(([key, value]) => `${labels[key]}: ${value}`)
       .join('\n');

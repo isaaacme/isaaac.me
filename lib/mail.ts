@@ -7,6 +7,7 @@ export async function sendMail(input: {
   html?: string;
   replyTo?: string;
   cc?: string[];
+  bcc?: string[];
 }): Promise<{ ok: boolean; id: string | null }> {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
@@ -21,6 +22,7 @@ export async function sendMail(input: {
         from: process.env.CONTACT_FROM_EMAIL ?? 'isaaac.me <onboarding@resend.dev>',
         to: [input.to],
         ...(input.cc?.length ? { cc: input.cc } : {}),
+        ...(input.bcc?.length ? { bcc: input.bcc } : {}),
         ...(input.replyTo ? { reply_to: input.replyTo } : {}),
         subject: input.subject,
         text: input.text,

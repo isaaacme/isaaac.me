@@ -77,6 +77,9 @@ export function SiteFooter({ locale, copy }: { locale: Locale; copy: Copy }) {
             <Link href={localePath(locale, '/projects')}>{copy.extra.nav.work}</Link>
             <Link href={localePath(locale, '/posts')}>{copy.extra.nav.articles}</Link>
             <Link href={localePath(locale, '/contact')}>{copy.extra.nav.contact}</Link>
+            <Link href={localePath(locale, '/tools/site-move')}>
+              {locale === 'he' ? 'כלי מעבר אתר בחינם' : 'Free goSite Move tool'}
+            </Link>
             {locale === 'he' ? (
               <Link href="/locations/netanya">{copy.chrome.footer.links.netanya}</Link>
             ) : null}
