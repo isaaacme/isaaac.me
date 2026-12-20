@@ -10,8 +10,8 @@ export const metadata: Metadata = pageMetadata({
   description: 'ממפים את מה שחשוב באתר הקיים ומקבלים בחינם רשימת בדיקות אישית ובריף לבניית גרסה מקומית בעזרת AI, לפני שנוגעים בדומיין או באחסון.',
   ogTitle: 'goSite Move — האתר שלכם, הפרק הבא',
   ogDescription: 'תוכנית מעבר ובריף לבנייה עם AI, בלי להעלות דבר לאוויר לפני שבודקים.',
-  image: '/og/home-he.png',
-  imageAlt: 'isaaac/ai',
+  image: '/og/site-move.jpg',
+  imageAlt: 'goSite Move — האתר שלכם, הפרק הבא',
 });
 
 export default function Page() {

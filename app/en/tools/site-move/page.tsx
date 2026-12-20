@@ -10,8 +10,8 @@ export const metadata: Metadata = pageMetadata({
   description: 'Get a free, personalized website migration checklist and AI build brief. Plan a local rebuild of your public pages before you touch hosting or DNS.',
   ogTitle: 'goSite Move — Plan your next website',
   ogDescription: 'A free migration plan and AI build brief for your website. Start with a local preview, not a risky cutover.',
-  image: '/og/home-en.png',
-  imageAlt: 'isaaac/ai',
+  image: '/og/site-move.jpg',
+  imageAlt: 'goSite Move — Your site. Next chapter.',
 });
 
 export default function Page() {
