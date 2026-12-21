@@ -1,7 +1,8 @@
 import Link from 'next/link';
-import { getArticle } from '@/content/articles';
+import { getArticle, getArticlePodcast } from '@/content/articles';
 import type { Copy } from '@/content/copy';
 import { localePath, type Locale } from '@/lib/locale';
+import { ArticlePodcast } from '@/site/article-podcast';
 
 export function ArticlePage({
   locale,
@@ -14,6 +15,7 @@ export function ArticlePage({
 }) {
   const article = getArticle(slug, locale);
   if (!article) return null;
+  const episode = locale === 'he' ? getArticlePodcast(slug) : undefined;
 
   return (
     <>
@@ -30,7 +32,15 @@ export function ArticlePage({
       </section>
 
       <section className="site-screen site-screen--white prose-section">
-        <article className="prose" dangerouslySetInnerHTML={{ __html: article.html }} />
+        {episode && article.parts ? (
+          <article className="prose">
+            <div dangerouslySetInnerHTML={{ __html: article.parts.before }} />
+            <ArticlePodcast key={slug} episode={episode} />
+            <div dangerouslySetInnerHTML={{ __html: article.parts.after }} />
+          </article>
+        ) : (
+          <article className="prose" dangerouslySetInnerHTML={{ __html: article.html }} />
+        )}
       </section>
     </>
   );

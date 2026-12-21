@@ -1,0 +1,133 @@
+{
+  "showId": "0E93bjkJtQtxn0m25StYa9",
+  "language": "he",
+  "season": 1,
+  "episodes": [
+    {
+      "slug": "pi-ollama-local-llm-m1-pro-real-test",
+      "episode": 1,
+      "title": "ניסיתי לבנות אתר עם AI על המחשב שלי. למה עברתי לענן?",
+      "spotifyId": "48sWzx5BwhQIKT6cxKBeEC",
+      "status": "published",
+      "seconds": 958,
+      "beforeHeading": "הוספתי תמונות דרך הצ׳אט. אחר כך התחיל סבב התיקונים"
+    },
+    {
+      "slug": "pi-coding-agent-ai-agent-harness-local-models",
+      "episode": 2,
+      "title": "איך בונים סוכן AI בלי להתחייב למודל אחד? היכרות עם Pi",
+      "spotifyId": "5cCHOonG8jEPXISFWkl7Yl",
+      "status": "published",
+      "seconds": 585,
+      "beforeHeading": "מתקינים את Pi ומחברים מודל חינמי"
+    },
+    {
+      "slug": "your-thoughts-are-the-best-ui",
+      "episode": 3,
+      "title": "מה הולך לאיבוד כשמקלידים מחשבה?",
+      "spotifyId": "2mHVr02UU5QRiO16pGAt5K",
+      "status": "published",
+      "seconds": 900,
+      "beforeHeading": "חממה (Greenhouse) התחילה משאלה אחרת לגמרי"
+    },
+    {
+      "slug": "vibe-coding-visual-website-builders",
+      "episode": 4,
+      "title": "בניתי אתר במשפט. איך מזיזים כותרת ב־12 פיקסלים?",
+      "spotifyId": "7qZDcUUejfE2VoZJ4Qd8VZ",
+      "status": "published",
+      "seconds": 651,
+      "beforeHeading": "04 — Webstudio"
+    },
+    {
+      "slug": "vibe-coding-open-source-resource-guide",
+      "episode": 5,
+      "title": "עשר שאלות לפני שמתחילים לבנות עם AI",
+      "spotifyId": "2lyRdF11sNzr2WgoFODEGG",
+      "status": "published",
+      "seconds": 1810,
+      "beforeHeading": "6. צריך הזמנות, תורים או לוח זמנים"
+    },
+    {
+      "slug": "technical-seo-guide",
+      "episode": 6,
+      "title": "איך יודעים אם גוגל בכלל רואה את האתר שלכם?",
+      "spotifyId": "1p6A4A0GtxEFVO4cbrlSfj",
+      "status": "published",
+      "seconds": 660,
+      "beforeHeading": "ומה לא עוזר"
+    },
+    {
+      "slug": "technical-seo-checklist",
+      "episode": 7,
+      "title": "שמונה דקות של SEO טכני לפני שכותבים עוד מאמר",
+      "spotifyId": "7KFkALH6YesqbnuxmGTiEJ",
+      "status": "published",
+      "seconds": 653,
+      "beforeHeading": "צ׳קליסט של שמונה דקות"
+    },
+    {
+      "slug": "how-to-choose-a-website-vendor-2026",
+      "episode": 8,
+      "title": "מה כדאי לשאול לפני שבוחרים מי יבנה את האתר?",
+      "spotifyId": "5tkhY8l0gcrf8qVWUba7yS",
+      "status": "published",
+      "seconds": 717,
+      "beforeHeading": "Headless לא צריך להפוך לעוד דרך לייצר תלות"
+    },
+    {
+      "slug": "how-much-does-a-token-cost",
+      "episode": 9,
+      "title": "כמה עולה טוקן, ומה משתנה כשכותבים בעברית?",
+      "spotifyId": "3kX82LgXZtP8EADBmPyaEj",
+      "status": "published",
+      "seconds": 1108,
+      "beforeHeading": "אל תבצעו אופטימיזציה לטוקנים. בצעו אופטימיזציה למשמעות"
+    },
+    {
+      "slug": "free-ai-model-slow-great-result",
+      "episode": 10,
+      "title": "פרומפט אחד, מודל חינמי ואתר שלם. מה בנה GLM 5.2?",
+      "spotifyId": "2YTV2ELV6tLhQ6qNLnvMyo",
+      "status": "published",
+      "seconds": 656,
+      "beforeHeading": "הפכתי את הדמו למוצר"
+    },
+    {
+      "slug": "field-guide-v2",
+      "episode": 11,
+      "title": "איך מתחילים שיחת AI בלי להסביר הכול מחדש?",
+      "spotifyId": "0ooAkuf8HMSY0HNouPfz6N",
+      "status": "published",
+      "seconds": 917,
+      "beforeHeading": "בואו נבנה נקודת התחלה"
+    },
+    {
+      "slug": "claude-code-multiplier",
+      "episode": 12,
+      "title": "איך גורמים לסוכני קוד לעבוד עם אותן החלטות?",
+      "spotifyId": "0KgIFyaJc0y1AHhjHsntg3",
+      "status": "published",
+      "seconds": 1169,
+      "beforeHeading": "מתחילים בשלושה צעדים. ומפסיקים לספר הכול מחדש."
+    },
+    {
+      "slug": "ai-design-field-guide",
+      "episode": 13,
+      "title": "איך יוצאים מברירות המחדל של עיצוב עם AI?",
+      "spotifyId": null,
+      "status": "pending",
+      "seconds": null,
+      "beforeHeading": "עיקרון 4: איטרציה בחלקים"
+    },
+    {
+      "slug": "10-things-every-vibe-coder-should-know",
+      "episode": 14,
+      "title": "עשרה דברים שכדאי להכיר כשה־AI כותב את הקוד",
+      "spotifyId": "3CeZuEmrArLQ1kDr2Wd8mZ",
+      "status": "published",
+      "seconds": 1182,
+      "beforeHeading": "Console"
+    }
+  ]
+}
