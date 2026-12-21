@@ -35,6 +35,13 @@ const postRedirects = SOURCE_LOCALES.flatMap((loc) => {
       { source: `${loc}/resources/${slug}`, destination: `/en/posts/${slug}`, permanent: true },
       { source: `${loc}/posts/${slug}`, destination: `/en/posts/${slug}`, permanent: true },
     ]),
+    // Old slugs arriving on the new /posts prefix (links minted between the
+    // /resources → /posts move and the slug renames).
+    ...Object.entries(RENAMED_POSTS).map(([oldSlug, newSlug]) => ({
+      source: `${loc}/posts/${oldSlug}`,
+      destination: `${t}/posts/${newSlug}`,
+      permanent: true,
+    })),
     { source: `${loc}/resources`, destination: `${t}/posts`, permanent: true },
     // /es keeps one real Spanish article at its legacy URL; the rest redirects.
     ...(loc === '/es'
@@ -89,6 +96,13 @@ const pageRedirects = pageRedirectLocales.flatMap((loc) => {
     permanent: true,
   }));
 });
+
+// Static assets are locale-agnostic; crawlers still fetch them under /en.
+const assetRedirects = ['images', 'fonts', 'og', 'downloads'].map((dir) => ({
+  source: `/en/${dir}/:path*`,
+  destination: `/${dir}/:path*`,
+  permanent: true,
+}));
 
 const feedCatchAllRedirects = [
   { source: '/en/posts/:path*/feed', destination: '/en/posts', permanent: true },
@@ -216,7 +230,7 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    return [...postRedirects, ...serviceRedirects, ...pageRedirects, ...feedCatchAllRedirects, ...articlesRedirects, ...blogRedirects, ...projectRedirects, ...miscRedirects, ...localeStripRedirects];
+    return [...postRedirects, ...serviceRedirects, ...pageRedirects, ...assetRedirects, ...feedCatchAllRedirects, ...articlesRedirects, ...blogRedirects, ...projectRedirects, ...miscRedirects, ...localeStripRedirects];
   },
   async rewrites() {
     const gone = SOURCE_LOCALES.flatMap((loc) =>
