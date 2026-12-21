@@ -179,6 +179,20 @@ Por eso el futuro no es elegir entre código y editor visual. Es un equipo peque
 
 Si esta distinción suena básica, es buena señal. También es la diferencia entre usar AI para producir más pantallas y construir un flujo de trabajo que puedas repetir. Para una mirada más amplia al papel del diseño cuando AI entra en el proceso, continúa con la [guía de campo para diseñar con AI](/en/posts/ai-design-field-guide). Para quienes construyen agentes como parte del proceso, la [guía del agent harness](/en/posts/pi-coding-agent-ai-agent-harness-local-models) explica cómo conectar un modelo a herramientas y archivos cambia el trabajo en la práctica.
 
+## Cómo crear un sitio web con vibe coding, paso a paso
+
+Si nunca lo has hecho, este es el recorrido completo, de la idea a un sitio publicado:
+
+- **1. Escribe la especificación antes del primer prompt.** Para quién es el sitio, qué acción principal debe hacer el visitante, qué páginas necesita y qué contenido va en cada una. Media página basta. Todo lo que no escribas, el agente lo completará con una suposición genérica.
+- **2. Elige dónde vive el código.** Una herramienta en el navegador es la forma más rápida de empezar. Un agente de código sobre una carpeta local te da más control. En ambos casos, asegúrate de que el código se guarde en un repositorio Git desde el primer día.
+- **3. Pide la estructura, no el diseño final.** Un primer prompt útil se parece a esto: *"Crea un sitio de cinco páginas para una clínica de fisioterapia. La acción principal es reservar cita. La mayoría de visitantes llega desde Google en el móvil. Cada tipo de tratamiento tiene su propia página con preguntas frecuentes."*
+- **4. Revisa cada cambio como el de un compañero.** Mira qué archivos cambió el agente y por qué. Si algo se rompe, vuelve al último punto que funcionaba en lugar de pedirle al agente que se arregle a sí mismo una y otra vez.
+- **5. Pasa al editor visual para los detalles.** Espacios, tipografía, ritmo y estados de pantalla: aquí es donde las herramientas de esta guía ahorran más tiempo que cualquier prompt.
+- **6. Verifica antes de publicar.** Móvil, teclado, formularios que llegan a su destino, textos alternativos en las imágenes y velocidad de carga.
+- **7. Publica con tu propio dominio y conserva el control.** El dominio, el hosting y el repositorio deben estar a tu nombre, aunque otra persona trabaje en ellos.
+
+El paso que más se salta es el primero, y es el que más cambia el resultado: el mismo agente con la misma herramienta construye un sitio muy distinto cuando sabe para quién trabaja.
+
 ## Antes de pasar a una herramienta nueva
 
 ### ¿Qué es vibe coding?

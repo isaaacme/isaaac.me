@@ -75,6 +75,19 @@ With ChatGPT, Claude and Codex you get a complete product with models, tools and
 
 That way you can test **the same agent harness, with different models, on the same task.**
 
+### Pi vs Claude Code: the general differences
+
+A question that comes up a lot. Both tools work from the terminal, read and write files, and run commands. The differences are in the approach:
+
+| | Pi | Claude Code |
+| --- | --- | --- |
+| Model | Any model: commercial, free or local | Built around Anthropic's models |
+| Approach | Minimal harness, extended as needed | A full product with many built-in capabilities |
+| Cost | Depends on the model you choose, and can start at zero | An Anthropic subscription or pay-per-use API |
+| Good for | Control, comparing models, or working locally | A strong tool that works out of the box |
+
+There's no winner here. Claude Code is a mature, comfortable working tool. Pi is a way to build the working environment yourself and pick a model per task. Many people, me included, use both.
+
 ## So why do we need another harness at all?
 
 ChatGPT, Claude and Codex provide strong, convenient harnesses, but they come as part of a big ecosystem. The vendor builds the interface, decides how tools are wired and defines the workflow.

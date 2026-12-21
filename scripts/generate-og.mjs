@@ -365,26 +365,32 @@ const POST_CARDS = {
   'what-is-a-website-specification': {
     spot: 'proposal',
     he: ['מה זה אפיון אתר?', 'ההחלטות, כשהן', 'עוד זולות.'],
+    en: ['WHAT IS A WEBSITE SPEC?', 'MAKE THE DECISIONS', 'WHILE THEY ARE CHEAP.'],
   },
   'how-to-spot-false-ai-promises': {
     spot: 'cliff',
     he: ['הבטחות AI:', 'איך מסננים', 'לפני שמשלמים.'],
+    en: ['AI PROMISES:', 'HOW TO FILTER THEM', 'BEFORE YOU PAY.'],
   },
   'off-the-shelf-or-custom-software': {
     spot: 'signpost',
     he: ['כלי מדף', 'או פיתוח מותאם?', 'איך מחליטים.'],
+    en: ['OFF-THE-SHELF', 'OR CUSTOM BUILD?', 'HOW TO DECIDE.'],
   },
   'adding-ai-to-a-business-website': {
     spot: 'talk',
     he: ['AI באתר העסקי:', 'מה שווה,', 'ומה לבדוק לפני.'],
+    en: ['AI ON YOUR SITE:', 'WHAT IS WORTH IT,', 'WHAT TO CHECK FIRST.'],
   },
   'what-to-automate-first': {
     spot: 'elevator',
     he: ['מה לאטמט קודם,', 'ומה עדיף', 'להשאיר ידני.'],
+    en: ['WHAT TO AUTOMATE', 'FIRST, AND WHAT', 'TO KEEP MANUAL.'],
   },
   'website-payments-israel': {
     spot: 'results',
     he: ['סליקה באתר', 'לעסק ישראלי:', 'לפני שבוחרים ספק.'],
+    en: ['WEBSITE PAYMENTS', 'FOR ISRAELI BUSINESSES:', 'BEFORE YOU CHOOSE.'],
   },
   'your-thoughts-are-the-best-ui': {
     spot: 'talk',

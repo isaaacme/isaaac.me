@@ -30,11 +30,17 @@ export const OG_POST_CARDS: readonly string[] = [
  "vibe-coding-visual-website-builders:en",
  "vibe-coding-visual-website-builders:es",
  "what-is-a-website-specification:he",
+ "what-is-a-website-specification:en",
  "how-to-spot-false-ai-promises:he",
+ "how-to-spot-false-ai-promises:en",
  "off-the-shelf-or-custom-software:he",
+ "off-the-shelf-or-custom-software:en",
  "adding-ai-to-a-business-website:he",
+ "adding-ai-to-a-business-website:en",
  "what-to-automate-first:he",
+ "what-to-automate-first:en",
  "website-payments-israel:he",
+ "website-payments-israel:en",
  "your-thoughts-are-the-best-ui:he",
  "your-thoughts-are-the-best-ui:en"
 ];

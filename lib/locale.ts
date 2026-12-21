@@ -27,14 +27,7 @@ export function localePath(locale: Locale, path: string): string {
 /** Posts published only in English; their Hebrew counterpart is the posts index. */
 export const EN_ONLY_POSTS = ['design-clone-to-system'];
 /** Posts published only in Hebrew; their English counterpart is the posts index. */
-export const HE_ONLY_POSTS = [
-  'what-is-a-website-specification',
-  'how-to-spot-false-ai-promises',
-  'off-the-shelf-or-custom-software',
-  'adding-ai-to-a-business-website',
-  'what-to-automate-first',
-  'website-payments-israel',
-];
+export const HE_ONLY_POSTS: string[] = [];
 
 export function localizedPathname(pathname: string, target: Locale): string {
   const fromEn = pathname === '/en' || pathname.startsWith('/en/');
