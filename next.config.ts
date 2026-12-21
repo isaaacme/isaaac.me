@@ -117,9 +117,13 @@ const articlesRedirects = ['', '/en'].flatMap((loc) => [
 ]);
 
 // Old /blog/ posts were dropped in the rebuild; land on the posts index.
+// Hebrew posts with a direct successor go there instead.
 const blogRedirects = SOURCE_LOCALES.flatMap((loc) => {
   const t = targetPrefix(loc);
   return [
+    ...(loc === '' || loc === '/he_il'
+      ? [{ source: `${loc}/blog/specification-explained-he`, destination: '/posts/what-is-a-website-specification', permanent: true }]
+      : []),
     { source: `${loc}/blog`, destination: `${t}/posts`, permanent: true },
     { source: `${loc}/blog/:path*`, destination: `${t}/posts`, permanent: true },
   ];

@@ -29,6 +29,7 @@ export const OG_POST_CARDS: readonly string[] = [
  "vibe-coding-visual-website-builders:he",
  "vibe-coding-visual-website-builders:en",
  "vibe-coding-visual-website-builders:es",
+ "what-is-a-website-specification:he",
  "your-thoughts-are-the-best-ui:he",
  "your-thoughts-are-the-best-ui:en"
 ];

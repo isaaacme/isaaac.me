@@ -362,6 +362,10 @@ const POST_CARDS = {
     en: ['VIBE CODING FOR DESIGNERS:', '5 TOOLS THAT BRING BACK', 'THE VISUAL EDITOR.'],
     es: ['VIBE CODING PARA DISEÑADORES:', '5 HERRAMIENTAS QUE RECUPERAN', 'EL EDITOR VISUAL.'],
   },
+  'what-is-a-website-specification': {
+    spot: 'proposal',
+    he: ['מה זה אפיון אתר?', 'ההחלטות, כשהן', 'עוד זולות.'],
+  },
   'your-thoughts-are-the-best-ui': {
     spot: 'talk',
     he: ['המחשבות שלכם הן', 'הממשק הטוב ביותר', 'ל־AI.'],

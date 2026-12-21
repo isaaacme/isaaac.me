@@ -26,11 +26,14 @@ export function localePath(locale: Locale, path: string): string {
  */
 /** Posts published only in English; their Hebrew counterpart is the posts index. */
 export const EN_ONLY_POSTS = ['design-clone-to-system'];
+/** Posts published only in Hebrew; their English counterpart is the posts index. */
+export const HE_ONLY_POSTS = ['what-is-a-website-specification'];
 
 export function localizedPathname(pathname: string, target: Locale): string {
   const fromEn = pathname === '/en' || pathname.startsWith('/en/');
   const base = fromEn ? pathname.slice(3) || '/' : pathname;
   if (target === 'he' && EN_ONLY_POSTS.some((slug) => base === `/posts/${slug}`)) return '/posts';
+  if (target === 'en' && HE_ONLY_POSTS.some((slug) => base === `/posts/${slug}`)) return '/en/posts';
   return localePath(target, base);
 }
 
