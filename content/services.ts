@@ -235,11 +235,11 @@ export const SERVICES_HE: ServicePage[] = [
     navLabel: 'הדרכה והטמעת AI',
     title: 'הדרכה והטמעת AI לעסקים ולצוותים',
     metaDescription:
-      'הדרכה והטמעת AI לבעלי עסקים ולצוותים עם יצחק פלדמן. בחירת כלים, תרגול על משימות אמיתיות ובניית תהליך עבודה עם בדיקה אנושית.',
+      'הדרכה והטמעת AI לבעלי עסקים וצוותים עם יצחק פלדמן: בחירת כלים, תרגול על משימות אמיתיות ובניית תהליך עבודה עם בדיקה אנושית. גם סדנת AI לפקולטות ולסגל אקדמי.',
     h1: 'ללמוד לעבוד עם AI דרך העבודה שלכם',
     intro: [
       'לא צריך להכיר כל כלי חדש. צריך להבין איפה AI יכול לעזור, איך לעבוד איתו ואיך לבדוק את התוצאה.',
-      'אני מלווה בעלי עסקים וצוותים בהיכרות מעשית עם כלי AI, דרך משימות שהם כבר עושים ביום־יום.',
+      'אני מלווה בעלי עסקים, צוותים ואנשי אקדמיה בהיכרות מעשית עם כלי AI, דרך משימות שהם כבר עושים ביום־יום.',
     ],
     primaryCta: 'בואו נדבר על הדרכה מעשית',
     sections: [
@@ -264,6 +264,23 @@ export const SERVICES_HE: ServicePage[] = [
           'אפשר להתאים את הליווי לאדם אחד או לצוות. את התוכן, הפורמט וההיקף מגדירים לפי הצורך.',
         ],
         link: { label: 'איך נראית עבודה עם סוכן קוד ומודלים מתחלפים', href: '/posts/pi-coding-agent-ai-agent-harness-local-models' },
+      },
+      {
+        id: 'academia',
+        heading: 'סדנת AI לאקדמיה: שיטת עבודה לפקולטות, לדיקנים ולחוקרים',
+        diagram: 'loop',
+        bulletIcons: ['documents', 'organize', 'writing', 'choose-tool', 'repeatable'],
+        bullets: [
+          'סקירת ספרות, סיכום מאמרים ובדיקת מקורות בזהירות',
+          'סידור סביבת העבודה: ידע, מסמכים וחומרי הוראה',
+          'כתיבה ועריכה של טקסטים אקדמיים עם בקרה אנושית',
+          'ניתוח מידע כבסיס לקבלת החלטות מנהליות',
+          'תהליך עבודה קבוע שממשיך איתכם גם אחרי הסדנה',
+        ],
+        paragraphs: [
+          'הסדנה מתאימה לפקולטות ומחלקות בפורמט קבוצתי, ולחוקרים ואנשי ניהול בליווי אישי. עובדים על החומרים האמיתיים של המשתתפים — מאמרים, סילבוסים, נתוני מחקר — כך שבסוף נשארת דרך עבודה, לא רק רשמים.',
+          'אני מגיע מהוראה: הדרכתי במכללת ג׳ון ברייס, ואונליין ליוויתי אנשים פרטיים וקבוצות בעבודה עם AI ובבניית תהליכי עבודה. לכן הדגש הוא לא על הדגמת כלים אלא על שינוי אופן העבודה — עם בדיקת מקורות ובקרה אנושית שעומדות בסטנדרט אקדמי.',
+        ],
       },
     ],
     finalHeading: 'במה הייתם רוצים להשתמש ב־AI?',
@@ -600,11 +617,11 @@ export const SERVICES_EN: ServicePage[] = [
     navLabel: 'AI training',
     title: 'Practical AI training and implementation for businesses and teams',
     metaDescription:
-      'AI training and implementation for business owners and teams with Isaac Feldman. Choosing tools, practicing on real tasks, and building a workflow with human review.',
+      'AI training and implementation for business owners and teams with Isaac Feldman. Choosing tools, practicing on real tasks, and building a workflow with human review. AI workshops for faculties and academic staff too.',
     h1: 'Learn to work with AI through your own work',
     intro: [
       "You don't need to know every new tool. You need to understand where AI can help, how to work with it, and how to check the result.",
-      'I guide business owners and teams through hands-on familiarity with AI tools, using tasks they already do day to day.',
+      'I guide business owners, teams and academic staff through hands-on familiarity with AI tools, using tasks they already do day to day.',
     ],
     primaryCta: "Let's talk about practical training",
     sections: [
@@ -629,6 +646,23 @@ export const SERVICES_EN: ServicePage[] = [
           'The guidance can be tailored to one person or a team. Content, format and scope are defined by need.',
         ],
         link: { label: 'What working with a coding agent and replaceable models looks like', href: '/posts/pi-coding-agent-ai-agent-harness-local-models' },
+      },
+      {
+        id: 'academia',
+        heading: 'AI workshops for academia: a system of work for faculties, administrators and researchers',
+        diagram: 'loop',
+        bulletIcons: ['documents', 'organize', 'writing', 'choose-tool', 'repeatable'],
+        bullets: [
+          'Literature reviews, article summaries and careful source verification',
+          'Organizing the workspace: knowledge, documents and teaching materials',
+          'Writing and editing academic texts with human control',
+          'Analyzing information as a basis for administrative decisions',
+          'A steady workflow that stays with you after the workshop',
+        ],
+        paragraphs: [
+          'The workshop fits faculties and departments in a group format, and researchers and administrators in one-on-one guidance. We work on the participants’ real materials — papers, syllabi, research data — so what remains is a way of working, not just impressions.',
+          'I come from teaching: I taught at John Bryce College, and online I have guided both individuals and groups in working with AI and building workflows. That is why the emphasis is not on demonstrating tools but on changing how daily work gets done — with source checking and human review that meet an academic standard.',
+        ],
       },
     ],
     finalHeading: 'What would you like to use AI for?',
