@@ -212,7 +212,7 @@ export const SERVICES_HE: ServicePage[] = [
     navLabel: 'שיחות עזרה טכנית',
     title: 'שיחת עזרה טכנית: AI, Vibe Coding, אתרים ואוטומציות',
     metaDescription:
-      'נתקעתם עם כלי AI, פרויקט Vibe Coding, אתר או אוטומציה? קובעים שיחה של שעה עם יצחק פלדמן, משתפים מסך ופותרים יחד בזמן אמת. ₪350 לשיחה, וחבילות של 3 ו־5 שיחות.',
+      'נתקעתם עם כלי AI, פרויקט Vibe Coding, אתר או אוטומציה? קובעים שיחה של שעה עם יצחק פלדמן, משתפים מסך ופותרים יחד בזמן אמת. ₪150 לשיחה, וחבילות של 3 ו־5 שיחות.',
     h1: 'נתקעתם? פותרים את זה יחד, בשיחה אחת',
     intro: [
       'קובעים שעה, משתפים מסך ועובדים יחד על הבעיה עצמה: כלי AI שלא עושה מה שצריך, פרויקט Vibe Coding שנשבר, אתר שלא עולה או אוטומציה שלא רצה.',
@@ -221,7 +221,7 @@ export const SERVICES_HE: ServicePage[] = [
     primaryCta: 'לקביעת שיחה',
     primaryHref: '#book',
     secondaryCta: { label: 'למחירים', href: '#pricing' },
-    stickyCta: { text: 'נתקעתם? שיחת עזרה של שעה, מ־₪350', cta: 'לקביעת שיחה', href: '#book' },
+    stickyCta: { text: 'נתקעתם? שיחת עזרה של שעה, מ־₪150', cta: 'לקביעת שיחה', href: '#book' },
     sections: [
       {
         heading: 'נשמע מוכר?',
@@ -305,23 +305,23 @@ export const SERVICES_HE: ServicePage[] = [
         packages: [
           {
             name: 'שיחה אחת',
-            price: '₪350',
+            price: '₪150',
             fit: 'לבעיה אחת ממוקדת',
             points: ['שיחה של 60 דקות', 'עבודה ישירה על הכלים שלכם', 'לתקלה או לשאלה ספציפית'],
             cta: 'לקביעת שיחה',
           },
           {
             name: 'שלוש שיחות',
-            price: '₪950',
+            price: '₪400',
             fit: 'לפרויקט שמתקדם בשלבים',
-            points: ['שלוש שיחות של 60 דקות', 'מתקדמים בפרויקט גדול יותר לאורך כמה פגישות', 'חיסכון של ₪100 לעומת שיחות בודדות'],
+            points: ['שלוש שיחות של 60 דקות', 'מתקדמים בפרויקט גדול יותר לאורך כמה פגישות', 'חיסכון של ₪50 לעומת שיחות בודדות'],
             cta: 'לקביעת 3 שיחות',
           },
           {
             name: 'חמש שיחות',
-            price: '₪1,500',
+            price: '₪700',
             fit: 'להקמה מלאה או לליווי צמוד',
-            points: ['חמש שיחות של 60 דקות', 'הקמה של תהליך או כלי מההתחלה', 'חיסכון של ₪250 לעומת שיחות בודדות'],
+            points: ['חמש שיחות של 60 דקות', 'הקמה של תהליך או כלי מההתחלה', 'חיסכון של ₪50 לעומת שיחות בודדות'],
             cta: 'לקביעת 5 שיחות',
           },
         ],
@@ -512,7 +512,7 @@ export const SERVICES_EN: ServicePage[] = [
     navLabel: 'Tech help calls',
     title: 'Tech help calls: AI, vibe coding, websites and automations',
     metaDescription:
-      'Stuck with an AI tool, a vibe-coding project, a website or an automation? Book a one-hour call with Isaac Feldman, share your screen, and fix it together in real time. ₪350 per call, with 3- and 5-call bundles.',
+      'Stuck with an AI tool, a vibe-coding project, a website or an automation? Book a one-hour call with Isaac Feldman, share your screen, and fix it together in real time. ₪150 per call, with 3- and 5-call bundles.',
     h1: 'Stuck? Let’s fix it together, in one call',
     intro: [
       'Book an hour, share your screen, and we work on the actual problem together: an AI tool that won’t do what you need, a vibe-coding project that broke, a site that won’t deploy, or an automation that won’t run.',
@@ -521,7 +521,7 @@ export const SERVICES_EN: ServicePage[] = [
     primaryCta: 'Book a call',
     primaryHref: '#book',
     secondaryCta: { label: 'See pricing', href: '#pricing' },
-    stickyCta: { text: 'Stuck? A one-hour help call from ₪350', cta: 'Book a call', href: '#book' },
+    stickyCta: { text: 'Stuck? A one-hour help call from ₪150', cta: 'Book a call', href: '#book' },
     sections: [
       {
         heading: 'Sound familiar?',
@@ -605,23 +605,23 @@ export const SERVICES_EN: ServicePage[] = [
         packages: [
           {
             name: 'One call',
-            price: '₪350',
+            price: '₪150',
             fit: 'For one focused problem',
             points: ['One 60-minute call', 'Hands-on in your own tools', 'For a specific bug or question'],
             cta: 'Book a call',
           },
           {
             name: 'Three calls',
-            price: '₪950',
+            price: '₪400',
             fit: 'For a project that moves in stages',
-            points: ['Three 60-minute calls', 'Tackle a bigger project over several sessions', 'Save ₪100 vs. single calls'],
+            points: ['Three 60-minute calls', 'Tackle a bigger project over several sessions', 'Save ₪50 vs. single calls'],
             cta: 'Book 3 calls',
           },
           {
             name: 'Five calls',
-            price: '₪1,500',
+            price: '₪700',
             fit: 'For a full setup or close support',
-            points: ['Five 60-minute calls', 'Build a workflow or tool from scratch', 'Save ₪250 vs. single calls'],
+            points: ['Five 60-minute calls', 'Build a workflow or tool from scratch', 'Save ₪50 vs. single calls'],
             cta: 'Book 5 calls',
           },
         ],
