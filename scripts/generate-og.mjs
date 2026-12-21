@@ -366,6 +366,26 @@ const POST_CARDS = {
     spot: 'proposal',
     he: ['מה זה אפיון אתר?', 'ההחלטות, כשהן', 'עוד זולות.'],
   },
+  'how-to-spot-false-ai-promises': {
+    spot: 'cliff',
+    he: ['הבטחות AI:', 'איך מסננים', 'לפני שמשלמים.'],
+  },
+  'off-the-shelf-or-custom-software': {
+    spot: 'signpost',
+    he: ['כלי מדף', 'או פיתוח מותאם?', 'איך מחליטים.'],
+  },
+  'adding-ai-to-a-business-website': {
+    spot: 'talk',
+    he: ['AI באתר העסקי:', 'מה שווה,', 'ומה לבדוק לפני.'],
+  },
+  'what-to-automate-first': {
+    spot: 'elevator',
+    he: ['מה לאטמט קודם,', 'ומה עדיף', 'להשאיר ידני.'],
+  },
+  'website-payments-israel': {
+    spot: 'results',
+    he: ['סליקה באתר', 'לעסק ישראלי:', 'לפני שבוחרים ספק.'],
+  },
   'your-thoughts-are-the-best-ui': {
     spot: 'talk',
     he: ['המחשבות שלכם הן', 'הממשק הטוב ביותר', 'ל־AI.'],
