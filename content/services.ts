@@ -123,6 +123,71 @@ export const SERVICES_HE: ServicePage[] = [
     spot: 'launch',
   },
   {
+    slug: 'custom-development',
+    navLabel: 'פיתוח מותאם',
+    title: 'פיתוח SaaS ותוכנה בהתאמה אישית',
+    metaDescription:
+      'פיתוח SaaS ותוכנה בהתאמה אישית עם יצחק פלדמן: MVP לרעיון, כלי פנימי לצוות, פורטל ללקוחות או דשבורד. מתחילים בגרסה הקטנה שמוכיחה ערך ומתקדמים באיטרציות.',
+    h1: 'כשהכלי שצריך לא קיים, בונים אותו',
+    intro: [
+      'לפעמים התשובה לא נמצאת במדף: התהליך שלכם מיוחד, הרעיון חדש, או שהכלים הקיימים פשוט לא מתאימים למה שאתם צריכים.',
+      'אני מעצב ומפתח מוצרי תוכנה קטנים ומדויקים — MVP, כלי פנימי, פורטל ללקוחות או מערכת שמרכזת את העבודה. מתחילים בגרסה הקטנה שמוכיחה ערך, ומתקדמים לפי שימוש אמיתי.',
+    ],
+    primaryCta: 'בואו נדבר על מה לבנות',
+    sections: [
+      {
+        heading: 'מה אפשר לבנות יחד?',
+        bulletIcons: ['digital', 'organize', 'key', 'scheduling', 'tracking'],
+        bullets: [
+          'MVP או מוצר SaaS לבדיקת רעיון',
+          'כלי פנימי שמרכז את עבודת הצוות',
+          'פורטל או אזור אישי ללקוחות',
+          'מערכת הזמנות, תורים או ניהול שמותאמת לתהליך',
+          'דשבורד שמחבר נתונים ממקורות שונים',
+        ],
+        paragraphs: [
+          'העבודה יכולה לכלול אפיון, חוויית משתמש, עיצוב, פיתוח, השקה וליווי אחרי העלייה לאוויר. לפני שמתחילים, מגדירים בהצעה מה כלול ומה תקבלו.',
+        ],
+      },
+      {
+        heading: 'מתי פיתוח מותאם הוא התשובה — ומתי לא?',
+        cards: [
+          {
+            icon: 'choose-tool',
+            title: 'כשכלי מדף כמעט מתאים',
+            text: 'אם כלי קיים מכסה את רוב הצורך, נכון להתחיל ממנו או לחבר אותו באוטומציה. פיתוח מותאם משתלם כשהפער נמצא בלב התהליך, לא בשוליים.',
+          },
+          {
+            icon: 'repeatable',
+            title: 'כשהתהליך עצמו הוא הערך',
+            text: 'אם הדרך שאתם עובדים בה היא ההבדל — מתודולוגיה משלכם או שירות ייחודי — כלי שנבנה סביבה שומר עליה, במקום שכלי זר יכתיב לכם איך לעבוד.',
+          },
+          {
+            icon: 'next-step',
+            title: 'כשצריך לבדוק רעיון',
+            text: 'לפני השקעה גדולה בונים גרסה קטנה שאפשר להעמיד מול משתמשים אמיתיים. מה שלומדים ממנה שווה יותר מכל תוכנית על הנייר.',
+          },
+        ],
+        paragraphs: ['לא בטוחים? זו בדיוק השיחה שכדאי לעשות בהתחלה.'],
+        link: { label: 'מתי אוטומציה פשוטה מספיקה', href: '/services/automation' },
+      },
+      {
+        heading: 'איך מתקדמים?',
+        diagram: 'process',
+        paragraphs: [
+          'מבינים את הצורך או הרעיון, מגדירים את הגרסה הקטנה ביותר שמוכיחה ערך ובונים אותה באיטרציות קצרות, עם נקודות ברורות למשוב ולאישור.',
+          'העבודה עם סוכני קוד מקצרת משמעותית את זמני הפיתוח, אבל כל החלטה — מבנה, עיצוב ומה נכנס ומה לא — נעשית איתכם ובשבילכם. אחרי ההשקה מחליטים יחד מה מרחיבים ומה מוותרים עליו, לפי שימוש אמיתי.',
+        ],
+        link: { label: 'לצפייה בפרויקטים', href: '/projects' },
+      },
+    ],
+    finalHeading: 'יש רעיון או תהליך שצריך כלי משלו?',
+    finalParagraph: 'כתבו בקצרה מה הכלי או המוצר צריך לעשות ולמי. נבדוק יחד אם פיתוח מותאם הוא בכלל הצעד הנכון — ואם כן, מאיפה מתחילים.',
+    finalCta: 'בואו נדבר על מה לבנות',
+    relatedHeading: 'לפעמים התשובה פשוטה יותר',
+    spot: 'results',
+  },
+  {
     slug: 'automation',
     navLabel: 'אוטומציה לעסק',
     title: 'אוטומציה של תהליכים עסקיים וכלים מותאמים',
@@ -421,6 +486,71 @@ export const SERVICES_EN: ServicePage[] = [
     finalCta: "Let's talk about your website",
     relatedHeading: 'You can also simplify the work behind the website',
     spot: 'launch',
+  },
+  {
+    slug: 'custom-development',
+    navLabel: 'Custom development',
+    title: 'Custom SaaS and software development',
+    metaDescription:
+      'Custom SaaS and software development with Isaac Feldman: an MVP for your idea, an internal team tool, a client portal or a dashboard. We start with the smallest version that proves value and move in iterations.',
+    h1: 'When the tool you need doesn’t exist, we build it',
+    intro: [
+      'Sometimes the answer isn’t on the shelf: your process is unusual, the idea is new, or the existing tools simply don’t fit what you need.',
+      'I design and build small, precise software products — an MVP, an internal tool, a client portal, or a system that centralizes the work. We start with the smallest version that proves value, and move based on real usage.',
+    ],
+    primaryCta: 'Let’s talk about what to build',
+    sections: [
+      {
+        heading: 'What can we build together?',
+        bulletIcons: ['digital', 'organize', 'key', 'scheduling', 'tracking'],
+        bullets: [
+          'An MVP or SaaS product to test an idea',
+          'An internal tool that centralizes the team’s work',
+          'A client portal or customer area',
+          'A booking, scheduling or management system tailored to the process',
+          'A dashboard connecting data from different sources',
+        ],
+        paragraphs: [
+          'The work can include definition, user experience, design, development, launch and post-launch support. Before we start, the proposal defines what is included and what you will receive.',
+        ],
+      },
+      {
+        heading: 'When is custom development the answer — and when not?',
+        cards: [
+          {
+            icon: 'choose-tool',
+            title: 'When a shelf tool almost fits',
+            text: 'If an existing tool covers most of the need, the right move is to start there or connect it with automation. Custom development pays off when the gap sits at the heart of the process, not at the edges.',
+          },
+          {
+            icon: 'repeatable',
+            title: 'When the process itself is the value',
+            text: 'If the way you work is the difference — your own methodology or a unique service — a tool built around it protects that, instead of a foreign tool dictating how you work.',
+          },
+          {
+            icon: 'next-step',
+            title: 'When you need to test an idea',
+            text: 'Before a big investment, we build a small version you can put in front of real users. What you learn from it is worth more than any plan on paper.',
+          },
+        ],
+        paragraphs: ['Not sure? That is exactly the conversation worth having at the start.'],
+        link: { label: 'When simple automation is enough', href: '/services/automation' },
+      },
+      {
+        heading: 'How do we move forward?',
+        diagram: 'process',
+        paragraphs: [
+          'We understand the need or the idea, define the smallest version that proves value, and build it in short iterations with clear points for feedback and approval.',
+          'Working with coding agents shortens development time significantly, but every decision — structure, design, what goes in and what stays out — is made with you and for you. After launch we decide together what to expand and what to drop, based on real usage.',
+        ],
+        link: { label: 'See the projects', href: '/projects' },
+      },
+    ],
+    finalHeading: 'Have an idea or a process that needs its own tool?',
+    finalParagraph: 'Write a few words about what the tool or product needs to do, and for whom. We’ll check together whether custom development is the right step at all — and if so, where to start.',
+    finalCta: 'Let’s talk about what to build',
+    relatedHeading: 'Sometimes the answer is simpler',
+    spot: 'results',
   },
   {
     slug: 'automation',
