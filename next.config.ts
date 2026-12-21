@@ -3,8 +3,8 @@ import { EN_ONLY_POSTS } from './lib/locale';
 
 // Legacy URL map for the isaaac-ai → rebuild migration.
 // Old locales: he (root), en (/en), ru, fr, es. The rebuild keeps he + en;
-// ru/fr/es land on the Hebrew (x-default) equivalents.
-const SOURCE_LOCALES = ['', '/en', '/ru', '/fr', '/es'] as const;
+// ru/fr/es/he_il land on the Hebrew (x-default) equivalents.
+const SOURCE_LOCALES = ['', '/en', '/ru', '/fr', '/es', '/he_il'] as const;
 
 const targetPrefix = (source: string) => (source === '/en' ? '/en' : '');
 
@@ -68,12 +68,20 @@ const PAGE_MAP: [string, string][] = [
   ['/schedule', '/contact'],
   ['/locations', '/'],
   ['/locations/:path((?!netanya$).+)', '/'],
+  ['/feed', '/posts'],
+  ['/comments/feed', '/posts'],
+  ['/sample-page/feed', '/posts'],
+  ['/sample-page', '/'],
+  ['/tag/:path*', '/posts'],
+  ['/category/:path*', '/posts'],
+  ['/author/:path*', '/'],
   // Safety nets for any legacy subpath not enumerated above.
   ['/ai/:path*', '/'],
   ['/design/:path*', '/'],
 ];
 
-const pageRedirects = SOURCE_LOCALES.flatMap((loc) => {
+const pageRedirectLocales = ['/en', '/ru', '/fr', '/es', '/he_il', ''] as const;
+const pageRedirects = pageRedirectLocales.flatMap((loc) => {
   const t = targetPrefix(loc);
   return PAGE_MAP.map(([src, dst]) => ({
     source: `${loc}${src}`,
@@ -81,6 +89,11 @@ const pageRedirects = SOURCE_LOCALES.flatMap((loc) => {
     permanent: true,
   }));
 });
+
+const feedCatchAllRedirects = [
+  { source: '/en/posts/:path*/feed', destination: '/en/posts', permanent: true },
+  { source: '/posts/:path*/feed', destination: '/posts', permanent: true },
+];
 
 // /articles → /posts rename from the previous iteration (harmless: the old
 // site never used /articles, but keeps any links minted since the rename safe).
@@ -123,7 +136,7 @@ const miscRedirects = SOURCE_LOCALES.flatMap((loc) => {
 // Dead locale prefixes (he/ru/fr/es) on URLs that otherwise exist today:
 // strip the prefix and let the canonical URL answer. Must run LAST — the
 // specific legacy rules above win first.
-const DEAD_LOCALES = ['/he', '/ru', '/fr', '/es'];
+const DEAD_LOCALES = ['/he', '/ru', '/fr', '/es', '/he_il'];
 const localeStripRedirects = DEAD_LOCALES.flatMap((loc) => [
   { source: loc, destination: '/', permanent: true },
   // /es/resources/vibe-coding-visual-website-builders is a real Spanish
@@ -149,6 +162,8 @@ const LEGACY_SERVICE_MAP: [string, string][] = [
   ['/services/design', '/services/websites'],
   ['/services/ai-implementation', '/services/ai-training'],
   ['/services/ai-automation-agents', '/services/automation'],
+  ['/services/automations-integrations', '/services/automation'],
+  ['/services/ai-workshops-training', '/services/ai-training'],
   ['/services/ux-ui', '/services/websites'],
   ['/services/%D7%A4%D7%99%D7%AA%D7%95%D7%97-%D7%90%D7%AA%D7%A8%D7%99-%D7%90%D7%99%D7%A0%D7%98%D7%A8%D7%A0%D7%98', '/services/websites'],
   ['/services/%D7%90%D7%95%D7%98%D7%95%D7%9E%D7%A6%D7%99%D7%95%D7%AA-%D7%95%D7%90%D7%99%D7%A0%D7%98%D7%92%D7%A8%D7%A6%D7%99%D7%95%D7%AA', '/services/automation'],
@@ -201,7 +216,7 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    return [...postRedirects, ...serviceRedirects, ...pageRedirects, ...articlesRedirects, ...blogRedirects, ...projectRedirects, ...miscRedirects, ...localeStripRedirects];
+    return [...postRedirects, ...serviceRedirects, ...pageRedirects, ...feedCatchAllRedirects, ...articlesRedirects, ...blogRedirects, ...projectRedirects, ...miscRedirects, ...localeStripRedirects];
   },
   async rewrites() {
     const gone = SOURCE_LOCALES.flatMap((loc) =>
