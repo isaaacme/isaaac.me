@@ -110,26 +110,6 @@ To describe the process in a form you can work with, I have [a short tool that t
 
 ---
 
-## Frequently asked questions
-
-### Which automation tool is best?
-
-It depends on what you already use and who will maintain the automation. Zapier is friendly for beginners, Make is more flexible for complex flows, and n8n lets you run automations on your own server. But choosing the tool is the last decision, not the first.
-
-### How long does it take to build an automation?
-
-A simple process, like a form enquiry going into the CRM with a notification, can be ready in a day or two. A process that passes through many systems, with conditions and exceptions, takes longer. Most of the time goes on understanding the process and testing, not on building.
-
-### Does AI change what can be automated?
-
-Yes. Automation used to work only with structured information: form fields, numbers in a table. Today AI can read a free-form email, summarise it and classify it. That opens up processes that weren't possible before. But the rule hasn't changed: the more expensive the mistake, the more human review you need.
-
-### What do I do when an automation stops working?
-
-First find where the data stops: at the trigger, at one of the steps, or at the connection to a system. Most automation tools keep a history of every run, and that's usually where you see the error. If it's urgent and you're stuck, [one help call](/en/services/help-calls) is usually enough to find it.
-
----
-
 ## The bottom line
 
 Your first automation should be boring: a process that happens every day, with clear rules, where someone loses money when it goes wrong. Not the most impressive thing, but the most repetitive.

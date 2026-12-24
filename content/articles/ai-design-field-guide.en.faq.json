@@ -1,0 +1,30 @@
+{
+  "title": "Questions and answers",
+  "jsonLd": true,
+  "items": [
+    {
+      "q": "What is a Design MD?",
+      "a": "A short working document in Markdown that captures a project's design decisions: goal, audience, core message, desired feel, visual direction, forbidden defaults and success criteria. It serves as a standing reference for working with AI tools, instead of re-describing the design in every conversation."
+    },
+    {
+      "q": "How is a Design MD different from a design brief?",
+      "a": "A brief describes what to build. A Design MD also describes how it should feel and why, and includes negative constraints (what not to do) plus checkable success criteria. It is written as working instructions for an AI agent, not as background material."
+    },
+    {
+      "q": "What are 'forbidden defaults'?",
+      "a": "A list of patterns that AI tools tend to produce automatically: generic styles, colors, layouts or elements that repeat everywhere. Marking them as forbidden in the document prevents the generic look typical of AI output."
+    },
+    {
+      "q": "What kinds of projects does the framework fit?",
+      "a": "The framework has three layers: ideation, execution and implementation. It fits design work produced with AI tools — websites, interfaces and digital products — even when the person running it is not a professional designer."
+    },
+    {
+      "q": "How does the iteration process with AI work?",
+      "a": "Instead of asking for one perfect result, you break the work into parts, evaluate each output against the Design MD success criteria, and refine the next instructions. The document stays fixed; the prompts change based on what comes out."
+    },
+    {
+      "q": "Do you need a design background to use it?",
+      "a": "No. The ideation layer forces basic questions — who is it for, what should they understand, what should they feel — that anyone can answer about their own product. Design skill mainly matters when choosing the visual direction and judging results."
+    }
+  ]
+}

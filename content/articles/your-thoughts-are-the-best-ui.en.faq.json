@@ -1,0 +1,30 @@
+{
+  "title": "Questions and answers",
+  "jsonLd": true,
+  "items": [
+    {
+      "q": "Why does voice work better than typing with AI?",
+      "a": "Because while typing we edit the thought before it even leaves: choosing words, rephrasing, deleting. In speech the thought flows as it is, so the AI receives far richer, more accurate information about what you actually want."
+    },
+    {
+      "q": "So why not just use voice?",
+      "a": "Because voice is good at capturing thought but bad at giving it shape. Raw recording is a stream, not a structure. The better path is giving the thought structure after speaking: turning the stream into a diagram, table or document you can edit."
+    },
+    {
+      "q": "What is Greenhouse?",
+      "a": "A tool that started from this idea: instead of summarizing a recorded thought into text, it maps it into a visual structure — nouns and verbs, processes and connections — that you can see, correct and turn into working instructions."
+    },
+    {
+      "q": "What does it mean that processes break down into nouns and verbs?",
+      "a": "That almost any process can be phrased as a list of things (nouns) and what happens to them (verbs): an inquiry is received, sorted, sent for follow-up. When you show the process that way, even AI agents look less mysterious — they simply perform verbs on nouns."
+    },
+    {
+      "q": "Does this mean the prompt box is dead?",
+      "a": "No. A text box is still a useful interface for editing and precision. The claim is that the best interface is the thought itself once it has shape: voice for capture, structure for editing, and text for precision."
+    },
+    {
+      "q": "What does this imply for debugging AI?",
+      "a": "That when you can see the process visually — what the agent understood, which steps it planned, where it drifted — you can debug its behavior the way you debug a process, rather than guessing at a black box."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "title": "Questions and answers",
+  "jsonLd": true,
+  "items": [
+    {
+      "q": "How do you choose a website vendor in 2026?",
+      "a": "Not by the technology they offer but by their process: a good vendor starts with Discovery — understanding the business, audience and goals before proposing a stack. A website is a business capability, not a technology list."
+    },
+    {
+      "q": "What should a vendor clarify before proposing a solution?",
+      "a": "What the business needs to achieve, who the visitors are and what they need, what content exists and what is missing, how success will be measured, the constraints, and the cost of change over time. If the proposal arrives before these questions, that is a red flag."
+    },
+    {
+      "q": "What is Campaign Velocity?",
+      "a": "How fast the business can ship a page, campaign or content change. It is a business metric, not a development one: a site that looks good but takes a week per small change costs the business in pace, not just money."
+    },
+    {
+      "q": "Why is SEO a workflow and not a checkbox?",
+      "a": "Because SEO starts before content is written: URL structure, redirects, structured data and speed decide whether content appears at all. A checked 'SEO ready' box in a proposal says nothing about the working process behind it."
+    },
+    {
+      "q": "What is Cost of Change and why is it the expensive question?",
+      "a": "What it costs to change the site a year and three years on: editing a page, adding a language, switching vendors or migrating. Comparing proposals on build price alone misses the real cost over the site's life."
+    },
+    {
+      "q": "When is Headless the right choice?",
+      "a": "When you need to separate content from presentation: a fast site with a separate CMS, content feeding multiple channels, or a need for full front-end control. But Headless must not become another vendor dependency — the client should get access and standards, not a black box."
+    },
+    {
+      "q": "Who should hold the technological responsibility?",
+      "a": "The vendor. The client should not need to understand the stack to make decisions, but should own the URLs, content and access. The vendor is responsible for technical choices serving the business, not the other way around."
+    }
+  ]
+}

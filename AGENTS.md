@@ -70,6 +70,12 @@ Service account `site-audit@isaaacme.iam.gserviceaccount.com` has read access to
 
 Cloudflare: the `cf` CLI (`~/.local/bin/cf`) is logged in via OAuth and can read zone analytics for `isaaac.me` (zone `272be0e9b5e2f34b976079145d108560`). To see exactly what a crawler requested and got (path, edge/origin status, security action), query the GraphQL API's `httpRequestsAdaptiveGroups` / `firewallEventsAdaptive` with that token. Wrangler (`npx wrangler`) has a separate OAuth login for Workers tasks. Bot Fight Mode blocks `Python-urllib`; use `curl` or a browser UA for production checks.
 
+## Article FAQ & media mirrors
+
+- Per-article FAQ entries live in sidecar files `content/articles/{slug}.{locale}.faq.json` — `{ "title"?, "jsonLd"?, "items": [{ "q", "a" }] }`. `content/articles.ts` validates them and `site/article-faq.tsx` renders the WAI-APG accordion after the body (SSR'd Q&A, FAQPage JSON-LD unless `"jsonLd": false`). Empty or missing `items` renders nothing; stubs exist for every article — fill `items` to activate.
+- Podcast/video mirrors are mapped in `content/article-podcasts.json` (slug → episode `spotifyId`, `seconds`, `beforeHeading` mid-article anchor, `youtubeId` when a video exists). Hebrew-only by design. Covers: `public/podcast/S01E{NN}.webp` (112px).
+- In-article visual breaks use HTML-comment markers in the `.md` body — `<!--spot:name-->` for hand-drawn spots, `<!--logos:a,b,c-->` for icon badge grids (manifest in `site/article-logos.ts`), rendered by `site/article-html.tsx`.
+
 ## OG share cards
 
 - Cards live in `public/og/` and are generated, never hand-edited: `npm run og` regenerates the whole set (needs Chrome installed; renders exact 1200×630 PNGs into `public/og`).

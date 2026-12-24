@@ -1,0 +1,46 @@
+{
+  "title": "Frequently asked questions",
+  "jsonLd": true,
+  "items": [
+    {
+      "q": "What is Pi Coding Agent?",
+      "a": "Pi is a minimal agent harness that works from the terminal. It gives an AI model access to tools like reading, writing and editing files and running commands, and lets you swap the model powering the agent."
+    },
+    {
+      "q": "What is an AI agent harness?",
+      "a": "An AI agent harness is the software layer connecting an AI model to tools, context, files, APIs and an execution environment. The model supplies reasoning and content generation; the harness gives it a way to act."
+    },
+    {
+      "q": "Is Pi an AI model?",
+      "a": "No. Pi is the environment that runs the model and gives it tools. The model itself can be swapped."
+    },
+    {
+      "q": "Can you use Pi for free?",
+      "a": "Yes, if you connect it to a model or provider that offers free usage. In this chapter we use pi-free to get started without paying for a model."
+    },
+    {
+      "q": "Can Pi work with a local model?",
+      "a": "Yes. Pi supports custom models and OpenAI-compatible endpoints, so you can connect local models and tools like Ollama, LM Studio or vLLM."
+    },
+    {
+      "q": "What's the difference between Pi and ChatGPT, Claude or Codex?",
+      "a": "ChatGPT, Claude and Codex are complete products connecting models, an interface and tools inside a specific vendor's ecosystem. Pi emphasizes a small, flexible harness where the model is a replaceable component."
+    },
+    {
+      "q": "Why use a local model instead of Claude or GPT?",
+      "a": "A local model can offer more privacy, control and work without an API cost per request. The tradeoff is hardware and performance limits, so you need to check which local LLM fits the computer and the task."
+    },
+    {
+      "q": "Why use OpenRouter with Pi?",
+      "a": "OpenRouter lets you reach many models through a single API. That suits a setup where you want to pick a model by price, speed or reasoning level without building a new integration per provider."
+    },
+    {
+      "q": "Is Pi only for programming?",
+      "a": "Not necessarily. Pi was built around coding workflows, but an agent that can read and write files, run commands and work by context can also perform text tasks, information organization and simple automations."
+    },
+    {
+      "q": "What are we testing in the next chapter?",
+      "a": "We'll test the local hardware, find an AI model that can run on it usefully, and run the same complex task again to compare it against the free model."
+    }
+  ]
+}

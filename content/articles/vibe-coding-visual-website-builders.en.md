@@ -182,30 +182,6 @@ That's why the future isn't a choice between code and a visual editor. It's a sm
 
 If this distinction sounds basic, that's a good sign. It's also the difference between using AI to produce more screens, and building a workflow you can repeat. For a broader look at the role of design when AI enters the process, continue to the [field guide to designing with AI](/en/posts/ai-design-field-guide). For those building agents as part of the process, the [agent harness guide](/en/posts/pi-coding-agent-ai-agent-harness-local-models) explains how connecting a model to tools and files changes the work in practice.
 
-## Before moving to a new tool
-
-### What is vibe coding?
-
-It's a way of working where you phrase intent in natural language, and a coding agent writes or changes the code. It's excellent for broad tasks, but less comfortable for small, precise visual tuning.
-
-### Why do you need a visual editor if AI can already build a website?
-
-A sentence is a great interface for defining direction, structure or a new capability. It's a clumsier interface for a 12-pixel spacing, a typography hierarchy or a compositional decision you can see immediately on the canvas.
-
-### Are all five tools no-code tools?
-
-Not in the same sense. Some export code, some work on an existing folder and some manage their own visual project. The important question is where the project's truth is kept, and how it moves between the human, the agent and the production deploy.
-
-### Which tool especially suits an existing Astro project?
-
-Stacki is explicitly meant for local Astro projects: it runs the project's dev server, edits the files themselves and leaves code it can't model in a code editor with a live preview.
-
-### Can you leave these tools in the future?
-
-It depends on the tool and the project type. Stacki works directly in Astro files; Instatic publishes plain HTML to a server you control; TeleportHQ allows code export; and Webstudio provides export and self-hosting. For Nordcraft, check the hosting and project path before committing, because the work happens in its visual development environment.
-
-If you do not want to own this whole process yourself, you can also build or upgrade a business website through the [website-building service that starts from business needs](/en/services/websites).
-
 ## Go deeper, verify, then choose
 
 ### Official sources

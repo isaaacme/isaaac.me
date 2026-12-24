@@ -90,32 +90,6 @@ Speed tools, crawlers and Search Console look at different things.
 
 We can [schedule a conversation](/en/contact) and map the pages, redirects, indexing and measurement together, then translate it into a fix list ordered by impact, not by noise.
 
-## Before you open the next report
-
-### What is technical SEO?
-
-Technical SEO is the part that lets search engines crawl, understand and choose the right pages on your site. It includes indexing, URLs, redirects, canonical, sitemap, robots, internal links and mobile usability, among others.
-
-### Do you need to fix every 404 status in Search Console?
-
-No. A deleted page with no suitable replacement can remain a 404. What matters is investigating where the address came from, fixing broken links, and redirecting old addresses only when a genuinely relevant page exists.
-
-### What's the difference between a redirect and a canonical?
-
-A redirect moves visitors and search engines to a different address. A canonical is a signal that indicates which address is preferred when several addresses show similar or identical content. In many cases they work together, but they don't replace each other.
-
-### Does a sitemap guarantee a page will appear in Google?
-
-No. A sitemap helps Google discover addresses and marks which ones you want shown in results, but the choice to crawl and index stays with Google. That's why the page itself also needs to be accessible, clear and useful.
-
-### When do you add more content?
-
-After the existing pages are crawlable, well linked, answer a real search intent, and no technical fault is hiding them. New content works better when that foundation is solid.
-
-### How often should you check technical SEO?
-
-Most small businesses can do a short check once a month, and a deep check after a launch, a structural change, a platform migration or an unexplained drop in traffic. In Search Console it's worth tracking new faults and trends weekly.
-
 ## Straight from Google
 
 - [How to build and submit a sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)

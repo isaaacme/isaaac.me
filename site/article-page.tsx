@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { getArticle, getArticlePodcast } from '@/content/articles';
+import { getArticle, getArticlePodcast, getArticleVideo } from '@/content/articles';
 import type { Copy } from '@/content/copy';
 import { localePath, type Locale } from '@/lib/locale';
 import { ArticleCta } from '@/site/article-cta';
@@ -7,6 +7,7 @@ import { ArticleFaq } from '@/site/article-faq';
 import { ArticleHtml } from '@/site/article-html';
 import { ArticlePodcast } from '@/site/article-podcast';
 import { ArticleSubscribe } from '@/site/article-subscribe';
+import { ArticleVideo } from '@/site/article-video';
 
 export function ArticlePage({
   locale,
@@ -20,6 +21,7 @@ export function ArticlePage({
   const article = getArticle(slug, locale);
   if (!article) return null;
   const episode = locale === 'he' ? getArticlePodcast(slug) : undefined;
+  const video = locale === 'he' ? getArticleVideo(slug) : undefined;
 
   return (
     <>
@@ -36,17 +38,18 @@ export function ArticlePage({
       </section>
 
       <section className="site-screen site-screen--white prose-section">
-        {episode && article.parts ? (
-          <article className="prose">
-            <ArticleHtml html={article.parts.before} />
-            <ArticlePodcast key={slug} episode={episode} />
-            <ArticleHtml html={article.parts.after} />
-          </article>
-        ) : (
-          <article className="prose">
+        <article className="prose">
+          {video && <ArticleVideo video={video} />}
+          {episode && article.parts ? (
+            <>
+              <ArticleHtml html={article.parts.before} />
+              <ArticlePodcast key={slug} episode={episode} />
+              <ArticleHtml html={article.parts.after} />
+            </>
+          ) : (
             <ArticleHtml html={article.html} />
-          </article>
-        )}
+          )}
+        </article>
         <ArticleFaq locale={locale} slug={slug} faq={article.faq} />
       </section>
 

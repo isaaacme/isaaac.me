@@ -1,0 +1,30 @@
+{
+  "title": "Questions and answers",
+  "jsonLd": true,
+  "items": [
+    {
+      "q": "What is AGENTS.md?",
+      "a": "A Markdown file at the repository root holding the project's shared context: how to run it, which decisions were made, which files are off-limits and what the agreed working habits are. Any coding agent that reads it starts from the same knowledge base."
+    },
+    {
+      "q": "Why centralize context in one file?",
+      "a": "Because every AI agent starts a conversation with no memory. Without a shared source of truth, every session re-explains the project and every agent works with different context. One file makes the context part of the project itself, not something in the prompter's head."
+    },
+    {
+      "q": "What is the difference between AGENTS.md and CLAUDE.md?",
+      "a": "AGENTS.md is the shared source of truth, written for any agent. CLAUDE.md is Claude Code's specific entry point, pointing it at the same source of truth. That way the context is not copied separately for each tool."
+    },
+    {
+      "q": "What do docs/LOG.md and docs/DECISIONS.md do?",
+      "a": "LOG.md is a work journal explaining what was done and why, attached to commit messages. DECISIONS.md records architectural decisions so they are not reopened in every conversation. Together they keep knowledge with the project instead of in chats."
+    },
+    {
+      "q": "Who is it for — teams or solo developers?",
+      "a": "The structure was built for two or three people working with agents on the same repo, but it is useful for a single person too: it removes the repeated explanation in every new session and preserves decision history."
+    },
+    {
+      "q": "What can the file not do?",
+      "a": "It does not run the project, fix broken code or replace understanding of what is actually happening. It provides context and habits; work quality still depends on human review and direction."
+    }
+  ]
+}

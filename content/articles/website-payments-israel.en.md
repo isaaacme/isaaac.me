@@ -100,26 +100,6 @@ For the exact details and what applies to your business, your accountant is the 
 
 ---
 
-## Frequently asked questions
-
-### Can I accept payments on my site without a limited company?
-
-Yes. Both exempt and licensed dealers can open payment processing with Israeli providers. Terms and plans vary by business type, so ask the provider directly.
-
-### Which is better, a ready-made plugin or a custom-built connection?
-
-If the site is built on a common platform, like WordPress with WooCommerce or Shopify, the payment provider's official, maintained plugin is usually the right choice. On a custom-built site, the connection is built against the provider's API, and most providers document it. Either way, check that the plugin or API is kept up to date.
-
-### What's a chargeback, and how do I avoid one?
-
-A chargeback is when a cardholder goes to their card company and claims they didn't make the transaction or didn't get what they paid for. You can't prevent them entirely, but you can reduce them: a clear description of what's sold, a recognisable business name on the card statement, an immediate order confirmation, and records of delivery or service.
-
-### Do I need full payment processing to sell services, or is a payment link enough?
-
-For a service business that collects a few payments a month, a payment link sent to the customer can be entirely enough, and most payment providers offer one. Full processing on the site is worth it when the customer needs to pay on their own, without a conversation: ordering a product, buying a ticket, booking a paid appointment.
-
----
-
 ## The bottom line
 
 For most businesses in Israel, the question isn't "how do we get Stripe", but which local provider suits your volume, platform and type of customer. Compare written quotes, use the provider's secure payment page, and connect payments to invoicing from the start.

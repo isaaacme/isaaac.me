@@ -120,26 +120,6 @@ That way, even if the tool doesn't live up to the promise, you've lost a month o
 
 ---
 
-## Frequently asked questions
-
-### How do I know whether an AI tool really saves time?
-
-Measure before and after, on the same task. How long it takes today to answer an enquiry, summarise a meeting or prepare a document, and how long it takes with the tool, including the time spent checking and fixing its output. If you don't count the checking time, the saving always looks bigger than it is.
-
-### Is a cheap or free AI tool necessarily worse?
-
-No. Sometimes a cheap or free model is entirely enough for the task. The question isn't what the tool costs, but whether it does your specific task at the level you need.
-
-### What's the difference between an "AI agent" and a chatbot?
-
-In marketing, sometimes nothing. Technically, an agent is a system that can take actions, like sending an email, updating a system or placing an order, not just answer. The more a tool can act, the more important it is to define what it may do without approval.
-
-### What if we've already signed and we're not happy?
-
-Start with the questions above, even if late: what the tool actually does, what it costs, and how to get your data out. Sometimes it's enough to narrow it down to the one task it's genuinely good at.
-
----
-
 ## The bottom line
 
 A false AI promise usually sounds like a solution to everything. A real tool sounds like a solution to one thing, with limitations the vendor can spell out.

@@ -1,0 +1,30 @@
+{
+  "title": "Questions and answers",
+  "jsonLd": true,
+  "items": [
+    {
+      "q": "Why start from open-source repos instead of scratch?",
+      "a": "Because the common problems are already solved: auth, payments, CRM, file uploads and more. A real, working starting point saves weeks of trial and error with the AI, and gives you a base that has already passed other developers' review."
+    },
+    {
+      "q": "Which scenarios does the list cover?",
+      "a": "Ten common ones: an app with users and auth, charging money and subscriptions, managing data and customers, AI chat and agents, file uploads, bookings and scheduling, a marketplace, a site the client updates themselves, a mobile app, and deploying a demo to production."
+    },
+    {
+      "q": "Is open-source code suitable for real production?",
+      "a": "It depends on the project and the library, not the license. Check recent repo activity, the open-issue count, how bugs are handled, and which companies actually use it. A popular project with a live community is safer than a perfect repo that was abandoned."
+    },
+    {
+      "q": "What should you check before copying code from a repo?",
+      "a": "The license (is commercial use allowed), active maintenance, fit for your actual needs, the dependencies it drags in, and how easy it is to pull out if it does not fit. A starting point is a base to build on, not a finished product."
+    },
+    {
+      "q": "What is the difference between a starting point and a ready-made template?",
+      "a": "A starting point is a minimal, correct base meant to be changed — structure, connections and working patterns. A ready-made template comes with design and product decisions you would have to undo if they do not fit. For vibe coding, a flexible starting point fits better."
+    },
+    {
+      "q": "How do you choose between several repos for the same scenario?",
+      "a": "Start from fit to your specific scenario, not star count: an example that works on your exact need is worth more than a big repo that solves different needs. Then check maintenance, license and how much adaptation it requires."
+    }
+  ]
+}

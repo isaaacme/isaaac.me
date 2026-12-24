@@ -200,36 +200,6 @@ The price of the work also includes time, attention and frustration, not just mo
 
 That is also why I ask not only how many tokens were spent, but [how much it costs to get the work done right](/en/posts/how-much-does-a-token-cost).
 
-## Frequently asked questions
-
-### Can you run AI on a Mac with 16GB of memory?
-
-Yes. In my experiment I managed to run Qwen models on the machine. The difficulty was getting them to finish building the page in a way I could rely on, not just answer in a chat.
-
-### Why didn't Pi find the model after I downloaded it?
-
-The download and connecting to Pi were two separate steps. The model was already on the computer, but Pi still had to be configured to use it.
-
-### Why did I get strange messages instead of the assistant doing the request?
-
-In some of the attempts, text that looked like instructions for the software appeared in the chat, instead of an action being performed. For me the result was simple: I got more text, but the work didn't move forward.
-
-### Does giving the conversation more room prevent replies from being cut?
-
-Not necessarily. There's a difference between how much of the conversation the assistant can see and the length of a single reply. I increased the conversation room but still got replies that were cut.
-
-### Did switching to a free model on the internet solve all the problems?
-
-No. Through OpenRouter I managed to finish a demo page, but the conversations were long and cumbersome. Even small design changes required a lot of explanation and fixing.
-
-### Has caveman already improved the work with Pi?
-
-There's no comparison in the log or the final summary that lets me know. The extension appears as active, but the fact that I finished the page in the end doesn't prove it was what improved the work.
-
-### What was completed at the end of the experiment?
-
-A demo page for Komoreli was completed, with content, design, a hero image and a menu, and a version of it was published on the internet. It is not an active business: the signup form is a demo and doesn't save email addresses or create subscribers.
-
 ## Links and resources
 
 - [Published version of the demo page](https://isaaacme.github.io/pi-komoreli-demo/)

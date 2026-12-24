@@ -236,48 +236,6 @@ we'll check the hardware, find the strongest local model that runs usefully, and
 
 - Later we'll add cloud models, OpenRouter and automatic model routing.
 
-## Frequently asked questions
-
-### What is Pi Coding Agent?
-
-Pi is a minimal agent harness that works from the terminal. It gives an AI model access to tools like reading, writing and editing files and running commands, and lets you swap the model powering the agent.
-
-### What is an AI agent harness?
-
-An AI agent harness is the software layer connecting an AI model to tools, context, files, APIs and an execution environment. The model supplies reasoning and content generation; the harness gives it a way to act.
-
-### Is Pi an AI model?
-
-No. Pi is the environment that runs the model and gives it tools. The model itself can be swapped.
-
-### Can you use Pi for free?
-
-Yes, if you connect it to a model or provider that offers free usage. In this chapter we use pi-free to get started without paying for a model.
-
-### Can Pi work with a local model?
-
-Yes. Pi supports custom models and OpenAI-compatible endpoints, so you can connect local models and tools like Ollama, LM Studio or vLLM.
-
-### What's the difference between Pi and ChatGPT, Claude or Codex?
-
-ChatGPT, Claude and Codex are complete products connecting models, an interface and tools inside a specific vendor's ecosystem. Pi emphasizes a small, flexible harness where the model is a replaceable component.
-
-### Why use a local model instead of Claude or GPT?
-
-A local model can offer more privacy, control and work without an API cost per request. The tradeoff is hardware and performance limits, so you need to check which local LLM fits the computer and the task.
-
-### Why use OpenRouter with Pi?
-
-OpenRouter lets you reach many models through a single API. That suits a setup where you want to pick a model by price, speed or reasoning level without building a new integration per provider.
-
-### Is Pi only for programming?
-
-Not necessarily. Pi was built around coding workflows, but an agent that can read and write files, run commands and work by context can also perform text tasks, information organization and simple automations.
-
-### What are we testing in the next chapter?
-
-We'll test the local hardware, find an AI model that can run on it usefully, and run the same complex task again to compare it against the free model.
-
 ## Links and resources
 
 - [Pi: official site](https://pi.dev/)

@@ -129,26 +129,6 @@ Before you approach a vendor, answer these. They'll shorten the conversation and
 
 ---
 
-## Frequently asked questions
-
-### How much does custom software development cost?
-
-It depends entirely on scope. A small internal tool that does one thing is very different from a product with users, permissions and payments. The only way to get a real number is to define first exactly what's being built. Any price given before that is a guess.
-
-### Is custom SaaS development right for a small business?
-
-Sometimes, yes. A small business with a unique process can benefit from a small tool built exactly for it, especially when it replaces several subscriptions. What doesn't suit a small business is a project that's too big at the start. Start small.
-
-### What happens to a custom tool if the vendor disappears?
-
-That's a question you have to settle up front. The code, hosting and data should be yours, in your accounts, with documentation that lets another developer carry on. If it isn't in the agreement, it isn't guaranteed.
-
-### Can we start with an off-the-shelf tool and move to custom later?
-
-Yes, and that's often the right path. An off-the-shelf tool teaches you what you really need, and what's unnecessary. By the time you get to development, the specification is much more precise. Just make sure from the start that you can export your data.
-
----
-
 ## The bottom line
 
 Most businesses don't need custom development. They need a good off-the-shelf tool, or a good connection between the tools they already have.

@@ -10,7 +10,8 @@
       "spotifyId": "48sWzx5BwhQIKT6cxKBeEC",
       "status": "published",
       "seconds": 958,
-      "beforeHeading": "הוספתי תמונות דרך הצ׳אט. אחר כך התחיל סבב התיקונים"
+      "beforeHeading": "הוספתי תמונות דרך הצ׳אט. אחר כך התחיל סבב התיקונים",
+      "youtubeId": "AWed_e-HBqE"
     },
     {
       "slug": "pi-coding-agent-ai-agent-harness-local-models",
@@ -19,7 +20,8 @@
       "spotifyId": "5cCHOonG8jEPXISFWkl7Yl",
       "status": "published",
       "seconds": 585,
-      "beforeHeading": "מתקינים את Pi ומחברים מודל חינמי"
+      "beforeHeading": "מתקינים את Pi ומחברים מודל חינמי",
+      "youtubeId": "f3nbcpmJUlk"
     },
     {
       "slug": "your-thoughts-are-the-best-ui",
@@ -28,7 +30,8 @@
       "spotifyId": "2mHVr02UU5QRiO16pGAt5K",
       "status": "published",
       "seconds": 900,
-      "beforeHeading": "חממה (Greenhouse) התחילה משאלה אחרת לגמרי"
+      "beforeHeading": "חממה (Greenhouse) התחילה משאלה אחרת לגמרי",
+      "youtubeId": "oQL56_ryW-M"
     },
     {
       "slug": "vibe-coding-visual-website-builders",
@@ -37,7 +40,8 @@
       "spotifyId": "7qZDcUUejfE2VoZJ4Qd8VZ",
       "status": "published",
       "seconds": 651,
-      "beforeHeading": "04 — Webstudio"
+      "beforeHeading": "04 — Webstudio",
+      "youtubeId": "P1VOgF36Q80"
     },
     {
       "slug": "vibe-coding-open-source-resource-guide",
@@ -46,7 +50,8 @@
       "spotifyId": "2lyRdF11sNzr2WgoFODEGG",
       "status": "published",
       "seconds": 1810,
-      "beforeHeading": "6. צריך הזמנות, תורים או לוח זמנים"
+      "beforeHeading": "6. צריך הזמנות, תורים או לוח זמנים",
+      "youtubeId": "WggMicvojF8"
     },
     {
       "slug": "technical-seo-guide",
@@ -55,7 +60,8 @@
       "spotifyId": "1p6A4A0GtxEFVO4cbrlSfj",
       "status": "published",
       "seconds": 660,
-      "beforeHeading": "ומה לא עוזר"
+      "beforeHeading": "ומה לא עוזר",
+      "youtubeId": "MDUfX7eGMwA"
     },
     {
       "slug": "technical-seo-checklist",
@@ -64,7 +70,8 @@
       "spotifyId": "7KFkALH6YesqbnuxmGTiEJ",
       "status": "published",
       "seconds": 653,
-      "beforeHeading": "צ׳קליסט של שמונה דקות"
+      "beforeHeading": "צ׳קליסט של שמונה דקות",
+      "youtubeId": "gW0ujSL074U"
     },
     {
       "slug": "how-to-choose-a-website-vendor-2026",
@@ -73,7 +80,8 @@
       "spotifyId": "5tkhY8l0gcrf8qVWUba7yS",
       "status": "published",
       "seconds": 717,
-      "beforeHeading": "Headless לא צריך להפוך לעוד דרך לייצר תלות"
+      "beforeHeading": "Headless לא צריך להפוך לעוד דרך לייצר תלות",
+      "youtubeId": "edhLoR5QovQ"
     },
     {
       "slug": "how-much-does-a-token-cost",
@@ -82,7 +90,8 @@
       "spotifyId": "3kX82LgXZtP8EADBmPyaEj",
       "status": "published",
       "seconds": 1108,
-      "beforeHeading": "אל תבצעו אופטימיזציה לטוקנים. בצעו אופטימיזציה למשמעות"
+      "beforeHeading": "אל תבצעו אופטימיזציה לטוקנים. בצעו אופטימיזציה למשמעות",
+      "youtubeId": "ITOqnC5VTa4"
     },
     {
       "slug": "free-ai-model-slow-great-result",
@@ -115,10 +124,11 @@
       "slug": "ai-design-field-guide",
       "episode": 13,
       "title": "איך יוצאים מברירות המחדל של עיצוב עם AI?",
-      "spotifyId": null,
-      "status": "pending",
-      "seconds": null,
-      "beforeHeading": "עיקרון 4: איטרציה בחלקים"
+      "spotifyId": "5v4U0hbITO0KzPpYtRavce",
+      "status": "published",
+      "seconds": 901,
+      "beforeHeading": "עיקרון 4: איטרציה בחלקים",
+      "youtubeId": "nxT2vEGu6E8"
     },
     {
       "slug": "10-things-every-vibe-coder-should-know",
@@ -127,7 +137,17 @@
       "spotifyId": "3CeZuEmrArLQ1kDr2Wd8mZ",
       "status": "published",
       "seconds": 1182,
-      "beforeHeading": "Console"
+      "beforeHeading": "Console",
+      "youtubeId": "N6FPytZBkOk"
+    },
+    {
+      "slug": "escaping-wordpress",
+      "episode": 15,
+      "title": "להשתחרר מוורדפרס: מי ינהל את האתר ביום שאחרי?",
+      "spotifyId": "6AbZr2Hm8leqND7yFuMgMb",
+      "status": "published",
+      "seconds": 1690,
+      "beforeHeading": "חלק שני: איך בונים את החלופה?"
     }
   ]
 }

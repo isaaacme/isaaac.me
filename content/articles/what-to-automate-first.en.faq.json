@@ -1,0 +1,22 @@
+{
+  "title": "Frequently asked questions",
+  "jsonLd": true,
+  "items": [
+    {
+      "q": "Which automation tool is best?",
+      "a": "It depends on what you already use and who will maintain the automation. Zapier is friendly for beginners, Make is more flexible for complex flows, and n8n lets you run automations on your own server. But choosing the tool is the last decision, not the first."
+    },
+    {
+      "q": "How long does it take to build an automation?",
+      "a": "A simple process, like a form enquiry going into the CRM with a notification, can be ready in a day or two. A process that passes through many systems, with conditions and exceptions, takes longer. Most of the time goes on understanding the process and testing, not on building."
+    },
+    {
+      "q": "Does AI change what can be automated?",
+      "a": "Yes. Automation used to work only with structured information: form fields, numbers in a table. Today AI can read a free-form email, summarise it and classify it. That opens up processes that weren't possible before. But the rule hasn't changed: the more expensive the mistake, the more human review you need."
+    },
+    {
+      "q": "What do I do when an automation stops working?",
+      "a": "First find where the data stops: at the trigger, at one of the steps, or at the connection to a system. Most automation tools keep a history of every run, and that's usually where you see the error. If it's urgent and you're stuck, one help call is usually enough to find it. ---"
+    }
+  ]
+}

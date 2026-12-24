@@ -202,34 +202,6 @@ The answers don't need to be perfect. "I don't know" is a legitimate answer, and
 
 ---
 
-## Frequently asked questions about website specifications
-
-### Can you build a site without a spec?
-
-For a one-page site, sometimes. Once there's a form that needs to arrive somewhere specific, an existing site to migrate, or more than one person making decisions, it's worth writing at least an outline like the one above.
-
-### What's the difference between a spec and a quote?
-
-A quote says how much. A spec says for what. A quote without a spec is really an estimate of a guess, which is why quotes from different vendors for the same "site" can differ so wildly.
-
-### Is the spec included in the price of the site?
-
-With most vendors, for small sites, yes, as part of the first phase. For larger systems it's sometimes a separate paid phase. Ask up front, and ask to see exactly what you'll receive at the end of it.
-
-### How is a spec for a website different from one for an app or a system?
-
-The principle is the same; the scope is different. An app or system has far more flows, users and permissions, so UX specification takes a much bigger share. If you're building a [custom tool or product](/en/services/custom-development), the spec is almost always the most important phase of the project.
-
-### What's the difference between a website spec and a UX spec?
-
-A website spec is about *what*: which pages, capabilities, integrations and scope. A UX spec is about *how*: how each screen is laid out and how the visitor moves from step to step, usually with simple black-and-white sketches (wireframes). On a small site both can live in the same document. In a product with many screens, UX specification is a phase of its own.
-
-### Can the spec change in the middle of the project?
-
-Yes, and it almost always does. A spec isn't a frozen contract. It's a shared reference point that lets you know what each change costs and decide on it with your eyes open.
-
----
-
 ## The bottom line
 
 A website spec isn't bureaucracy, and it isn't a document written for a drawer. It's where the business and the vendor agree on what's being built, who owns what, and how you'll know it's done, before it costs money.

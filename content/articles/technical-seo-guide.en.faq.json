@@ -1,0 +1,38 @@
+{
+  "title": "Questions and answers",
+  "jsonLd": true,
+  "items": [
+    {
+      "q": "What is the difference between technical SEO and content SEO?",
+      "a": "Technical SEO makes sure Google can discover, crawl, index and understand your pages: URLs, redirects, markup files, speed and structured data. Content SEO is about what is written on the page and the links pointing to it. Without the technical foundation, even the best content will not be shown."
+    },
+    {
+      "q": "Why does my site not appear in Google at all?",
+      "a": "The common causes are technical: a Disallow line in robots.txt blocking crawling, a noindex tag forgotten after development, server errors, or a canonical pointing at a different URL. The first place to check is the Pages report in Search Console, which shows exactly which URLs were indexed and which were not."
+    },
+    {
+      "q": "What is a canonical tag and when can it hurt?",
+      "a": "rel=\"canonical\" tells Google which URL is the main version of a page when several versions exist. It is useful for consolidating duplicates, but a wrong canonical can remove exactly the good page from the index, because Google treats it as a strong consolidation hint."
+    },
+    {
+      "q": "How do you move a site to new URLs without losing rankings?",
+      "a": "First map the URLs that actually get traffic using Search Console and analytics, then set a 301 redirect from each old URL to its most relevant replacement. Avoid mass-redirecting to the homepage, keep redirect chains short, and monitor the index report after the move. Rankings are not guaranteed to stay identical, but this preserves most of the accumulated equity."
+    },
+    {
+      "q": "What are Core Web Vitals and what are good scores?",
+      "a": "Three user-experience metrics Google measures on real visitors: LCP, how fast the largest element loads, under 2.5 seconds; INP, how fast the page responds to a click, under 200 milliseconds; and CLS, how stable the layout is while loading, under 0.1. What counts is the real-user report in Search Console, not a local Lighthouse test."
+    },
+    {
+      "q": "Does a green Lighthouse score guarantee good rankings?",
+      "a": "No. Good scores are a baseline, not a ranking promise. A slow site starts at a disadvantage, but a fast site only earns the right to compete. Content, links and relevance to the query are what ultimately decide rankings."
+    },
+    {
+      "q": "What is structured data (JSON-LD) and what does it do?",
+      "a": "Structured data is markup that tells Google what things on the page are, not just what they say: an organization, a person, an article, a local business, FAQs or navigation. It helps Google understand and present the content correctly, but it does not guarantee rich results in search."
+    },
+    {
+      "q": "My site is in Hebrew and English — what matters most?",
+      "a": "Give each language its own permanent URL, link the versions to each other with hreflang tags, set a self-referencing canonical per language, and add x-default for a fallback version. That way Google shows each visitor the version in the right language instead of mixing them up."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "title": "Frequently asked questions",
+  "jsonLd": true,
+  "items": [
+    {
+      "q": "Can you run AI on a Mac with 16GB of memory?",
+      "a": "Yes. In my experiment I managed to run Qwen models on the machine. The difficulty was getting them to finish building the page in a way I could rely on, not just answer in a chat."
+    },
+    {
+      "q": "Why didn't Pi find the model after I downloaded it?",
+      "a": "The download and connecting to Pi were two separate steps. The model was already on the computer, but Pi still had to be configured to use it."
+    },
+    {
+      "q": "Why did I get strange messages instead of the assistant doing the request?",
+      "a": "In some of the attempts, text that looked like instructions for the software appeared in the chat, instead of an action being performed. For me the result was simple: I got more text, but the work didn't move forward."
+    },
+    {
+      "q": "Does giving the conversation more room prevent replies from being cut?",
+      "a": "Not necessarily. There's a difference between how much of the conversation the assistant can see and the length of a single reply. I increased the conversation room but still got replies that were cut."
+    },
+    {
+      "q": "Did switching to a free model on the internet solve all the problems?",
+      "a": "No. Through OpenRouter I managed to finish a demo page, but the conversations were long and cumbersome. Even small design changes required a lot of explanation and fixing."
+    },
+    {
+      "q": "Has caveman already improved the work with Pi?",
+      "a": "There's no comparison in the log or the final summary that lets me know. The extension appears as active, but the fact that I finished the page in the end doesn't prove it was what improved the work."
+    },
+    {
+      "q": "What was completed at the end of the experiment?",
+      "a": "A demo page for Komoreli was completed, with content, design, a hero image and a menu, and a version of it was published on the internet. It is not an active business: the signup form is a demo and doesn't save email addresses or create subscribers."
+    }
+  ]
+}

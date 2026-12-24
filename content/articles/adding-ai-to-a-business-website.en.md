@@ -131,26 +131,6 @@ A chat window is a component on the site, and it has to meet the same accessibil
 
 ---
 
-## Frequently asked questions
-
-### How do I add an AI avatar to my website?
-
-Technically, there are platforms that provide an animated or voice character you can embed on a site, usually with a snippet of code. But before the avatar, you need what's behind it: content sources, rules for what's allowed and what isn't, and testing. An avatar is an interface. If the answers aren't good, a face won't help.
-
-### Can an AI chatbot replace customer service?
-
-Usually not, and it's not worth trying. It can answer recurring questions, collect details and route to the right person. That saves the team time, and gives customers a fast answer at hours when nobody's around. If a vendor promises you more than that, it's worth reading [how to spot false AI promises](/en/posts/how-to-spot-false-ai-promises) first.
-
-### Does a chatbot affect the site's SEO?
-
-Mainly through speed. A heavy chat script can slow the site down, especially on mobile. Check that it loads only after the page itself is ready.
-
-### What's the difference between an AI chatbot and a bot with canned answers?
-
-A bot with canned answers works from a menu: the visitor picks from options. An AI bot understands free-form questions. The first is more predictable and safer. The second is more flexible, but needs rules and testing so it doesn't invent things. Sometimes the combination is right: a menu for the common questions, and AI for the rest.
-
----
-
 ## The bottom line
 
 AI on a website is worth it when it solves a problem that already exists: recurring questions, a catalogue that's hard to search, enquiries that need sorting. It isn't worth it when it's added because "everyone's adding it".

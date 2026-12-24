@@ -1,0 +1,30 @@
+{
+  "title": "Questions and answers",
+  "jsonLd": true,
+  "items": [
+    {
+      "q": "What does this tool do?",
+      "a": "The tool walks you through a short series of questions and turns the answers into a context document in Markdown. You can paste it at the start of a new AI conversation, so it begins with all the background and goals instead of zero."
+    },
+    {
+      "q": "When should I use it?",
+      "a": "In two situations: when you already have a solution in mind and want to execute it fast, and when you have a problem but no solution yet and need to frame it correctly before looking for direction. In both, the document saves the first round of explanations."
+    },
+    {
+      "q": "What is inside the context document?",
+      "a": "A goal and what the output should achieve, audience and users, what exists today, constraints and success criteria — and in problem mode also the problem type, what actually happens today, who is involved and what you already tried."
+    },
+    {
+      "q": "How is this different from writing a good prompt?",
+      "a": "A prompt is a one-time request. A context document is a starting state you can take to any conversation and any tool: it keeps the background, goals and constraints fixed even when the next question changes."
+    },
+    {
+      "q": "What can you do with the document once created?",
+      "a": "Paste it at the start of a regular AI chat, use it as the basis for a product or website spec, turn it into a message aimed at the right audience, or use it to check whether you need a new system, automation or a small change."
+    },
+    {
+      "q": "Is the document tied to a specific AI tool?",
+      "a": "No. The output is a plain Markdown file that works in any chat, agent or model, with no installation and no dependency."
+    }
+  ]
+}

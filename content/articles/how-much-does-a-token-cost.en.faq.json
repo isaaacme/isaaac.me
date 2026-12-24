@@ -1,0 +1,34 @@
+{
+  "title": "Questions and answers",
+  "jsonLd": true,
+  "items": [
+    {
+      "q": "What is a token?",
+      "a": "A token is the basic unit of information language models process: roughly a piece of a word. Text is split into tokens before the model reads it, and every reply is written in tokens. It is also the billing unit of most AI services — but it is not a word and not an idea."
+    },
+    {
+      "q": "Why does Hebrew cost more tokens?",
+      "a": "The mechanism that splits text into tokens was trained mostly on English, so Hebrew splits into smaller pieces and consumes more tokens for the same content. A conversation in Hebrew can cost measurably more than the same conversation in English."
+    },
+    {
+      "q": "Do all tokens cost the same?",
+      "a": "No. Pricing varies between models, and input tokens (what you send) are usually cheaper than output tokens (what the model writes). Cached input can be cheaper still. So there is no single answer to 'how much does a token cost'."
+    },
+    {
+      "q": "What is information density and why does it matter?",
+      "a": "Information density is how much meaning fits into each token. Two conversations of the same length can carry very different amounts of information. The goal is not to shrink token count but to move more meaning within the same amount."
+    },
+    {
+      "q": "How do you shorten conversations without losing information?",
+      "a": "A few practical ideas: write instructions around the work rather than the model, remove duplication, keep state instead of a full transcript, retrieve information on demand instead of front-loading everything, and compress prose — not facts."
+    },
+    {
+      "q": "What is caveman and why is it interesting?",
+      "a": "Caveman is an experiment that shortens AI conversations to a sparse, almost syntax-free form, to test how few words are really needed to get action. It is interesting because it illustrates information density — not because it replaces normal language."
+    },
+    {
+      "q": "When does compression hurt?",
+      "a": "When it removes meaning, not just length: details the agent needs to act correctly, constraints and criteria. The right stopping point is where further compression would change the outcome."
+    }
+  ]
+}

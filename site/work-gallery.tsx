@@ -56,6 +56,12 @@ export function WorkGallery({
         current === nextPaginationVisible ? current : nextPaginationVisible,
       );
 
+      const pagination = section.querySelector<HTMLElement>('.sticky-gallery__pagination');
+      pagination?.style.setProperty(
+        '--gallery-progress',
+        String(clamp01(-sectionBounds.top / Math.max(1, sectionBounds.height - window.innerHeight))),
+      );
+
       const anchorTops = anchors.map(
         (anchor) => anchor.getBoundingClientRect().top + window.scrollY,
       );

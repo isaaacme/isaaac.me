@@ -34,10 +34,16 @@ export type ArticlePodcast = {
   cover: string;
 };
 
-type PodcastMapping = ArticlePodcast & { beforeHeading: string };
+export type ArticleVideo = {
+  youtubeId: string;
+  title: string;
+};
+
+type PodcastMapping = ArticlePodcast & { beforeHeading: string; youtubeId?: string };
 
 const EXPECTED_SHOW_ID = '0E93bjkJtQtxn0m25StYa9';
 const SPOTIFY_ID_PATTERN = /^[A-Za-z0-9]{22}$/;
+const YOUTUBE_ID_PATTERN = /^[A-Za-z0-9_-]{11}$/;
 
 const podcastMappings = new Map<string, PodcastMapping>();
 if (podcastManifest.showId === EXPECTED_SHOW_ID) {
@@ -62,6 +68,10 @@ if (podcastManifest.showId === EXPECTED_SHOW_ID) {
       seconds: entry.seconds,
       cover: `/podcast/S01E${String(entry.episode).padStart(2, '0')}.webp`,
       beforeHeading: entry.beforeHeading,
+      ...(typeof (entry as { youtubeId?: unknown }).youtubeId === 'string' &&
+      YOUTUBE_ID_PATTERN.test((entry as { youtubeId: string }).youtubeId)
+        ? { youtubeId: (entry as { youtubeId: string }).youtubeId }
+        : {}),
     });
   }
 }
@@ -69,8 +79,13 @@ if (podcastManifest.showId === EXPECTED_SHOW_ID) {
 export function getArticlePodcast(slug: string): ArticlePodcast | undefined {
   const mapping = podcastMappings.get(slug);
   if (!mapping) return undefined;
-  const { beforeHeading: _beforeHeading, ...episode } = mapping;
+  const { beforeHeading: _beforeHeading, youtubeId: _youtubeId, ...episode } = mapping;
   return episode;
+}
+
+export function getArticleVideo(slug: string): ArticleVideo | undefined {
+  const mapping = podcastMappings.get(slug);
+  return mapping?.youtubeId ? { youtubeId: mapping.youtubeId, title: mapping.title } : undefined;
 }
 
 const files = (
