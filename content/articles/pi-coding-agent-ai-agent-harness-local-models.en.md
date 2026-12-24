@@ -67,6 +67,8 @@ Codex is built for agentic work with files, repositories, terminal, code review 
 
 The model is the brain. The harness is everything that lets that brain work.
 
+<!--logos:pi-harness-->
+
 ## ChatGPT, Claude, Codex and Pi: what's the difference?
 
 The main difference isn't that Pi is "more agent" than them. All of them can serve as agentic environments. The interesting difference here is **the degree of separation between the harness and the model**.
@@ -87,6 +89,8 @@ A question that comes up a lot. Both tools work from the terminal, read and writ
 | Good for | Control, comparing models, or working locally | A strong tool that works out of the box |
 
 There's no winner here. Claude Code is a mature, comfortable working tool. Pi is a way to build the working environment yourself and pick a model per task. Many people, me included, use both.
+
+<!--spot:launch-->
 
 ## So why do we need another harness at all?
 
@@ -129,6 +133,8 @@ Build a layer that chooses on its own which model fits each part of a task.
 Instead of an agent with one brain, the goal is to build an agent that knows how to pick the right brain for the task.
 
 ## How to get started with Pi Coding Agent and a free AI model
+
+<!--spot:results-->
 
 ## What is Pi Coding Agent?
 

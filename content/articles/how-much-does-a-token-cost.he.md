@@ -96,6 +96,8 @@ New object ref each render. Inline object prop = new ref = re-render. Wrap in us
 
 זו גם הסיבה שאני אוהב לשמור הסכמות עבודה והחלטות בקובץ משותף בריפו, כמו ב־[AGENTS.md שהופך ריפו לחדר עבודה משותף לסוכני קוד](/posts/claude-code-multiplier).
 
+<!--spot:notebook-->
+
 ## ארגז כלים שלא תלוי במודל
 
 אם המטרה היא לבנות workflow שיכול לעבור בין מודלים, ספקים ו-harnesses, אני משתמש בכמה כללים פשוטים.
@@ -121,6 +123,8 @@ Generated PHP must support PHP 7.4.
 ### הסירו כפילויות
 
 אותו constraint שמופיע בשלושה קבצים אינו בהכרח חזק פי שלושה. הוא בעיקר צורך context ויוצר סיכון שהגרסאות יפסיקו להיות זהות.
+
+<!--spot:results-->
 
 ### שמרו state במקום transcript
 

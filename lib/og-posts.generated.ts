@@ -33,6 +33,8 @@ export const OG_POST_CARDS: readonly string[] = [
  "what-is-a-website-specification:en",
  "how-to-spot-false-ai-promises:he",
  "how-to-spot-false-ai-promises:en",
+ "escaping-wordpress:he",
+ "escaping-wordpress:en",
  "off-the-shelf-or-custom-software:he",
  "off-the-shelf-or-custom-software:en",
  "adding-ai-to-a-business-website:he",

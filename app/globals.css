@@ -1502,10 +1502,6 @@ a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
   width: 136px;
   margin-bottom: 20px;
 }
-.final-cta__spot {
-  width: clamp(132px, 14vw, 180px);
-  margin-bottom: 32px;
-}
 .max-process__spot {
   width: 128px;
   margin-bottom: 20px;
@@ -1709,58 +1705,15 @@ a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
   .projects-index { grid-template-columns: 1fr; gap: 36px; }
 }
 
-/* final cta */
-.final-cta__title {
-  margin: 0;
-  max-width: 16ch;
-  font-family: var(--font-display);
-  font-size: clamp(44px, 7vw, 110px);
-  font-weight: 400;
-  line-height: 0.95;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
+/* final cta: full-width orange band, the sentence itself is the hero */
+.final-cta {
+  background: var(--accent-deep);
 }
-[lang='he'] .final-cta__title { font-weight: 900; text-transform: none; }
-.final-cta__text {
-  max-width: 52ch;
-  margin: 26px 0 34px;
-  font-size: 17px;
-  line-height: 1.65;
-  color: rgb(255 255 255 / 85%);
-  text-wrap: pretty;
-}
-/* Inline conversion: the red panel carries the quick form itself, so the
-   section's action is typing — not opening a dialog. Same panel system as
-   the contact page. */
 .final-cta__panel {
-  width: min(100%, 1060px);
-  margin-top: clamp(34px, 5svh, 56px);
-}
-/* Side-by-side on wide screens: pitch beside the panel, so the section
-   stays compact instead of stacking into a tall scroll. */
-@media (min-width: 1100px) {
-  .final-cta {
-    display: grid;
-    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
-    gap: clamp(36px, 4.5vw, 72px);
-    align-items: center;
-  }
-  .final-cta__panel {
-    margin-top: 0;
-    width: 100%;
-  }
-  .final-cta__title {
-    font-size: clamp(36px, 3.6vw, 60px);
-    line-height: 1.02;
-  }
-  .final-cta__spot {
-    width: clamp(110px, 10vw, 140px);
-    margin-bottom: 22px;
-  }
-  .final-cta__text {
-    margin: 20px 0 0;
-    font-size: 16px;
-  }
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
 }
 
 /* ---------- sticky gallery ---------- */
@@ -1898,6 +1851,12 @@ a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
 .page-hero--short {
   min-height: 62svh;
 }
+/* Article heroes: content column matches the .prose width (640px), centered,
+   so the title block sits over the article body rather than spanning the page. */
+.page-hero--article {
+  padding-inline: max(clamp(20px, 5vw, 72px), calc(50% - 320px));
+}
+.page-hero--article .page-hero__title--article { max-width: none; }
 .page-hero__eyebrow {
   margin: 0 0 22px;
   font-family: var(--font-mono);
@@ -1963,7 +1922,8 @@ a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
   padding: clamp(48px, 7svh, 96px) clamp(20px, 5vw, 72px);
 }
 .prose {
-  max-width: 780px;
+  /* ~75 characters per line at 19px Heebo, the upper edge of comfortable reading */
+  max-width: 640px;
   margin-inline: auto;
   color: var(--ink);
   font-size: 19px;
@@ -1995,6 +1955,10 @@ a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
   margin: 1.1em 0;
   text-wrap: pretty;
 }
+.prose ul, .prose ol { padding-inline-start: 1.3em; }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li::marker { color: var(--accent-deep); }
 .prose li + li {
   margin-top: 0.4em;
 }
@@ -2341,6 +2305,297 @@ a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
   .project-next__arrow { grid-area: 1 / 2; }
 }
 
+/* ---------- article extras ---------- */
+.prose .article-spot {
+  display: block;
+  width: min(210px, 58vw);
+  margin: 2.4em auto;
+}
+.prose .article-spot .sk-spot { display: block; width: 100%; }
+.prose .article-spot .sk { width: 100%; height: auto; }
+.prose .article-logos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 150px));
+  gap: 12px;
+  margin: 2.2em 0;
+  padding: 0;
+  list-style: none;
+}
+.prose .article-logos li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 10px 12px;
+  border: 1px solid var(--line-light);
+  border-radius: 12px;
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+  text-align: center;
+}
+.prose .article-logos svg { flex: none; width: 30px; height: 30px; }
+
+.prose .article-tldr {
+  display: block;
+  margin: 0 0 2.4em;
+  padding: 18px 22px;
+  border-inline-start: 3px solid var(--accent);
+  border-radius: 4px;
+  background: var(--surface);
+  font-size: 17px;
+  line-height: 1.6;
+}
+.prose .article-tldr > p:first-child {
+  margin: 0 0 0.4em;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--accent-deep);
+}
+.prose .article-tldr ul { margin: 0; }
+
+/* Optional FAQ card after the article body. Entries come from
+   {slug}.{locale}.faq.json; hidden entirely when an article has none. */
+.article-faq {
+  max-width: 640px;
+  margin: clamp(56px, 8svh, 96px) auto 0;
+}
+.article-faq__eyebrow {
+  margin: 0 0 14px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+}
+.article-faq__title {
+  margin: 0 0 clamp(24px, 4svh, 36px);
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+[lang='he'] .article-faq__title { font-weight: 900; }
+.article-faq__list {
+  display: grid;
+  gap: 12px;
+}
+.article-faq__item {
+  border: 1px solid var(--line-light);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: clip;
+}
+.article-faq__question { margin: 0; font: inherit; }
+.article-faq__toggle {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 18px 22px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.5;
+  text-align: start;
+}
+.article-faq__toggle::after {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-inline-start: auto;
+  border-inline-end: 2px solid var(--accent-deep);
+  border-block-end: 2px solid var(--accent-deep);
+  transform: rotate(45deg);
+  transition: transform 180ms ease;
+}
+.article-faq__toggle[aria-expanded='true']::after { transform: rotate(-135deg); }
+.article-faq__toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+.article-faq__panel { padding: 0 22px 18px; }
+.article-faq__answer {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+
+/* Closing pitch: same orange band + sentence form as the homepage,
+   after every article. */
+.article-cta {
+  background: var(--accent-deep);
+  padding: clamp(24px, 4svh, 48px) clamp(20px, 4vw, 40px) clamp(56px, 9svh, 110px);
+}
+.article-cta__inner {
+  padding-top: clamp(36px, 6svh, 64px);
+  border-top: 1px solid rgb(255 255 255 / 25%);
+}
+.article-cta .contact-panel {
+  padding: 0;
+  background: transparent;
+}
+.article-cta__head { max-width: 640px; margin-bottom: clamp(24px, 4svh, 40px); }
+.article-cta__eyebrow {
+  margin: 0 0 14px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgb(255 224 216);
+}
+.article-cta__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4.4vw, 60px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  color: #fff;
+  text-wrap: balance;
+}
+[lang='he'] .article-cta__title { font-weight: 900; }
+[lang='en'] .article-cta__title { font-family: var(--font-serif); }
+.article-cta__lead {
+  margin: 18px 0 0;
+  font-size: clamp(17px, 1.5vw, 19px);
+  line-height: 1.6;
+  color: rgb(255 224 216 / 92%);
+  text-wrap: pretty;
+}
+
+/* Mid-article signup: non-modal card, bottom corner, never blocks reading. */
+.subscribe-pop {
+  position: fixed;
+  z-index: 90;
+  inset: auto 20px 20px auto;
+  inset-inline: auto 20px;
+  width: min(380px, calc(100vw - 24px));
+  max-width: none;
+  height: auto;
+  margin: 0;
+  padding: 22px 22px 18px;
+  border: 1px solid var(--line-dark);
+  border-radius: 16px;
+  background: var(--bg);
+  color: #fff;
+  box-shadow: 0 18px 44px rgb(0 0 0 / 32%);
+  animation: subscribe-in 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes subscribe-in {
+  from { opacity: 0; transform: translateY(16px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .subscribe-pop { animation-name: subscribe-fade; }
+  @keyframes subscribe-fade { from { opacity: 0; } }
+}
+.subscribe-pop__close {
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 10px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgb(255 255 255 / 80%);
+  cursor: pointer;
+}
+.subscribe-pop__close:hover { color: #fff; background: rgb(255 255 255 / 10%); }
+.subscribe-pop__close svg { width: 14px; height: 14px; }
+.subscribe-pop__eyebrow {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+}
+.subscribe-pop__title {
+  margin: 0;
+  padding-inline-end: 28px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.subscribe-pop__body {
+  margin: 8px 0 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 80%);
+}
+.subscribe-pop__form {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+.subscribe-pop__field { flex: 1; min-width: 0; }
+.subscribe-pop__field input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid rgb(255 255 255 / 40%);
+  border-radius: 999px;
+  outline: 0;
+  background: rgb(255 255 255 / 6%);
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+}
+[dir='rtl'] .subscribe-pop__field input { text-align: right; }
+.subscribe-pop__field input::placeholder { color: rgb(255 255 255 / 50%); }
+.subscribe-pop__field input:focus-visible { border-color: #fff; box-shadow: 0 0 0 2px rgb(255 255 255 / 30%); }
+.subscribe-pop__submit {
+  flex: none;
+  min-height: 46px;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent-deep);
+  color: #fff;
+  font: 600 15px/1 var(--font-sans);
+  cursor: pointer;
+}
+.subscribe-pop__submit:hover { background: color-mix(in srgb, var(--accent-deep) 86%, #000); }
+.subscribe-pop__submit:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.subscribe-pop__submit:disabled { opacity: 0.7; cursor: progress; }
+.subscribe-pop__status { margin: 8px 0 0; font-size: 13px; color: var(--accent-bright); }
+.subscribe-pop__status:empty { display: none; }
+.subscribe-pop__privacy {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: rgb(255 255 255 / 64%);
+}
+.subscribe-pop__privacy a { color: inherit; text-underline-offset: 3px; }
+.subscribe-pop__success { display: block; }
+.subscribe-pop__label,
+.subscribe-pop__hp {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .subscribe-pop { inset-inline: 12px; bottom: 12px; width: auto; }
+}
+
 /* ---------- contact ---------- */
 /* Single light screen: compact hero, then the red panel with the form itself.
    The visitor already decided to reach out — nothing may push the form down. */
@@ -2597,6 +2852,158 @@ a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
   margin: 14px 0 0;
   font-size: 13px;
   font-weight: 600;
+}
+
+/* Fill-in-the-sentence variant (homepage): the form reads as one
+   worksheet sentence at display size. Each blank sits on a hand-drawn
+   squiggle — the site's sketch voice carried into the underline. */
+.sentence-form {
+  margin: 0;
+  font-size: clamp(28px, 4.2vw, 58px);
+  font-weight: 500;
+  line-height: 1.95;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+.sentence-blank {
+  --squiggle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='8' viewBox='0 0 48 8'%3E%3Cpath d='M1 5.5 Q 7 1.5 13 5 T 25 5 T 37 5 T 47 4.5' fill='none' stroke='white' stroke-opacity='.45' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  --squiggle-focus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='8' viewBox='0 0 48 8'%3E%3Cpath d='M1 5.5 Q 7 1.5 13 5 T 25 5 T 37 5 T 47 4.5' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  --squiggle-warn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='8' viewBox='0 0 48 8'%3E%3Cpath d='M1 5.5 Q 7 1.5 13 5 T 25 5 T 37 5 T 47 4.5' fill='none' stroke='%23ffd9b0' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1.5 1.5l5.5 5.5 5.5-5.5' fill='none' stroke='white' stroke-opacity='.75' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  /* Layered art: --hl = marker highlight behind a filled answer,
+     --squ = the squiggle underline, chevron for selects. */
+  --hl: none;
+  --squ: var(--squiggle);
+  field-sizing: content;
+  min-width: 8ch;
+  max-width: 100%;
+  margin: 0 0.08em;
+  padding: 0 4px 8px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  background-image: var(--hl), var(--squ);
+  background-repeat: no-repeat, repeat-x;
+  background-position: left top, left bottom;
+  background-size: 100% calc(100% - 10px), auto 8px;
+  color: #fff;
+  caret-color: #fff;
+  font: inherit;
+  font-weight: 700;
+  outline: 0;
+  vertical-align: baseline;
+}
+.sentence-blank::placeholder {
+  color: rgb(255 224 216 / 72%);
+  font-weight: 400;
+  font-style: italic;
+}
+/* Filled answers get a faint marker highlight, like text written on the line.
+   Scoped to text inputs — :placeholder-shown never matches a select. */
+.sentence-blank:is(input, textarea):not(:placeholder-shown) {
+  --hl: linear-gradient(rgb(255 255 255 / 12%), rgb(255 255 255 / 12%));
+}
+.sentence-blank:focus {
+  --squ: var(--squiggle-focus);
+}
+/* While a blank waits for input, its line quietly travels — a drawing hand. */
+.sentence-blank:focus:placeholder-shown {
+  animation: squiggle-walk 1.3s linear infinite;
+}
+.sentence-blank:user-invalid {
+  --squ: var(--squiggle-warn);
+}
+@keyframes squiggle-walk {
+  to {
+    background-position: left top, 48px bottom;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sentence-blank:focus:placeholder-shown {
+    animation: none;
+  }
+}
+.sentence-blank--select {
+  appearance: none;
+  cursor: pointer;
+  padding-inline-end: 1.3em;
+  background-image: var(--hl), var(--squ), var(--chevron);
+  background-repeat: no-repeat, repeat-x, no-repeat;
+  background-position: left top, left bottom, right 4px 60%;
+  background-size: 100% calc(100% - 10px), auto 8px, auto;
+}
+[dir='rtl'] .sentence-blank--select {
+  background-position: left top, left bottom, left 4px 60%;
+}
+.sentence-blank--select:invalid {
+  color: rgb(255 224 216 / 72%);
+  font-weight: 400;
+  font-style: italic;
+}
+.sentence-blank--select:valid {
+  --hl: linear-gradient(rgb(255 255 255 / 12%), rgb(255 255 255 / 12%));
+}
+.sentence-blank--select option {
+  color: #000;
+  font-size: 16px;
+  font-weight: 400;
+}
+.sentence-blank--block {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  resize: none;
+}
+
+/* Light-surface variant (contact modal): same worksheet, ink on paper,
+   scaled down to fit the dialog. */
+.sentence-form--light {
+  font-size: clamp(17px, 2.4vw, 24px);
+  line-height: 1.9;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+.sentence-form--light .sentence-blank {
+  --squ: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='8' viewBox='0 0 48 8'%3E%3Cpath d='M1 5.5 Q 7 1.5 13 5 T 25 5 T 37 5 T 47 4.5' fill='none' stroke='%23161614' stroke-opacity='.4' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  --squiggle-focus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='8' viewBox='0 0 48 8'%3E%3Cpath d='M1 5.5 Q 7 1.5 13 5 T 25 5 T 37 5 T 47 4.5' fill='none' stroke='%23161614' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
+  --squiggle-warn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='8' viewBox='0 0 48 8'%3E%3Cpath d='M1 5.5 Q 7 1.5 13 5 T 25 5 T 37 5 T 47 4.5' fill='none' stroke='%23c22a10' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1.5 1.5l5.5 5.5 5.5-5.5' fill='none' stroke='%23161614' stroke-opacity='.55' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  color: var(--ink);
+  caret-color: var(--ink);
+}
+.sentence-form--light .sentence-blank::placeholder {
+  color: var(--ink-soft);
+}
+.sentence-form--light .sentence-blank:is(input, textarea):not(:placeholder-shown),
+.sentence-form--light .sentence-blank--select:valid {
+  --hl: linear-gradient(
+    color-mix(in srgb, var(--accent) 14%, transparent),
+    color-mix(in srgb, var(--accent) 14%, transparent)
+  );
+}
+.sentence-form--light .sentence-blank--select:invalid {
+  color: var(--ink-soft);
+}
+.contact-form--sentence .contact-form__footer {
+  /* LTR ordering pins privacy + send to the right edge in both locales. */
+  direction: ltr;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+  margin-top: clamp(34px, 5svh, 56px);
+}
+.contact-form--sentence .contact-form__privacy {
+  max-width: none;
+}
+.contact-form--sentence .contact-submit {
+  min-width: 220px;
+  min-height: 60px;
+  padding: 18px 30px;
+  font-size: 17px;
+}
+.contact-form--sentence .contact-form__privacy {
+  font-size: 13px;
+  color: rgb(255 224 216 / 90%);
 }
 .contact-form__success {
   display: block;

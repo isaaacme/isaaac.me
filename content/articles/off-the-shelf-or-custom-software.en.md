@@ -43,6 +43,8 @@ The sign: if you can describe the problem as "every time X happens, someone has 
 
 ---
 
+<!--spot:elevator-->
+
 ## When custom development is worth it
 
 Custom development starts to make sense when at least one of these is true:
@@ -58,6 +60,8 @@ Custom development starts to make sense when at least one of these is true:
 **You're testing a new idea.** If you want to test a product or service before a big investment, a small version built specifically for it can be the fastest way to learn from real customers.
 
 ---
+
+<!--spot:signpost-->
 
 ## Decision table
 

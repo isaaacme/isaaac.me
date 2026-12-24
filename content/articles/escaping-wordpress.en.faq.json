@@ -1,0 +1,54 @@
+{
+  "title": "Questions and answers",
+  "jsonLd": true,
+  "items": [
+    {
+      "q": "Do you still need WordPress in the age of AI?",
+      "a": "Not necessarily. Today you can build websites with modern technologies and AI tools, without depending on WordPress. However, you still need a management environment that lets the site owner edit content, manage media, control SEO settings and maintain the site over time."
+    },
+    {
+      "q": "Can you build and manage a website with AI alone?",
+      "a": "Technically, yes. However, working directly against the site's code with AI — without permission mechanisms, backups, version control and publishing controls — can cause failures and damage the infrastructure. It is better to define actions the AI can perform inside a controlled management environment."
+    },
+    {
+      "q": "What is the difference between a CMS and a headless CMS?",
+      "a": "A traditional CMS usually combines content management and the site's presentation. A headless CMS separates the two and lets the site receive content through an API, independent of the technology the site is built with."
+    },
+    {
+      "q": "Can you use WordPress with React, Next.js or Astro?",
+      "a": "Yes. With headless WordPress you can keep managing content in the familiar WordPress interface while the site itself is built with a different technology. However, not every WordPress plugin and capability will work automatically in the new presentation layer."
+    },
+    {
+      "q": "Which content management systems can replace WordPress?",
+      "a": "Payload CMS, Directus and Strapi are examples of systems that offer built-in content management and separation between content and presentation. The choice depends on the site's requirements, the budget, the infrastructure and the management experience needed."
+    },
+    {
+      "q": "Can Supabase replace WordPress?",
+      "a": "Supabase provides a database, user management, file storage and additional backend services. It can serve as infrastructure for a content management system, but on its own it does not provide a full site management experience like WordPress."
+    },
+    {
+      "q": "Is a site without WordPress necessarily faster and more secure?",
+      "a": "No. Performance and security depend on the architecture, code quality, hosting infrastructure, permissions and ongoing maintenance. Replacing the technology alone does not guarantee improvement."
+    },
+    {
+      "q": "Does Google penalize sites that publish AI-generated content?",
+      "a": "Not for the use of AI itself. Google's policy refers, among other things, to mass content creation whose purpose is to influence rankings without giving real value to readers — regardless of how the content was created."
+    },
+    {
+      "q": "Are headless CMS systems suitable for Hebrew websites?",
+      "a": "Many systems allow storing content in Hebrew, but not all of them provide a comfortable right-to-left editing experience. It is important to check RTL support, a visual editor, multilingual content and the admin interface itself."
+    },
+    {
+      "q": "Does every website need a database?",
+      "a": "No. Small, static sites can be based on Markdown or JSON files. When you need complex content management, relationships between data items, users or frequent updates, a database may be a better fit."
+    },
+    {
+      "q": "Can you migrate an existing WordPress site to a modern technology without hurting SEO?",
+      "a": "Yes, through an orderly migration process that includes preserving URLs or setting up 301 redirects, transferring content and metadata, keeping internal links, checking indexing and monitoring site performance after the move. However, there is no guarantee that rankings will remain unchanged."
+    },
+    {
+      "q": "What should you check before leaving WordPress?",
+      "a": "Not only how to build the new site, but how to manage it the day after: content, media, navigation, SEO, forms, permissions, backups, security and maintenance costs over time."
+    }
+  ]
+}

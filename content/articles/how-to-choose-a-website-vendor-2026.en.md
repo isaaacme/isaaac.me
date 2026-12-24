@@ -123,6 +123,10 @@ The vendor should translate technological decisions into business language.
 
 > "We'll work with a headless CMS."
 
+<!--logos:cms-->
+
+<!--spot:elevator-->
+
 ### Like this
 
 > "Your team will get a simple content-management system, and in parallel we can build a fast, flexible frontend that doesn't limit us."
@@ -344,6 +348,8 @@ And the team doesn't need a developer for every new page.
 ---
 
 ## A modern CMS should think in data, not just pages
+
+<!--spot:proposal-->
 
 One of the big advantages of a modern CMS is structured content.
 

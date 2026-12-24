@@ -24,6 +24,8 @@ Under every ranking there's a sequence of three tasks Google needs to succeed at
 
 - **03 Rank and display** A page that loads slowly, shifts content or doesn't work on mobile starts the race at a deficit, even if its content is excellent.
 
+<!--logos:seo-->
+
 ## The signals that decide whether a page exists in Google at all
 
 Before content, before links, before everything, Google asks basic questions about every page: may I crawl it? May I index it? Which URL is the main one? Every row in this table is a signal you send, knowingly or not.
@@ -36,6 +38,8 @@ Before content, before links, before everything, Google asks basic questions abo
 | sitemap.xml | The list of URLs that genuinely matter to you | A sitemap with old URLs, errors or noindex pages sends Google a confused message about the site. |
 | HTTPS | That traffic is secured and domain ownership | http and https are two different versions of every page; without an orderly redirect you get massive duplication. |
 | URL structure | Uniformity: trailing slash, www, parameters | Every URL variation is another page as far as Google is concerned. Pick one version and align everything to it. |
+
+<!--spot:signpost-->
 
 ## How to move a site without deleting its history
 
@@ -55,6 +59,8 @@ A migration is the riskiest moment in a site's life. Every URL that was indexed 
 - **Keep the chain short.** One redirect, not two. A←B←C chains degrade over time and waste Google's crawl time on your site.
 
 - **Stay on watch.** After the move, watch the Pages report: old URLs should drop out of the index slowly while new ones rise in their place, not vanish together.
+
+<!--spot:results-->
 
 ## Core Web Vitals, the metrics Google actually checks
 

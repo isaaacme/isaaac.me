@@ -19,6 +19,8 @@ But you don't have to wait for a regulator. You can filter out most of these pro
 
 ---
 
+<!--spot:signpost-->
+
 ## Seven phrases that should set off an alarm
 
 None of these phrases means it's definitely a scam. Each one means: here's where you ask another question.
@@ -71,6 +73,8 @@ So before introducing an AI tool that talks to customers, writes documents or ma
 If the vendor has no answers, the responsibility still exists. It's just entirely yours. I wrote about exactly what to define before a bot talks to customers in [how to add AI to a business website](/en/posts/adding-ai-to-a-business-website).
 
 ---
+
+<!--spot:proposal-->
 
 ## Ten questions to ask before you sign
 

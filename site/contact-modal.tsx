@@ -163,36 +163,28 @@ export function ContactModal({
                   <p className="contact-modal__title">{f.quickTitle}</p>
                   <p className="contact-modal__sub">{f.quickSubtitle}</p>
 
-                  <label className="contact-field">
-                    <span>{f.name}</span>
-                    <input name="name" autoComplete="name" required />
-                  </label>
-
-                  <label className="contact-field">
-                    <span>{f.email}</span>
+                  <p className="sentence-form sentence-form--light">
+                    {f.sentence.s1}{' '}
                     <input
-                      name="email"
-                      type="email"
-                      autoComplete="email"
+                      name="name"
+                      className="sentence-blank"
+                      aria-label={f.name}
+                      autoComplete="name"
+                      enterKeyHint="next"
+                      placeholder={f.sentence.namePh}
                       required
-                    />
-                  </label>
-
-                  <label className="contact-field">
-                    <span>
-                      {f.phone}{' '}
-                      <em className="contact-field__optional">
-                        ({f.optional})
-                      </em>
-                    </span>
-                    <input name="phone" type="tel" autoComplete="tel" />
-                  </label>
-
-                  <label className="contact-field">
-                    <span>{f.projectType}</span>
-                    <select name="help" required defaultValue="">
+                      size={Math.max(4, f.sentence.namePh.length)}
+                    />{' '}
+                    {f.sentence.s2}{' '}
+                    <select
+                      name="help"
+                      className="sentence-blank sentence-blank--select"
+                      aria-label={f.help}
+                      required
+                      defaultValue=""
+                    >
                       <option value="" disabled>
-                        —
+                        {f.sentence.helpPick}
                       </option>
                       {f.helpOptions.map((option) => (
                         <option key={option} value={option}>
@@ -200,21 +192,39 @@ export function ContactModal({
                         </option>
                       ))}
                     </select>
-                  </label>
-
-                  <label className="contact-field">
-                    <span>
-                      {f.message}{' '}
-                      <em className="contact-field__optional">
-                        ({f.optional})
-                      </em>
-                    </span>
+                    {f.sentence.s3}{' '}
                     <textarea
                       name="message"
-                      rows={3}
-                      placeholder={f.messagePlaceholder}
+                      className="sentence-blank sentence-blank--block"
+                      aria-label={`${f.message} (${f.optional})`}
+                      rows={1}
+                      placeholder={f.sentence.messagePh}
+                    />{' '}
+                    {f.sentence.s4}{' '}
+                    <input
+                      name="phone"
+                      type="tel"
+                      className="sentence-blank"
+                      aria-label={`${f.phone} (${f.optional})`}
+                      autoComplete="tel"
+                      enterKeyHint="next"
+                      placeholder={f.sentence.phonePh}
+                      size={Math.max(4, f.sentence.phonePh.length)}
+                    />{' '}
+                    {f.sentence.s5}{' '}
+                    <input
+                      name="email"
+                      type="email"
+                      className="sentence-blank"
+                      aria-label={f.email}
+                      autoComplete="email"
+                      enterKeyHint="go"
+                      placeholder={f.sentence.emailPh}
+                      required
+                      size={Math.max(4, f.sentence.emailPh.length)}
                     />
-                  </label>
+                    {f.sentence.s6}
+                  </p>
 
                   <label
                     className="contact-field contact-field--hp"

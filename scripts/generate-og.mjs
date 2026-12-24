@@ -372,6 +372,11 @@ const POST_CARDS = {
     he: ['הבטחות AI:', 'איך מסננים', 'לפני שמשלמים.'],
     en: ['AI PROMISES:', 'HOW TO FILTER THEM', 'BEFORE YOU PAY.'],
   },
+  'escaping-wordpress': {
+    spot: 'cliff',
+    he: ['להשתחרר מוורדפרס:', 'לבנות זה קל.', 'לנהל זה הסיפור.'],
+    en: ['ESCAPING WORDPRESS:', 'BUILDING IS EASY.', 'MANAGING IS THE STORY.'],
+  },
   'off-the-shelf-or-custom-software': {
     spot: 'signpost',
     he: ['כלי מדף', 'או פיתוח מותאם?', 'איך מחליטים.'],

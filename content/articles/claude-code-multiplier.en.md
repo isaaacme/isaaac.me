@@ -29,11 +29,17 @@ Project sharing is currently available on all ChatGPT plans, including <bdi dir=
 
 - When decisions and documentation need to stay with the project, independent of a single AI product.
 
+<!--logos:agents-->
+
+<!--spot:talk-->
+
 ## What actually happens. When the file enters the repo.
 
 The tool doesn't transfer chats or create hidden memory. It keeps the working instructions, decisions and explanations in files that anyone who pulls the repo can read, including their coding agent.
 
 ### AGENTS.md — The shared source of truth
+
+<!--spot:signpost-->
 
 Sits at the repo root and holds the project structure, working rules, boundaries, file locations and documentation habits. Codex, Cursor, Copilot, Gemini CLI, Aider, Windsurf and other agents read it from inside the work environment.
 

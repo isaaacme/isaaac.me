@@ -33,9 +33,13 @@ Skip the middle, and the designer guesses what belongs on each page. Then the cl
 
 ---
 
+<!--spot:proposal-->
+
 ## What belongs in a website specification
 
 A good spec doesn't have to be long. It has to answer the right questions. These are the parts I expect to find in one:
+
+<!--spot:notebook-->
 
 ### Goal and audience
 

@@ -96,6 +96,8 @@ If a requirement appears in five files, maybe you need a single source of truth.
 
 That is also why I like keeping working agreements and decisions in a shared repository file, as in the [AGENTS.md that turns a repo into a shared workroom for coding agents](/en/posts/claude-code-multiplier).
 
+<!--spot:notebook-->
+
 ## A toolbox that doesn't depend on the model
 
 If the goal is to build a workflow that can move between models, providers and harnesses, I use a few simple rules.
@@ -121,6 +123,8 @@ The requirement belongs to the project, not to the model reading it today.
 ### Remove duplication
 
 The same constraint appearing in three files isn't necessarily three times stronger. It mostly consumes context and creates a risk that the versions will stop being identical.
+
+<!--spot:results-->
 
 ### Keep state instead of transcript
 

@@ -58,6 +58,8 @@ rm
 
 ---
 
+<!--logos:git-->
+
 ## 2. Git
 
 אם הייתי צריך לבחור דבר אחד בלבד מהרשימה הזאת, הייתי בוחר Git, במיוחד כשעובדים עם AI.
@@ -106,6 +108,8 @@ git restore
 הסרטון מהסעיף הקודם מסביר גם את ההבדל בין Git ל-GitHub, אז אין צורך לראות עוד שעה של תוכן לפני שממשיכים.
 
 ---
+
+<!--spot:notebook-->
 
 ## 4. SSH
 
@@ -160,6 +164,8 @@ STRIPE_SECRET_KEY=...
 
 ---
 
+<!--logos:pkg-->
+
 ## 6. Package Managers
 
 אם עשיתם Vibe Coding אפילו כמה ימים, כנראה כבר ראיתם משהו כמו `npm install`, `pnpm install` או `pip install`. מה בעצם קרה פה?
@@ -175,6 +181,8 @@ STRIPE_SECRET_KEY=...
 [What is NPM, and why do we need it?](https://www.youtube.com/watch?v=P3aKRdUyr0s)
 
 ---
+
+<!--logos:http-->
 
 ## 7. HTTP, APIs ו-curl
 
@@ -234,6 +242,8 @@ JSON הוא לא בדיוק כלי, אבל הוא נמצא בכל מקום, ול
 
 ---
 
+<!--logos:devtools-->
+
 ## 9. Browser DevTools
 
 זה כנראה הכלי הכי חזק ברשימה שכבר מותקן לכם במחשב. אתם בתוך Chrome, קליק ימני, `Inspect`, ופתאום נפתח עולם שלם. אפשר לעשות עם DevTools המון דברים, אבל בתור Vibe Coder הייתי מתחיל משלושה tabs בלבד.
@@ -241,6 +251,8 @@ JSON הוא לא בדיוק כלי, אבל הוא נמצא בכל מקום, ול
 ### Elements
 
 כאן אתם רואים את ה-HTML וה-CSS של העמוד. משהו נראה מוזר? אפשר לראות איזה element נמצא שם ואיזה styles משפיעים עליו.
+
+<!--spot:launch-->
 
 ### Console
 

@@ -11,9 +11,19 @@ export type ArticleMeta = {
   kind: string;
 };
 
+export type ArticleFaqEntry = { q: string; a: string };
+
+export type ArticleFaq = {
+  title?: string;
+  /** Emit FAQPage JSON-LD matching the rendered entries. On unless set false. */
+  jsonLd: boolean;
+  items: ArticleFaqEntry[];
+};
+
 export type Article = ArticleMeta & {
   html: string;
   parts?: { before: string; after: string };
+  faq?: ArticleFaq;
 };
 
 export type ArticlePodcast = {
@@ -72,6 +82,36 @@ const files = (
   import: 'default',
   eager: true,
 }) as Record<string, string>;
+
+// Optional FAQ sidecars: {slug}.{locale}.faq.json — { title?, jsonLd?, items: [{q,a}] }.
+// Keeping entries in a dedicated file keeps them editable without touching code.
+const faqFiles = (
+  import.meta as ImportMeta & {
+    glob: (p: string, o: Record<string, unknown>) => Record<string, unknown>;
+  }
+).glob('./articles/*.faq.json', { import: 'default', eager: true }) as Record<string, unknown>;
+
+const faqsByKey = new Map<string, ArticleFaq>();
+for (const [path, raw] of Object.entries(faqFiles)) {
+  const fileMatch = path.match(/([^/]+)\.(he|en|es)\.faq\.json$/);
+  if (!fileMatch || !raw || typeof raw !== 'object') continue;
+  const data = raw as { title?: unknown; jsonLd?: unknown; items?: unknown };
+  const items = (Array.isArray(data.items) ? data.items : [])
+    .map((item): ArticleFaqEntry | null => {
+      if (!item || typeof item !== 'object') return null;
+      const { q, a } = item as { q?: unknown; a?: unknown };
+      return typeof q === 'string' && q.trim() && typeof a === 'string' && a.trim()
+        ? { q: q.trim(), a: a.trim() }
+        : null;
+    })
+    .filter((item): item is ArticleFaqEntry => item !== null);
+  if (!items.length) continue;
+  faqsByKey.set(`${fileMatch[1]}.${fileMatch[2]}`, {
+    title: typeof data.title === 'string' && data.title.trim() ? data.title.trim() : undefined,
+    jsonLd: data.jsonLd !== false,
+    items,
+  });
+}
 
 export function parseFrontmatter(raw: string): { data: Record<string, string>; body: string } {
   const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
@@ -243,6 +283,7 @@ const articles: Article[] = Object.entries(files)
       kind: data.kind ?? '',
       html: renderArticleHtml(body),
       ...(parts ? { parts } : {}),
+      ...(faqsByKey.has(`${fileMatch[1]}.${locale}`) ? { faq: faqsByKey.get(`${fileMatch[1]}.${locale}`) } : {}),
     };
   })
   .filter((a): a is Article => a !== null);

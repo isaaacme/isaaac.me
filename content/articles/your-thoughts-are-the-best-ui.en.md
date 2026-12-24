@@ -30,6 +30,8 @@ As text, that's a less clean version. As an expression of my intent, it's much r
 
 ![A sketchbook with drawings and pens](/resources/your-thoughts-are-the-best-ui/02-notebook-sketch.webp)
 
+<!--spot:talk-->
+
 ## Voice is probably the best input interface we have right now
 
 This is why I think voice tools are far more interesting than they appear at first glance. They're not just productivity tools, and they're not just a shortcut for people who don't want to type. They give us a way to transmit to the system something closer to thought as it's formed, before we've gone through the natural compression of writing.

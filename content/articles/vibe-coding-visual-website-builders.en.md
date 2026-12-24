@@ -8,6 +8,8 @@ Vibe coding doesn't cancel the visual editor. It actually gives it a new role: t
 
 ## I built an entire website in one sentence. Now I need to move a headline 12 pixels.
 
+<!--spot:talk-->
+
 ## Conversation is a great way to request a website. It's a roundabout way to request precision.
 
 Vibe coding changed a real thing: you no longer need to start every page, component or interaction from zero. You can give a coding agent context, a goal and a direction, and get a working skeleton within minutes. For a task like "build a pricing area with three plans, a clear path to a form, and an accessible mobile state", it's an excellent way to work.
@@ -93,6 +95,8 @@ The limitation here isn't a footnote: the official docs state explicitly not to 
 In the other direction, TeleportHQ has a code layer based on a User Interface Definition Language (UIDL). It can produce versions for React, Vue, Angular, Next.js, Nuxt or HTML and CSS, in different CSS structures. You can also download a ZIP or push to a GitHub repository. That makes it especially useful for a prototype, marketing pages, upgrading a static site, or an orderly handoff between design and development.
 
 The price of that flexibility is no guarantee of a full round-trip. After you export the project and develop the React code independently, you can't bring it back into the editor the same way. So I don't present TeleportHQ as a home for a long-term project with an external agent editing complex code. It is an excellent tool when you need a controlled transition between static code, visual editing and export, with clear documentation of exactly what goes in and what comes out.
+
+<!--spot:signpost-->
 
 ### 04 — Webstudio
 

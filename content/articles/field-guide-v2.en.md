@@ -51,6 +51,8 @@ What both situations share is the need for context. The more complex the work, t
 
 So the goal of Field Guide V2 is not to teach you to write a longer prompt. The goal is to help you turn a thought, a solution, or a problem into an organized working document you can take forward.
 
+<!--spot:notebook-->
+
 ## Let us build a starting point
 
 The tool starts with one question: do you already have a solution you want to build, or do you have a problem you want to understand?
@@ -64,6 +66,8 @@ If this document becomes a permanent part of the project, you can go one step fu
 And that is maybe the most important part. The bigger the role we give AI in our work, the less the context of the work should be locked inside a single conversation. It should become an asset that can be read, changed, transferred, and kept.
 
 Field Guide V2 is meant to help create that asset.
+
+<!--spot:signpost-->
 
 ## Where can the conversation go from here?
 

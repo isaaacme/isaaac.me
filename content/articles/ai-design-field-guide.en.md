@@ -36,6 +36,8 @@ The real skill isn't only writing better prompts. It's the ability to move insid
 
 Layer 1
 
+<!--spot:notebook-->
+
 ## Ideation
 
 Think in chat before you design. This is the thinking room, the place to slow down before producing visuals.
@@ -86,11 +88,15 @@ What does this design need to achieve?
 ## Audience
 Who is it for?
 
+<!--spot:results-->
+
 ## Core message
 What is the single main idea?
 
 ## Desired feel
 What feeling should the design evoke?
+
+<!--spot:signpost-->
 
 ## Visual direction
 How should the design look and feel?

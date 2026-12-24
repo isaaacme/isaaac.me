@@ -30,7 +30,7 @@ export function ContactPage({ locale, copy }: { locale: Locale; copy: Copy }) {
           </header>
 
           <div className="contact-panel">
-            <ContactForm locale={locale} copy={copy} />
+            <ContactForm locale={locale} copy={copy} variant="sentence" />
           </div>
         </div>
       </div>

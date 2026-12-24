@@ -10,6 +10,8 @@ En el artículo anterior escribí sobre el error más común del vibe coding: pe
 
 Los enlaces aquí no son una lista de "descárgalo todo". En cada sección, elige el camino que encaje con tu producto, lee el README, revisa la licencia y la actividad reciente, y solo entonces deja que la IA te ayude a entenderlo y adaptarlo.
 
+<!--logos:oss-->
+
 ## 1. Necesitas una app con usuarios e inicio de sesión
 
 Si estás construyendo un producto con clientes, un equipo o un área personal, no empieces con un formulario de login. Tienes que resolver registro, contraseñas, verificación de email, permisos y separación entre los datos de distintos usuarios. Para un proyecto SaaS completo, [Next.js SaaS Starter](https://github.com/nextjs/saas-starter) ya incluye usuarios, equipos, permisos básicos y un panel. Si ya tienes un producto y solo necesitas la capa de usuarios y base de datos, [Supabase Next.js User Management](https://github.com/supabase/supabase/tree/master/examples/user-management/nextjs-user-management) es una base más acotada y limpia.
@@ -49,6 +51,8 @@ Antes de construir una app para iPhone y Android, comprueba si un buen sitio web
 ## 10. Necesitas convertir una demo en algo que otras personas puedan usar
 
 Un proyecto que corre en tu ordenador todavía no es un producto. Necesitas un entorno de servidor, variables de entorno, una dirección, una base de datos, logs, copias de seguridad y una forma de actualizar sin tirarlo todo abajo. [Coolify](https://github.com/coollabsio/coolify) es una plataforma de despliegue abierta que puedes autoalojar, adecuada para quien quiere control sobre un VPS y varios proyectos. [Dokploy](https://github.com/Dokploy/dokploy) es un camino similar y relativamente simple para desplegar y gestionar apps en un servidor. No tienes que montar infraestructura compleja el primer día, pero sí saber quién es responsable de los secretos, las copias y las actualizaciones.
+
+<!--spot:notebook-->
 
 ## Antes de copiar código
 

@@ -20,6 +20,8 @@ The good news: most businesses in Israel don't need Stripe at all.
 
 ---
 
+<!--logos:payments-->
+
 ## The real options
 
 ### An Israeli payment provider
@@ -39,6 +41,8 @@ The fee in this model is higher than ordinary payment processing, because the pr
 Still an option, mainly when some customers abroad prefer it. It's usually offered alongside the main payment provider, not instead of it.
 
 ---
+
+<!--spot:proposal-->
 
 ## How to choose a payment provider
 

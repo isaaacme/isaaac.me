@@ -9,6 +9,8 @@ El vibe coding no cancela el editor visual. En realidad le da un papel nuevo: el
 
 ## Construí un sitio web completo con una frase. Ahora necesito mover un titular 12 píxeles.
 
+<!--spot:talk-->
+
 ## La conversación es una gran forma de pedir un sitio web. Es una forma indirecta de pedir precisión.
 
 El vibe coding cambió algo real: ya no hace falta empezar cada página, componente o interacción desde cero. Puedes darle a un agente de código contexto, un objetivo y una dirección, y recibir una estructura funcional en minutos. Para una tarea como "crea una zona de precios con tres planes, un camino claro hacia un formulario y un estado móvil accesible", es una excelente forma de trabajar.
@@ -94,6 +96,8 @@ La limitación aquí no es una nota al pie: la documentación oficial dice expl�
 En la otra dirección, TeleportHQ tiene una capa de código basada en un User Interface Definition Language (UIDL). Puede producir versiones para React, Vue, Angular, Next.js, Nuxt o HTML y CSS, con distintas estructuras de CSS. También puedes descargar un ZIP o enviar el proyecto a un repositorio de GitHub. Eso lo hace especialmente útil para un prototipo, páginas de marketing, actualizar un sitio estático o una entrega ordenada entre diseño y desarrollo.
 
 El precio de esa flexibilidad es que no hay garantía de un round-trip completo. Después de exportar el proyecto y desarrollar el código React de forma independiente, no puedes devolverlo al editor de la misma manera. Por eso no presento TeleportHQ como un hogar para un proyecto de largo plazo con un agente externo editando código complejo. Es una excelente herramienta cuando necesitas una transición controlada entre código estático, edición visual y exportación, con documentación clara de exactamente qué entra y qué sale.
+
+<!--spot:signpost-->
 
 ### 04 — Webstudio
 

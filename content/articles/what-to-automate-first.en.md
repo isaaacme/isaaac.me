@@ -44,6 +44,8 @@ Notice what wasn't automated: the conversation itself. The relationship with the
 
 ---
 
+<!--logos:automation-->
+
 ## Examples by department
 
 ### HR
@@ -55,6 +57,8 @@ HR is full of processes that repeat with clear rules, which makes it a good cand
 - **Leave requests and approvals:** a form, manager approval, a calendar update. No emails back and forth.
 
 And what not: decisions about candidates, feedback conversations, anything that requires judgement about people. There, automation can organise the information, but not decide.
+
+<!--spot:elevator-->
 
 ### Content and blog
 

@@ -12,6 +12,8 @@ The links here are not a "download everything" list. In each section, pick the o
 
 If the concepts inside the README still feel unfamiliar — `git`, APIs, environment variables or logs — start with [the basic technical map for vibe coders](/en/posts/10-things-every-vibe-coder-should-know).
 
+<!--logos:oss-->
+
 ## 1. You need an app with users and login
 
 If you're building a product with customers, a team or a personal area, don't start with a login form. You need to account for registration, passwords, email verification, permissions and separation between different users' data. For a full SaaS project, [Next.js SaaS Starter](https://github.com/nextjs/saas-starter) already includes users, teams, basic permissions and a dashboard. If you already have a product and only need a users and database layer, [Supabase Next.js User Management](https://github.com/supabase/supabase/tree/master/examples/user-management/nextjs-user-management) is a narrower, cleaner base.
@@ -55,6 +57,8 @@ Before building an iPhone and Android app, check whether a good mobile website a
 ## 10. You need to turn a demo into something other people can use
 
 A project that runs on your computer is not a product yet. You need a server environment, environment variables, an address, a database, logs, backups and a way to update without taking everything down. [Coolify](https://github.com/coollabsio/coolify) is an open deployment platform you can self-host, suited to anyone who wants control over a VPS and several projects. [Dokploy](https://github.com/Dokploy/dokploy) is a similar, relatively simple path for deploying and managing apps on a server. You don't have to set up complex infrastructure on day one, but you do have to know who is responsible for secrets, backups and updates.
+
+<!--spot:notebook-->
 
 ## Before you copy code
 

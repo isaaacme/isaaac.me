@@ -15,6 +15,8 @@ When you start from the need, it's clearer whether AI is the answer, and which k
 
 ---
 
+<!--spot:talk-->
+
 ## Four ways to add AI to a website
 
 ### A chatbot that answers from your own content
@@ -52,6 +54,8 @@ But for most businesses, an avatar is a layer of cost and complexity on top of a
 | A marketing or educational experience | An AI avatar can fit |
 
 ---
+
+<!--spot:proposal-->
 
 ## What has to be defined before the bot talks to customers
 

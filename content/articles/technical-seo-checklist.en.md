@@ -14,6 +14,8 @@ A site can be beautifully designed and full of content, and still not appear bec
 
 This checklist suits site owners, marketing teams and managers who want to know what to ask, what to open in Search Console, and when you need a professional. Want the full picture? [The complete technical SEO guide](/en/posts/technical-seo-guide) explains everything Google sees under the hood.
 
+<!--logos:seo-->
+
 ## The six things to check first
 
 You don't need to solve everything in one day. Start with what prevents Google, or people, from reaching the pages that already matter to you.
@@ -41,6 +43,8 @@ The same signal in Search Console can lead to a different action. Don't fire a r
 | Several versions of the same URL | http/https, www, trailing slash, parameters or duplicate CMS URLs. | Pick a preferred version and align redirect, canonical, sitemap and internal links to it. |
 | Performance looks weak on mobile | Large images, unnecessary JavaScript, fonts, third parties and the page's first-load experience. | Measure first, then remove or shrink the heaviest thing instead of guessing. |
 | Lots of impressions but almost no clicks | Search intent, the Google title and description, and whether the page answers the searcher's question immediately. | Improve the page and the snippet around a real query, rather than just adding keywords. |
+
+<!--spot:proposal-->
 
 ## An eight-minute checklist
 

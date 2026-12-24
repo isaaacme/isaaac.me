@@ -58,6 +58,8 @@ And above all to understand one thing: **where am I right now on the computer?**
 
 ---
 
+<!--logos:git-->
+
 ## 2. Git
 
 If I had to pick just one thing from this list, I'd pick Git, especially when working with AI.
@@ -106,6 +108,8 @@ To start, you mainly need to understand four operations: **clone, pull, commit, 
 The video from the previous section also explains the difference between Git and GitHub, so there's no need to watch another hour of content before continuing.
 
 ---
+
+<!--spot:notebook-->
 
 ## 4. SSH
 
@@ -160,6 +164,8 @@ That's it. No course needed.
 
 ---
 
+<!--logos:pkg-->
+
 ## 6. Package Managers
 
 If you've done vibe coding for even a few days, you've probably already seen something like `npm install`, `pnpm install` or `pip install`. What actually happened there?
@@ -175,6 +181,8 @@ And this is what happens when the agent says "I need to install a package for th
 [What is NPM, and why do we need it?](https://www.youtube.com/watch?v=P3aKRdUyr0s)
 
 ---
+
+<!--logos:http-->
 
 ## 7. HTTP, APIs and curl
 
@@ -234,6 +242,8 @@ If you can look at JSON and roughly understand its structure, that's enough for 
 
 ---
 
+<!--logos:devtools-->
+
 ## 9. Browser DevTools
 
 This is probably the most powerful tool on the list that's already installed on your computer. You're inside Chrome, right-click, `Inspect`, and suddenly a whole world opens. You can do a lot with DevTools, but as a vibe coder I'd start with just three tabs.
@@ -241,6 +251,8 @@ This is probably the most powerful tool on the list that's already installed on 
 ### Elements
 
 Here you see the page's HTML and CSS. Something looks weird? You can see which element is there and which styles are affecting it.
+
+<!--spot:launch-->
 
 ### Console
 

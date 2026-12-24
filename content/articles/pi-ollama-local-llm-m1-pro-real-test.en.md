@@ -45,6 +45,10 @@ After fixing the settings it appeared in the list, and I could start chatting wi
 
 That solved the connection. Not the work.
 
+<!--logos:pi-ollama-->
+
+<!--spot:results-->
+
 ### I said "hi" and got text that looked like instructions for software
 
 One of the first tests was almost silly in its simplicity. I typed "hi".
