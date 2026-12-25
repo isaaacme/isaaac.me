@@ -100,7 +100,8 @@
       "spotifyId": "2YTV2ELV6tLhQ6qNLnvMyo",
       "status": "published",
       "seconds": 656,
-      "beforeHeading": "הפכתי את הדמו למוצר"
+      "beforeHeading": "הפכתי את הדמו למוצר",
+      "youtubeId": "AzS8qX-yIho"
     },
     {
       "slug": "field-guide-v2",
@@ -109,7 +110,8 @@
       "spotifyId": "0ooAkuf8HMSY0HNouPfz6N",
       "status": "published",
       "seconds": 917,
-      "beforeHeading": "בואו נבנה נקודת התחלה"
+      "beforeHeading": "בואו נבנה נקודת התחלה",
+      "youtubeId": "zwbxUZzBkTk"
     },
     {
       "slug": "claude-code-multiplier",
