@@ -80,6 +80,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...spanishArticle,
     ...staticPaths.flatMap(([path, priority]) => entries(path, priority)),
     ...entries('/tools/site-move', 0.6),
+    ...entries('/tools/ai-starter', 0.6),
     ...SERVICES_HE.flatMap((service) => entries(`/services/${service.slug}`, 0.8)),
     ...entries('/locations/netanya', 0.8),
     ...projects.flatMap((p) => entries(`/projects/${p.slug}`, 0.7)),

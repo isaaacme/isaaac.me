@@ -10,6 +10,7 @@
     "build": "vinext build && cp scripts/standalone-server.mjs dist/standalone/server.js",
     "start": "node dist/standalone/server.js",
     "lint": "oxlint",
+    "test:ai-starter": "node --experimental-strip-types scripts/test-ai-starter.mjs",
     "format": "oxfmt",
     "og": "node scripts/generate-og.mjs && python3 scripts/render-og.py public/og"
   },
