@@ -50,6 +50,7 @@ export function ArticleSubscribe({
   const [status, setStatus] = useState<Status>('idle');
   const [error, setError] = useState('');
   const titleId = useId();
+  const honeypotId = useId();
 
   useEffect(() => {
     if (isSuppressed()) return;
@@ -154,7 +155,8 @@ export function ArticleSubscribe({
                 required
               />
             </label>
-            <input className="subscribe-pop__hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+            <label className="subscribe-pop__hp" htmlFor={honeypotId} aria-hidden="true">Website</label>
+            <input id={honeypotId} className="subscribe-pop__hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
             <button className="subscribe-pop__submit" type="submit" disabled={status === 'sending'}>
               {status === 'sending' ? copy.sending : copy.submit}
             </button>

@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "vinext dev",
-    "build": "vinext build",
+    "build": "vinext build && cp scripts/standalone-server.mjs dist/standalone/server.js",
     "start": "node dist/standalone/server.js",
     "lint": "oxlint",
     "format": "oxfmt",

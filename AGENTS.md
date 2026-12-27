@@ -20,7 +20,7 @@ Bilingual (Hebrew default, RTL / English under `/en`) portfolio for isaaac.me, b
 ## Commands
 
 - `npm run dev` — vinext dev server (loads `.env`).
-- `npm run build` — emits `dist/standalone/` (`output: 'standalone'`).
+- `npm run build` — emits `dist/standalone/` (`output: 'standalone'`) and installs the custom standalone entry from `scripts/standalone-server.mjs` as `dist/standalone/server.js`.
 - `npm start` — `node dist/standalone/server.js`. Standalone does not load `.env`; env comes from the host.
 - `npm run lint` — oxlint. Run lint + build before pushing.
 
@@ -30,6 +30,24 @@ Bilingual (Hebrew default, RTL / English under `/en`) portfolio for isaaac.me, b
 - AI Labyrinth (Bot settings → `crawler_protection`) must stay OFF — it injects hidden link-maze markup into HTML responses, which caused React hydration error #418 on nearly every production page load. Check with `cf bot-management get -z isaaac.me`.
 - `robots.txt` gets a Cloudflare "Managed Content" (AI crawl control) block injected at the edge; `app/robots.ts` only owns our rules.
 - `beacon.min.js` ERR_BLOCKED_BY_CLIENT in the console is an adblocker vs Cloudflare Web Analytics — cosmetic.
+
+## HSTS rollout
+
+- Enabled at the Cloudflare zone edge on 2026-12-26 (`security_header`, not in `next.config.ts`): `Strict-Transport-Security: max-age=86400`. `includeSubDomains` and `preload` are OFF. Cloudflare's separate `nosniff` option was enabled on 2026-12-27; the edge setting also covers the `www` redirect, which never reaches Node. Keep the origin `nosniff` header too so responses are protected independently of edge behavior.
+- Before enabling, certificate verification and HTTPS responses passed for every Cloudflare-proxied hostname: `isaaac.me`, `www`, `rebuild`, `canary`, `cms`, `cv`, `greenhouse`, `play`, `travel`, and `trivia`. HTTP → HTTPS and `www` → apex redirects were also checked. DNS-only `panel.isaaac.me` passed TLS verification but is not covered by Cloudflare edge headers.
+- DNS-only `date.isaaac.me` (TidyCal) failed its TLS handshake on 2026-12-26. It receives no Cloudflare header and is not affected by the current per-host policy, but this blocks `includeSubDomains`: that directive on the apex would force HTTPS on every subdomain, including DNS-only and future records.
+- Rollout stages: keep one day (`86400`) for at least 7 days; after a clean observation period raise to one week (`604800`), then one month (`2592000`), then one year (`31536000`), checking all hostnames and redirects before each change. Enable `includeSubDomains` only after fixing `date` and re-auditing every subdomain. Consider `preload` and actual preload-list submission only after the one-year + subdomain policy has been stable and the long-term commitment is accepted.
+- Verify with `cf zones settings get security_header -z isaaac.me` and `curl -sS -D - -o /dev/null https://isaaac.me/` (repeat for `www` and `rebuild`). Expected initial values: exactly `strict-transport-security: max-age=86400` and `x-content-type-options: nosniff` on HTTPS responses.
+- Emergency HSTS rollback: `cf zones settings edit security_header -z isaaac.me --body '{"value":{"strict_transport_security":{"enabled":false,"max_age":0,"include_subdomains":false,"preload":false,"nosniff":true}}}'`. This stops new HSTS enforcement while preserving edge `nosniff`; browsers retain an already-received HSTS policy until its `max-age` expires.
+
+## Security headers & CSP rollout
+
+- `X-Content-Type-Options: nosniff` and `Referrer-Policy: strict-origin-when-cross-origin` ship from both `next.config.ts` `headers()` on `/:path*` and the custom standalone entry (`scripts/standalone-server.mjs`). The config covers routed document/public-file/API responses in every vinext runtime; the standalone entry prepends them before vinext's Node handler so production also covers redirects and immutable `/_next/static` build assets, which vinext emits before config headers. The report-only CSP ships only from `next.config.ts` because it is meaningful for HTML responses.
+- `Content-Security-Policy-Report-Only` is a validation step, not enforcement. It has no reporting endpoint (no external service), so violations surface only in browser devtools consoles — check the console while browsing production after deploy, especially article pages (Spotify/YouTube embeds), consent-accepting GA4 sessions (`googletagmanager.com` / `google-analytics.com`), and Cloudflare edge injections (`static.cloudflareinsights.com` beacon plus the inline challenge-platform bootstrap).
+- `script-src` contains `'unsafe-inline'` because vinext SSR emits inline RSC/bootstrap scripts and Cloudflare injects inline challenge-platform scripts at the edge; vinext has no nonce support. Real enforcement requires either upstream nonce/hash support in vinext or accepting `'unsafe-inline'` permanently. Never enforce the current policy with `script-src` stripped of `'unsafe-inline'` — hydration breaks site-wide. Server-side TidyCal API calls are not CSP-relevant; the dormant unused `site/tidycal-embed.tsx` client embed is intentionally not in the policy unless it is re-enabled.
+- `font-src` includes `data:` because the site-move tool stylesheet embeds fonts as data URIs; removing it makes the report-only policy noisy even though the main site fonts are self-hosted.
+- Enforcement rollout: (1) observe report-only in production consoles across he/en article, service, and contact pages; (2) fix any missing sources in the policy in `next.config.ts`; (3) optionally add a `report-uri`/`report-to` endpoint if a reporting service is ever adopted; (4) only then consider renaming the header to `Content-Security-Policy`, keeping `'unsafe-inline'` unless vinext gains nonce support.
+- `frame-ancestors 'none'` + `object-src 'none'` + `base-uri 'none'` are safe to keep in all stages: nothing embeds this site in iframes and no plugins/forms-posting-offsite exist.
 
 ## Routing & SEO
 

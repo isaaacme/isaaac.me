@@ -234,6 +234,38 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        // Security headers on routed responses. CSP is report-only while the
+        // policy is being validated — see security rollout notes in AGENTS.md.
+        // vinext serves immutable /_next/static assets before config headers.
+        // 'unsafe-inline' in script-src reflects reality: vinext emits inline
+        // RSC/bootstrap scripts and Cloudflare injects inline challenge scripts
+        // at the edge, and vinext has no nonce support yet. Tightening
+        // script-src requires upstream nonce/hash support.
+        source: '/:path*',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          {
+            key: 'Content-Security-Policy-Report-Only',
+            value: [
+              "default-src 'self'",
+              "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com",
+              "style-src 'self' 'unsafe-inline'",
+              "img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com",
+              "font-src 'self' data:",
+              "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://cloudflareinsights.com https://static.cloudflareinsights.com",
+              "frame-src https://open.spotify.com https://www.youtube-nocookie.com",
+              "object-src 'none'",
+              "base-uri 'none'",
+              "form-action 'self'",
+              "frame-ancestors 'none'",
+              "manifest-src 'self'",
+              "worker-src 'self'",
+            ].join('; '),
+          },
+        ],
+      },
     ];
   },
   async redirects() {

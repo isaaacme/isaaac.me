@@ -119,7 +119,8 @@ export function SiteMoveHelp({ locale, t }: { locale: Locale; t: HelpCopy }) {
             {!compact && <>
               <input name="name" autoComplete="name" aria-label={t.helpName} placeholder={t.helpName} value={name} onChange={e => setName(e.target.value)} required />
               <input name="email" type="email" autoComplete="email" aria-label={t.helpEmail} placeholder={t.helpEmail} value={email} onChange={e => setEmail(e.target.value)} dir="ltr" required />
-              <input className="site-move__trap" name="website" aria-hidden="true" tabIndex={-1} autoComplete="off" />
+              <label className="site-move__trap" htmlFor="help-dock-trap" aria-hidden="true">{t.honeypot}</label>
+              <input id="help-dock-trap" className="site-move__trap" name="website" aria-hidden="true" tabIndex={-1} autoComplete="off" />
             </>}
             <button className="btn btn--accent" disabled={status === 'sending'}>
               {status === 'sending' ? t.helpSending : compact ? t.helpBarNext : t.helpBarSend}

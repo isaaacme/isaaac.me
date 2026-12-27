@@ -348,7 +348,7 @@ export function SiteMove({ locale }: { locale: Locale }) {
                 <label>
                   <span className="site-move__map-icon"><Icon size={22} aria-hidden="true" /></span>
                   <span>
-                    <strong>{feature}</strong>
+                    <strong>{feature}</strong>{' '}
                     <span>{t.featureDescriptions[index]}</span>
                   </span>
                   <input type="checkbox" checked={features.includes(featureOptions[index])} onChange={() => toggleFeature(featureOptions[index])} />
