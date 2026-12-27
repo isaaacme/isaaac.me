@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { getArticles } from '@/content/articles';
 import type { Copy } from '@/content/copy';
 import { projects } from '@/content/projects';
-import { absoluteUrl } from '@/lib/seo';
+import { absoluteUrl, siteUrl } from '@/lib/seo';
 import { localePath, type Locale } from '@/lib/locale';
 import { ContactModal } from './contact-modal';
 import { ContactForm } from './contact-form';
@@ -45,12 +45,13 @@ export function HomePage({ locale, copy }: { locale: Locale; copy: Copy }) {
     '@graph': [
       {
         '@type': 'Person',
+        '@id': `${siteUrl}/#person`,
         name: copy.site.personName,
         alternateName: copy.site.personAltName,
         jobTitle: copy.site.personJobTitle,
         description: copy.site.entityDescription,
         url: absoluteUrl(locale, '/'),
-        image: `${absoluteUrl(locale, '/').replace(/\/$/, '')}/images/isaac/portrait.webp`,
+        image: `${siteUrl}/images/isaac/portrait.webp`,
         sameAs: [
           'https://www.linkedin.com/in/isaac-feldman/',
           'https://github.com/isaaacme',
@@ -62,7 +63,11 @@ export function HomePage({ locale, copy }: { locale: Locale; copy: Copy }) {
         name: 'isaaac/ai',
         url: absoluteUrl(locale, '/'),
         inLanguage: ['he', 'en'],
-        publisher: { '@type': 'Person', name: copy.site.personName },
+        publisher: {
+          '@type': 'Person',
+          '@id': `${siteUrl}/#person`,
+          name: copy.site.personName,
+        },
       },
     ],
   };

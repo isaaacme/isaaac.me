@@ -82,6 +82,7 @@ export function pageMetadata({
   const ogImage = `${siteUrl}${image ?? `/og/home-${locale}.png`}`;
   const resolvedOgTitle = ogTitle ?? title;
   const resolvedOgDescription = ogDescription ?? description;
+  const resolvedImageAlt = imageAlt ?? resolvedOgTitle;
 
   return {
     title,
@@ -101,7 +102,7 @@ export function pageMetadata({
           url: ogImage,
           width: 1200,
           height: 630,
-          alt: imageAlt ?? resolvedOgTitle,
+          alt: resolvedImageAlt,
         },
       ],
     },
@@ -109,7 +110,7 @@ export function pageMetadata({
       card: 'summary_large_image',
       title: resolvedOgTitle,
       description: resolvedOgDescription,
-      images: [ogImage],
+      images: [{ url: ogImage, alt: resolvedImageAlt }],
     },
   };
 }

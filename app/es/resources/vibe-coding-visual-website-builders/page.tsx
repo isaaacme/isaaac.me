@@ -9,27 +9,27 @@ const CANONICAL = `${siteUrl}/es/resources/vibe-coding-visual-website-builders`;
 const { data, body } = parseFrontmatter(raw);
 const html = renderArticleHtml(body);
 
+const OG_IMAGE = `${siteUrl}/og/posts-vibe-coding-visual-website-builders-es.png`;
+const author = {
+  '@type': 'Person',
+  '@id': `${siteUrl}/#person`,
+  name: 'Isaac Feldman',
+  url: `${siteUrl}/en`,
+};
 const articleJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
+  '@id': `${CANONICAL}#article`,
   headline: data.title,
   description: data.description,
+  image: OG_IMAGE,
   inLanguage: 'es',
   datePublished: data.date || undefined,
-  author: {
-    '@type': 'Person',
-    name: 'Isaac Feldman',
-    url: 'https://isaaac.me/en',
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: 'isaaac/ai',
-    url: 'https://isaaac.me/',
-  },
-  mainEntityOfPage: CANONICAL,
+  author,
+  publisher: author,
+  url: CANONICAL,
+  mainEntityOfPage: { '@type': 'WebPage', '@id': CANONICAL },
 };
-
-const OG_IMAGE = `${siteUrl}/og/posts-vibe-coding-visual-website-builders-es.png`;
 
 export const metadata: Metadata = {
   title: data.title,

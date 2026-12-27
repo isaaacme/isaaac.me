@@ -9,6 +9,7 @@ import { StickyCta } from './sticky-cta';
 import { TOOL_LOGOS } from '@/content/tool-logos';
 import type { Copy } from '@/content/copy';
 import type { Locale } from '@/lib/locale';
+import { absoluteUrl, siteUrl } from '@/lib/seo';
 
 export function ServicePageView({
   service,
@@ -22,24 +23,43 @@ export function ServicePageView({
   const related = getServices(locale).filter((s) => s.slug !== service.slug);
   const faqs = service.sections.flatMap((section) => section.faqs ?? []);
   const primaryHref = service.primaryHref ?? '/contact';
+  const pageUrl = absoluteUrl(locale, servicePath(service.slug));
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Service',
+        '@id': `${pageUrl}#service`,
+        name: service.navLabel,
+        description: service.intro.join(' '),
+        url: pageUrl,
+        provider: {
+          '@type': 'Person',
+          '@id': `${siteUrl}/#person`,
+          name: copy.site.personName,
+          url: absoluteUrl(locale, '/'),
+        },
+      },
+      ...(faqs.length
+        ? [{
+            '@type': 'FAQPage',
+            '@id': `${pageUrl}#faq`,
+            inLanguage: locale === 'he' ? 'he-IL' : 'en-US',
+            mainEntity: faqs.map(([q, a]) => ({
+              '@type': 'Question',
+              name: q,
+              acceptedAnswer: { '@type': 'Answer', text: a },
+            })),
+          }]
+        : []),
+    ],
+  };
   return (
     <div className="service-page-band"><article className="service-page">
-      {faqs.length ? (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'FAQPage',
-              mainEntity: faqs.map(([q, a]) => ({
-                '@type': 'Question',
-                name: q,
-                acceptedAnswer: { '@type': 'Answer', text: a },
-              })),
-            }),
-          }}
-        />
-      ) : null}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <header className="page-hero page-hero--short service-hero">
         <div className="service-hero__text">
           <h1 className="page-hero__title">{service.h1}</h1>

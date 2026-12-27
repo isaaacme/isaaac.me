@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getArticle, getArticles } from '@/content/articles';
 import { getCopy } from '@/content/copy';
-import { absoluteUrl, pageMetadata, postOgImage } from '@/lib/seo';
+import { absoluteUrl, pageMetadata, postOgImage, siteUrl } from '@/lib/seo';
 import type { Locale } from '@/lib/locale';
 import { ArticlePage } from '@/site/article-page';
 
@@ -43,6 +43,13 @@ export default async function Page({
   const { slug } = await params;
   const article = getArticle(slug, locale);
   if (!article) notFound();
+  const pageUrl = absoluteUrl(locale, `/posts/${slug}`);
+  const author = {
+    '@type': 'Person',
+    '@id': `${siteUrl}/#person`,
+    name: copy.site.personName,
+    url: absoluteUrl(locale, '/'),
+  };
   return (
     <>
       <script
@@ -51,21 +58,16 @@ export default async function Page({
           __html: JSON.stringify({
             '@context': 'https://schema.org',
             '@type': 'Article',
+            '@id': `${pageUrl}#article`,
             headline: article.title,
             description: article.description,
-            inLanguage: 'he',
+            image: `${siteUrl}${postOgImage(slug, locale)}`,
+            inLanguage: locale,
             datePublished: article.date || undefined,
-            author: {
-              '@type': 'Person',
-              name: 'Isaac Feldman',
-              url: absoluteUrl('he', '/'),
-            },
-            publisher: {
-              '@type': 'Organization',
-              name: 'isaaac/ai',
-              url: absoluteUrl('he', '/'),
-            },
-            mainEntityOfPage: absoluteUrl('he', `/posts/${slug}`),
+            author,
+            publisher: author,
+            url: pageUrl,
+            mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
           }),
         }}
       />

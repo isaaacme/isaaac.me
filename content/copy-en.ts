@@ -64,12 +64,12 @@ export const en = {
       "title": "Isaac Feldman | Designer, developer & AI implementer",
       "description": "Building digital systems and work tools people actually understand and use. AI implementation for businesses and teams, plus design and development of websites and products.",
       "ogDescription": "Building digital systems and work tools people actually understand and use.",
-      "imageAlt": "Isaac Feldman: designer, developer & AI implementer",
+      "imageAlt": "Illustration of an envelope-shaped hot-air balloon beside the text: Less manual work. More work that moves forward.",
       "schemaName": "Isaac Feldman: designer, developer & AI implementer"
     },
     "hero": {
       "aria": "Site introduction",
-      "title1": "Is there something that needs to work better?",
+      "title1": "Building websites, digital tools, and AI workflows for businesses",
       "lead": "A business that needs a website. An idea that needs shape. Work that repeats itself too much. I help turn that into a clear website, a useful tool, or a process that gives you time back.",
       "cta": "Let's talk",
       "secondary": "See the work",
