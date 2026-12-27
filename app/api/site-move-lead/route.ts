@@ -7,7 +7,14 @@ const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(request: Request) {
   const origin = request.headers.get('origin');
-  if (!origin || origin !== new URL(request.url).origin) {
+  const host = request.headers.get('x-forwarded-host')?.split(',')[0]?.trim() ?? request.headers.get('host') ?? new URL(request.url).host;
+  let originHost = '';
+  try {
+    originHost = origin ? new URL(origin).host : '';
+  } catch {
+    return Response.json({ error: 'origin' }, { status: 403 });
+  }
+  if (!originHost || originHost !== host) {
     return Response.json({ error: 'origin' }, { status: 403 });
   }
   if (!request.headers.get('content-type')?.toLowerCase().startsWith('application/json')) {
