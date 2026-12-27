@@ -18,7 +18,14 @@ function error(status: number, code: string) {
 
 export async function POST(request: Request) {
   const origin = request.headers.get('origin');
-  if (!origin || origin !== new URL(request.url).origin) return error(403, 'origin');
+  const host = request.headers.get('x-forwarded-host')?.split(',')[0]?.trim() ?? request.headers.get('host') ?? new URL(request.url).host;
+  let originHost = '';
+  try {
+    originHost = origin ? new URL(origin).host : '';
+  } catch {
+    return error(403, 'origin');
+  }
+  if (!originHost || originHost !== host) return error(403, 'origin');
   if (!request.headers.get('content-type')?.toLowerCase().startsWith('application/json')) return error(415, 'content_type');
   if (Number(request.headers.get('content-length') ?? 0) > MAX_BODY) return error(413, 'too_large');
 
