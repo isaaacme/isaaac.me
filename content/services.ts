@@ -60,9 +60,9 @@ export const SERVICES_HE: ServicePage[] = [
   {
     slug: 'websites',
     navLabel: 'בניית אתרים',
-    title: 'עיצוב ובניית אתרים לעסקים',
+    title: 'בניית אתרים לעסקים קטנים — עיצוב ובנייה מותאמת',
     metaDescription:
-      'עיצוב ובניית אתרים לעסקים עם יצחק פלדמן: אפיון, חוויית משתמש, עיצוב ופיתוח. מתחילים בהבנת העסק, מגדירים היקף עבודה ומתקדמים עד ההשקה.',
+      'בניית אתרים לעסקים קטנים עם עיצוב מותאם, מערכת ניהול נוחה ותשתית SEO תקינה. מתחילים בהבנת העסק, מגדירים היקף עבודה מראש ומתקדמים עד ההשקה.',
     h1: 'אתר שמסביר את העסק ומקל על אנשים לפנות',
     intro: [
       'אני יצחק פלדמן — מעצב ומפתח. אני בונה אתרים שעוזרים לאנשים להבין מה אתם מציעים, לראות את העבודה שלכם ולדעת איך להתקדם.',
@@ -114,6 +114,26 @@ export const SERVICES_HE: ServicePage[] = [
           'משוחחים על העסק ועל הצורך, מגדירים היקף עבודה ומתקדמים דרך עיצוב ופיתוח, עם נקודות ברורות למשוב ולאישור.',
         ],
         link: { label: 'לצפייה בפרויקטים', href: '/projects' },
+      },
+      {
+        heading: 'יוצאים מוורדפרס?',
+        paragraphs: [
+          'אם האתר הקיים בנוי על וורדפרס ומתחיל להרגיש כבד, איטי או יקר לתחזוקה — אפשר לעבור לטכנולוגיה מודרנית בלי לאבד את הדירוגים בגוגל. ההגירה כוללת שימור כתובות והפניות מסודרות, העברת תוכן ובדיקת אינדוקס אחרי המעבר.',
+        ],
+        link: { label: 'מדריך: איך יוצאים מוורדפרס נכון', href: '/posts/escaping-wordpress' },
+      },
+      {
+        heading: 'שאלות נפוצות',
+        faqs: [
+          ['כמה עולה לבנות אתר לעסק קטן?', 'אין מחירון אחד, כי ההבדלים בין אתרים גדולים: אתר תדמית ממוקד עולה פחות מחנות מקוונת או אתר עם מערכת הזמנות. לכן העבודה מתחילה בהצעה שמגדירה את ההיקף והמחיר מראש — אתם יודעים בדיוק מה מקבלים ובכמה, בלי הפתעות באמצע.'],
+          ['כמה זמן לוקח לבנות אתר?', 'תלוי בהיקף ובזמינות התוכן. אתר תדמית ממוקד יכול לקחת שבועות ספורים מרגע שהתוכן מוכן; פרויקטים מורכבים יותר לוקחים יותר זמן. בהצעה מוגדר לוח זמנים עם נקודות ברורות למשוב ולאישור.'],
+          ['האם אוכל לעדכן את האתר בעצמי?', 'כן. האתר נבנה עם מערכת ניהול תוכן שמאפשרת לערוך טקסטים, תמונות ודפים בלי לפנות למפתח בכל שינוי קטן. אם תרצו, אפשר גם לקבל הדרכה קצרה על הניהול או ליווי שוטף.'],
+          ['מי הבעלים של האתר?', 'אתם. הדומיין והתוכן רשומים על שמכם, ובסוף הפרויקט אתם מקבלים גישה מלאה לכל הרכיבים. אין נעילה לספק — אם יום אחד תרצו לעבוד עם מישהו אחר, הכל אצלכם.'],
+          ['האם האתר יהיה מותאם לנייד?', 'כן. העיצוב והבנייה רספונסיביים ונבדקים בגדלי מסך שונים, כי רוב המבקרים מגיעים מהטלפון.'],
+          ['מה עם SEO?', 'כל אתר נבנה עם תשתית SEO טכנית תקינה: מבנה כותרות, מהירות טעינה, מטא תגיות, מפת אתר וחיבור ל-Search Console. קידום שוטף הוא עבודה נפרדת — וגם עליה אפשר לדבר.'],
+          ['מה קורה אחרי שהאתר עולה לאוויר?', 'אתם יכולים לתחזק לבד דרך מערכת הניהול, לבקש עדכונים נקודתיים, או להסכים על ליווי שוטף. השקה היא לא סוף היחסים אלא תחילתם.'],
+        ],
+        link: { label: 'רשימת הבדיקות הטכנית שכל אתר צריך לעבור', href: '/posts/technical-seo-checklist' },
       },
     ],
     finalHeading: 'מה האתר שלכם צריך לעשות?',
@@ -445,9 +465,9 @@ export const SERVICES_EN: ServicePage[] = [
   {
     slug: 'websites',
     navLabel: 'Websites',
-    title: 'Website design and development for businesses',
+    title: 'Website design and development for small businesses',
     metaDescription:
-      'Website design and development for businesses with Isaac Feldman: definition, user experience, design and development. We start by understanding the business, define scope, and move through to launch.',
+      'Website design and development for small businesses with Isaac Feldman: custom design, a convenient CMS and solid technical SEO. We define the scope up front and move through to launch.',
     h1: 'A website that explains the business and makes it easy to get in touch',
     intro: [
       "I'm Isaac Feldman — a designer and developer. I build websites that help people understand what you offer, see your work, and know how to take the next step.",
@@ -497,6 +517,26 @@ export const SERVICES_EN: ServicePage[] = [
           'We talk about the business and the need, define a scope of work, and move through design and development with clear points for feedback and approval.',
         ],
         link: { label: 'See the projects', href: '/projects' },
+      },
+      {
+        heading: 'Leaving WordPress?',
+        paragraphs: [
+          'If the current site is built on WordPress and starting to feel heavy, slow or expensive to maintain — you can move to modern technology without losing your Google rankings. The migration includes preserving URLs with proper redirects, moving content, and verifying indexing after the switch.',
+        ],
+        link: { label: 'Guide: how to leave WordPress the right way', href: '/posts/escaping-wordpress' },
+      },
+      {
+        heading: 'Common questions',
+        faqs: [
+          ['How much does a small business website cost?', "There is no single price list, because websites differ widely: a focused business site costs less than an online store or a site with a booking system. That's why the work starts with a proposal that defines scope and price up front — you know exactly what you're getting and for how much, with no surprises mid-project."],
+          ['How long does it take to build a website?', 'It depends on the scope and how ready your content is. A focused business site can take a few weeks once the content is in place; more complex projects take longer. The proposal includes a timeline with clear feedback and approval points.'],
+          ['Can I update the site myself?', 'Yes. The site is built with a content management system that lets you edit texts, images and pages without calling a developer for every small change. If you like, you can also get a short walkthrough of the system or ongoing support.'],
+          ['Who owns the website?', 'You do. The domain and content are registered in your name, and at the end of the project you receive full access to every component. No vendor lock-in — if you ever want to work with someone else, everything stays with you.'],
+          ['Will the site work on mobile?', 'Yes. Design and development are responsive and tested across screen sizes, because most visitors arrive from phones.'],
+          ['What about SEO?', 'Every site is built with sound technical SEO: heading structure, loading speed, meta tags, a sitemap and a Search Console connection. Ongoing promotion is separate work — and we can talk about that too.'],
+          ['What happens after launch?', 'You can maintain the site yourself through the CMS, request one-off updates, or agree on ongoing support. Launch is the beginning of the relationship, not the end.'],
+        ],
+        link: { label: 'The technical checklist every site should pass', href: '/posts/technical-seo-checklist' },
       },
     ],
     finalHeading: 'What does your website need to do?',
