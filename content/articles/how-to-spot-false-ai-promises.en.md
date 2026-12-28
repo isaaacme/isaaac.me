@@ -118,6 +118,8 @@ You don't have to give up on AI to avoid false promises. You have to start small
 
 That way, even if the tool doesn't live up to the promise, you've lost a month of trial, not a year of contract.
 
+And if you haven't picked a first tool yet, the [starting-point questionnaire](/en/tools/ai-starter) suggests one tool and one small task you can test within a week — exactly the start-small-and-measurable approach.
+
 ---
 
 ## The bottom line

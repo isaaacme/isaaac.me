@@ -225,3 +225,5 @@ In the end, I do not think the goal is to get rid of WordPress at any cost. If W
 The real success of the AI revolution in the website world will not be measured only by how many people can build a site. It will also be measured by how many people can keep managing it independently the day after.
 
 **Build with AI. Manage without depending on it.**
+
+**If you are considering moving to a modern site** — I built a [free tool that estimates your site move](/en/tools/site-move), it is also worth reading the [technical SEO checklist](/en/posts/technical-seo-checklist), and you can always [talk to me about building a new site](/en/services/websites).

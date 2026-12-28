@@ -13,6 +13,8 @@ The need sounds different: "People ask us the same ten questions every day." "Vi
 
 When you start from the need, it's clearer whether AI is the answer, and which kind. And sometimes it turns out a better FAQ page solves the problem without any AI at all.
 
+And if you simply want to start using AI yourself, [I built a short questionnaire](/en/tools/ai-starter) that recommends a first tool and first task based on your work.
+
 ---
 
 <!--spot:talk-->

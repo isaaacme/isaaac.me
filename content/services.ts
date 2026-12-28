@@ -254,6 +254,7 @@ export const SERVICES_HE: ServicePage[] = [
           'סידור מידע והכנת מסמכים',
           'בניית תהליך עבודה שאפשר לחזור עליו ולבדוק',
         ],
+        link: { label: 'לא בטוחים באיזה כלי להתחיל? נסו את שאלון ההתחלה', href: '/tools/ai-starter' },
       },
       {
         heading: 'עובדים על משימה אמיתית',
@@ -636,6 +637,7 @@ export const SERVICES_EN: ServicePage[] = [
           'Organizing information and preparing documents',
           'Building a repeatable, verifiable workflow',
         ],
+        link: { label: 'Not sure which tool to start with? Try the starter questionnaire', href: '/en/tools/ai-starter' },
       },
       {
         heading: 'We work on a real task',

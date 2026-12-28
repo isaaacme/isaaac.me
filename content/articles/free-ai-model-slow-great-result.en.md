@@ -193,3 +193,5 @@ License, aspect ratio, file weight, and caption truth matter to me no less than 
 This experiment did not prove to me that a free model is always enough. It proved to me that a well-built prompt can give even a free model an excellent starting point, if I am willing to give it time.
 
 If you want to turn this kind of idea into a context document before opening a conversation, try the [Field Guide V2 context tool](/en/posts/field-guide-v2). And if the question is why “free” can still cost time and attention, I wrote about that in [How much does a token cost?](/en/posts/how-much-does-a-token-cost).
+
+And if you have not picked a first AI tool yet — the [starter questionnaire](/en/tools/ai-starter) suggests a personal starting point, including tools you can start with for free.

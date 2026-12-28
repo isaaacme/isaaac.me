@@ -106,6 +106,8 @@ So every automation needs three things:
 - **Build the simplest version**, and run it alongside the manual work for a week or two.
 - **Only then** move on to the next process.
 
+If you are not even sure which tool to start with, [the short questionnaire on this site](/en/tools/ai-starter) builds a personal starting point: one first tool and one first task for the week ahead.
+
 To describe the process in a form you can work with, I have [a short tool that turns a problem into a context document](/en/posts/field-guide-v2).
 
 ---
