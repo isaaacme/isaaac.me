@@ -69,7 +69,7 @@ Un CMS visual, para autoalojamiento y salida HTML portable
 
 - [Repositorio de código en GitHub](https://github.com/corebunch/instatic)
 
-- [Documentación oficial](https://instatic.com/docs)
+- [Documentación oficial](https://github.com/corebunch/instatic/tree/main/docs)
 
 Instatic es la herramienta que más cambió desde el primer borrador de este artículo, así que era importante volver a comprobarla. Es un editor visual y CMS open-source pensado para ejecutarse en tu infraestructura. Su afirmación central no es "quédate con nosotros", sino "el sitio lo tienes tú": diseñas en un canvas, pulsas publicar y archivos HTML simples se escriben en tu servidor. Puedes leerlos en View Source, copiarlos a cualquier host y conservarlos aunque dejes de usar la herramienta.
 

@@ -68,7 +68,7 @@ A visual CMS, for self-hosting and portable HTML output
 
 - [Code repository on GitHub](https://github.com/corebunch/instatic)
 
-- [Official docs](https://instatic.com/docs)
+- [Official docs](https://github.com/corebunch/instatic/tree/main/docs)
 
 Instatic is the tool that changed the most since this article's first draft, so it was important to re-check it. It's an open-source visual editor and CMS meant to run at your place. Its central claim isn't "stay with us" but "you hold the site": design on a canvas, hit publish, and plain HTML files are written to your server. You can read them in View Source, copy them to any host and keep them even if you stop using the tool.
 
