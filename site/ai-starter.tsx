@@ -342,6 +342,19 @@ export function AiStarter({ locale, resources }: { locale: Locale; resources: Co
     );
   }
 
+  const wantsGuidance = answers.learningFormats.includes('guidance');
+  const discoveryBlock = (
+    <section className="ai-starter__card ai-starter__discovery">
+      <div className="ai-starter__discovery-photo" aria-hidden="true">
+        <Image src="/images/isaac/portrait.webp" alt="" width={270} height={360} />
+      </div>
+      <div className="ai-starter__discovery-copy">
+        <h2>{wantsGuidance ? t.discoveryGuidedTitle : t.discoveryTitle}</h2>
+        <p>{wantsGuidance ? t.discoveryGuidedLead : t.discoveryLead}</p>
+      </div>
+      <Link className="btn btn--accent" href={localePath(locale, '/contact')} onClick={() => trackEvent('ai_wizard_discovery_click', { locale, guided: wantsGuidance })}>{t.discoveryCta}<ArrowRight size={18} aria-hidden="true" /></Link>
+    </section>
+  );
   const profileBadges = [
     ...answers.goals.map((goal) => optionLabel(questions[0], goal)),
     answers.role ? optionLabel(questions[1], answers.role) : '',
@@ -483,6 +496,8 @@ export function AiStarter({ locale, resources }: { locale: Locale; resources: Co
                   {profileBadges.length ? <div className="ai-starter__tags" aria-label={t.profileTitle}>{profileBadges.map((badge) => <span key={badge}>{badge}</span>)}</div> : null}
                 </section>
 
+                {wantsGuidance ? discoveryBlock : null}
+
                 {primaryTool ? (
                   <section className="ai-starter__card ai-starter__hero-tool">
                     <span className="ai-starter__role-chip ai-starter__role-chip--primary">{t.primaryBadge}</span>
@@ -587,16 +602,7 @@ export function AiStarter({ locale, resources }: { locale: Locale; resources: Co
 
                 <output className="ai-starter__copy-status" aria-live="polite">{copyNotice}</output>
 
-                <section className="ai-starter__card ai-starter__discovery">
-                  <div className="ai-starter__discovery-photo" aria-hidden="true">
-                    <Image src="/images/isaac/portrait.webp" alt="" width={270} height={360} />
-                  </div>
-                  <div className="ai-starter__discovery-copy">
-                    <h2>{t.discoveryTitle}</h2>
-                    <p>{t.discoveryLead}</p>
-                  </div>
-                  <Link className="btn btn--accent" href={localePath(locale, '/contact')} onClick={() => trackEvent('ai_wizard_discovery_click', { locale })}>{t.discoveryCta}<ArrowRight size={18} aria-hidden="true" /></Link>
-                </section>
+                {!wantsGuidance ? discoveryBlock : null}
               </div>
             ) : null}
           </div>
