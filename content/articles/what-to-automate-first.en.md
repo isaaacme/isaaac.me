@@ -108,6 +108,8 @@ So every automation needs three things:
 
 If you are not even sure which tool to start with, [the short questionnaire on this site](/en/tools/ai-starter) builds a personal starting point: one first tool and one first task for the week ahead.
 
+If you want a deeper picture of where AI fits a business — whether to learn it yourself or get advice — the [AI for Business](/services/ai-for-business) page collects practical examples and training paths.
+
 To describe the process in a form you can work with, I have [a short tool that turns a problem into a context document](/en/posts/field-guide-v2).
 
 ---

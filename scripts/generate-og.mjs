@@ -432,6 +432,31 @@ const PAGE_CARDS = {
     he: { eyebrow: 'משפטי', lines: [['מדיניות פרטיות.', 1]] },
     en: { eyebrow: 'LEGAL', lines: [['PRIVACY POLICY.', 1]] },
   },
+  'services-ai-for-business': {
+    spot: 'notebook',
+    he: { eyebrow: 'בינה מלאכותית לעסקים', lines: [['מה AI יכול לעשות', 0], ['בעסק שלכם, בפועל.', 1]] },
+    en: { eyebrow: 'AI FOR BUSINESS', lines: [['WHAT AI CAN ACTUALLY DO', 0], ['IN YOUR BUSINESS.', 1]] },
+  },
+  'services-ai-research': {
+    spot: 'signpost',
+    he: { eyebrow: 'מחקר עם AI', lines: [['ממידע', 0], ['לתובנות שאפשר לבדוק.', 1]] },
+    en: { eyebrow: 'AI RESEARCH', lines: [['FROM INFORMATION', 0], ['TO VERIFIABLE INSIGHTS.', 1]] },
+  },
+  'services-ai-marketing': {
+    spot: 'balloon',
+    he: { eyebrow: 'שיווק עם AI', lines: [['מתכנון תוכן', 0], ['לקמפיין שאפשר למדוד.', 1]] },
+    en: { eyebrow: 'AI MARKETING', lines: [['FROM CONTENT PLANNING', 0], ['TO MEASURABLE CAMPAIGNS.', 1]] },
+  },
+  'services-ai-web-development': {
+    spot: 'elevator',
+    he: { eyebrow: 'בניית אתרים עם AI', lines: [['לא רק לייצר אתר —', 0], ['לדעת לנהל אותו.', 1]] },
+    en: { eyebrow: 'BUILDING WEBSITES WITH AI', lines: [['NOT JUST GENERATING A SITE —', 0], ['LEARNING TO RUN IT.', 1]] },
+  },
+  'services-ai-training': {
+    spot: 'talk',
+    he: { eyebrow: 'isaaac/ai Education', lines: [['ללמוד AI', 0], ['דרך העבודה שלך.', 1]] },
+    en: { eyebrow: 'isaaac/ai Education', lines: [['LEARN AI', 0], ['THROUGH YOUR OWN WORK.', 1]] },
+  },
   accessibility: {
     spot: 'elevator',
     he: { eyebrow: 'נגישות', lines: [['הצהרת נגישות.', 1]] },

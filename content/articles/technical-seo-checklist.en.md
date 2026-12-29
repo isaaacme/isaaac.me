@@ -90,6 +90,8 @@ Speed tools, crawlers and Search Console look at different things.
 
 We can [schedule a conversation](/en/contact) and map the pages, redirects, indexing and measurement together, then translate it into a fix list ordered by impact, not by noise.
 
+SEO is one part of a complete marketing process. If you want to learn how to connect keyword research, content, social and measurement — the [AI Marketing](/services/ai-marketing) training path covers the whole process in ten personal lessons.
+
 ## Straight from Google
 
 - [How to build and submit a sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)

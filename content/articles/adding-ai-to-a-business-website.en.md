@@ -15,6 +15,8 @@ When you start from the need, it's clearer whether AI is the answer, and which k
 
 And if you simply want to start using AI yourself, [I built a short questionnaire](/en/tools/ai-starter) that recommends a first tool and first task based on your work.
 
+For a full guide to bringing AI into a business — including a personal training path — see the [AI for Business](/services/ai-for-business) page.
+
 ---
 
 <!--spot:talk-->

@@ -3,6 +3,7 @@ import { getArticles, getArticleSlugs, parseFrontmatter } from '@/content/articl
 import spanishVisualArticleRaw from '@/content/articles/vibe-coding-visual-website-builders.es.md?raw';
 import { projects } from '@/content/projects';
 import { SERVICES_HE } from '@/content/services';
+import { EDUCATION_SUBJECT_SLUGS } from '@/content/education';
 import { absoluteUrl, extraLanguageAlternates } from '@/lib/seo';
 import type { Locale } from '@/lib/locale';
 
@@ -82,6 +83,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...entries('/tools/site-move', 0.6),
     ...entries('/tools/ai-starter', 0.6),
     ...SERVICES_HE.flatMap((service) => entries(`/services/${service.slug}`, 0.8)),
+    ...EDUCATION_SUBJECT_SLUGS.flatMap((slug) => entries(`/services/${slug}`, 0.8)),
     ...entries('/locations/netanya', 0.8),
     ...projects.flatMap((p) => entries(`/projects/${p.slug}`, 0.7)),
     ...postSlugs.flatMap((slug) => {

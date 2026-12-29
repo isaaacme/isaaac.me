@@ -361,4 +361,7 @@ You barely need to remember anything. The goal is that next time the agent says:
 
 you won't think **what on earth did it just say?** but **okay. I know what it's talking about.**
 
+Want to learn this properly on a real project? The [Building Websites with AI](/services/ai-web-development) training path teaches exactly this — requirements, Vibe Coding, Git and CMS — in ten personal lessons.
+
+
 ---

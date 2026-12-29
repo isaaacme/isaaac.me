@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { SERVICES_GROUP_LABEL, getServices, servicePath } from '@/content/services';
+import { getEducationCopy } from '@/content/education';
 import { localePath, type Locale } from '@/lib/locale';
 
 export function ServicesDropdown({ locale }: { locale: Locale }) {
@@ -39,11 +40,27 @@ export function ServicesDropdown({ locale }: { locale: Locale }) {
     <details ref={ref} className="site-header__dropdown">
       <summary>{SERVICES_GROUP_LABEL[locale]}</summary>
       <div className="site-header__dropdown-menu">
-        {getServices(locale).map((service) => (
-          <Link key={service.slug} href={localePath(locale, servicePath(service.slug))}>
-            {service.navLabel}
+        <p className="site-header__dropdown-group">{locale === 'he' ? 'ללמוד AI' : 'Learn AI'}</p>
+        {getServices(locale)
+          .filter((service) => service.slug === 'ai-training')
+          .map((service) => (
+            <Link key={service.slug} href={localePath(locale, servicePath(service.slug))}>
+              {service.navLabel}
+            </Link>
+          ))}
+        {getEducationCopy(locale).hubs.map((hub) => (
+          <Link key={hub.slug} href={localePath(locale, `/services/${hub.slug}`)}>
+            {hub.navLabel}
           </Link>
         ))}
+        <p className="site-header__dropdown-group">{locale === 'he' ? 'שירותי ביצוע' : 'Implementation services'}</p>
+        {getServices(locale)
+          .filter((service) => service.slug !== 'ai-training')
+          .map((service) => (
+            <Link key={service.slug} href={localePath(locale, servicePath(service.slug))}>
+              {service.navLabel}
+            </Link>
+          ))}
       </div>
     </details>
   );

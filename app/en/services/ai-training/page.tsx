@@ -1,21 +1,20 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
 import { getCopy } from '@/content/copy';
-import { getService } from '@/content/services';
+import { getEducationCopy } from '@/content/education';
 import { pageMetadata } from '@/lib/seo';
-import { ServicePageView } from '@/site/service-page';
+import { EducationOverview } from '@/site/education-overview';
 
 const copy = getCopy('en');
-const service = getService('ai-training', 'en');
+const overview = getEducationCopy('en').overview;
 
 export const metadata: Metadata = pageMetadata({
   locale: 'en',
-  path: `/services/ai-training`,
-  title: service?.title ?? '',
-  description: service?.metaDescription ?? '',
+  path: '/services/ai-training',
+  title: overview.title,
+  description: overview.metaDescription,
+  image: `/og/services-ai-training-en.png`,
 });
 
 export default function Page() {
-  if (!service) notFound();
-  return <ServicePageView service={service} locale="en" copy={copy} />;
+  return <EducationOverview locale="en" copy={copy} />;
 }

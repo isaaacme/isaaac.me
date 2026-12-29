@@ -182,6 +182,8 @@ That's why the future isn't a choice between code and a visual editor. It's a sm
 
 If this distinction sounds basic, that's a good sign. It's also the difference between using AI to produce more screens, and building a workflow you can repeat. For a broader look at the role of design when AI enters the process, continue to the [field guide to designing with AI](/en/posts/ai-design-field-guide). For those building agents as part of the process, the [agent harness guide](/en/posts/pi-coding-agent-ai-agent-harness-local-models) explains how connecting a model to tools and files changes the work in practice.
 
+If you want to turn these capabilities into an organized skill — requirements, Vibe Coding, Git, CMS and publishing — there is the [Building Websites with AI](/services/ai-web-development) training path: ten personal lessons on your real project.
+
 ## Go deeper, verify, then choose
 
 ### Official sources

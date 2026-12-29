@@ -27,11 +27,14 @@ export function ContactModal({
   f,
   label,
   variant = 'btn btn--accent',
+  defaultMessage,
 }: {
   locale: Locale;
   f: FormCopy;
   label: string;
   variant?: string;
+  /** Pre-filled message textarea content, e.g. the training path the visitor asked about. */
+  defaultMessage?: string;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [status, setStatus] = useState<Status>('idle');
@@ -199,6 +202,7 @@ export function ContactModal({
                       aria-label={`${f.message} (${f.optional})`}
                       rows={1}
                       placeholder={f.sentence.messagePh}
+                      defaultValue={defaultMessage}
                     />{' '}
                     {f.sentence.s4}{' '}
                     <input
