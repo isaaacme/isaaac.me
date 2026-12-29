@@ -9,6 +9,9 @@ import {
 import { localePath } from '@/lib/locale';
 import { EduHero } from './edu-hero';
 import { FirstLessonBlock } from './first-lesson-block';
+import { EducationConversion, EducationRequestButton } from './education-conversion';
+import { getEducationOfferCopy } from '@/content/education-offer';
+import { EDUCATION_CONFIG } from '@/content/education';
 import type { Copy } from '@/content/copy';
 import type { Locale } from '@/lib/locale';
 import { absoluteUrl, siteUrl } from '@/lib/seo';
@@ -25,6 +28,9 @@ export function EducationOverview({
   const edu = getEducationCopy(locale);
   const overview = edu.overview;
   const ui = edu.ui;
+  const offer = getEducationOfferCopy(locale);
+  const prices = PATH_ORDER.map((id) => PATH_PRICES[id]);
+  const conversionPaths = PATH_ORDER.map((id) => ({ id, label: edu.paths[id].cardTitle.split('|')[0].trim() }));
   const arrow = locale === 'he' ? '←' : '→';
   const pageUrl = absoluteUrl(locale, '/services/ai-training');
 
@@ -81,7 +87,15 @@ export function EducationOverview({
         facts={edu.ui.heroFacts}
         notes={edu.ui.heroNotes}
         portraitAlt={edu.ui.portraitAlt}
-        primaryCta={{ label: overview.primaryCta, href: '#first-lesson' }}
+        primaryAction={<EducationRequestButton pathId="unsure" placement="hero" label={overview.primaryCta} />}
+        offer={[
+          offer.overviewOffer(
+            formatIls(Math.min(...prices), locale),
+            formatIls(Math.max(...prices), locale),
+            formatIls(EDUCATION_CONFIG.firstLessonIls, locale),
+          ),
+          ...(EDUCATION_CONFIG.introCreditEnabled ? [offer.creditShort] : []),
+        ]}
         secondaryCta={overview.secondaryCta}
         locale={locale}
       />
@@ -144,7 +158,6 @@ export function EducationOverview({
             ))}
             <FirstLessonBlock
               locale={locale}
-              f={copy.extra.form}
               selectorLabel={overview.pathSelectorLabel}
               unsureLabel={overview.unsureLabel}
               ctaLabel={overview.firstLessonCta}
@@ -209,6 +222,7 @@ export function EducationOverview({
           ))}
         </div>
       </nav>
+      <EducationConversion locale={locale} pathId={null} paths={conversionPaths} planHref="#paths" />
     </article>
     </div>
   );

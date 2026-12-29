@@ -15,6 +15,10 @@ export const EDUCATION_CONFIG = {
   lessonCount: 10,
   /** Owner approved 2026-12-28: first lesson counts as lesson 1 of 10 and is credited. */
   introCreditEnabled: true,
+  sessionMinutes: 60,
+  /** Feature toggles for the conversion experiments on the education pages. */
+  stickyCtaEnabled: true,
+  exitOffer: { enabled: true, minSeconds: 25, minScrollRatio: 0.35, cooldownDays: 7 },
 } as const;
 
 export const PATH_PRICES: Record<PathId, number> = {
@@ -264,10 +268,10 @@ const HE_HUBS: SubjectHub[] = [
     navLabel: 'AI לעסקים',
     title: 'בינה מלאכותית לעסקים — פתרונות, הדרכה וייעוץ',
     metaDescription: 'גלו איך בינה מלאכותית יכולה להשתלב בעסק: דוגמאות מעשיות, אבחון, הדרכה אישית, אוטומציה וייעוץ. התחילו ממשימה אחת.',
-    h1: 'מכניסים AI לעסק איפה שהוא באמת עוזר.',
-    h1Accent: 'איפה שהוא באמת עוזר.',
+    h1: 'בינה מלאכותית לעסקים, איפה שהיא באמת עוזרת',
+    h1Accent: 'איפה שהיא באמת עוזרת',
     hero: [
-      'ממפים עבודה חוזרת, בודקים מה חוסך מאמץ ובונים תהליך שאתם מבינים ושולטים בו.',
+      'מזהים עבודה חוזרת, בודקים מה משתלם לשנות ובונים תהליך שאתם מבינים ושולטים בו.',
     ],
     secondaryCta: { label: 'לנסות את AI Starter בחינם', href: '/tools/ai-starter' },
     useCasesHeading: 'איך זה נראה בפועל?',
@@ -352,12 +356,12 @@ const HE_HUBS: SubjectHub[] = [
     navLabel: 'AI למחקר',
     title: 'מחקר וניהול ידע עם בינה מלאכותית',
     metaDescription: 'למדו לעבוד עם AI במחקר, ניתוח מסמכים, הצלבת מקורות והפקת דוחות. דוגמאות מעשיות ומסלול הדרכה אישי.',
-    h1: 'מחקר עם AI. ראיות שאפשר לבדוק.',
-    h1Accent: 'ראיות שאפשר לבדוק.',
+    h1: 'מחקר עם בינה מלאכותית, עם ראיות שאפשר לבדוק',
+    h1Accent: 'עם ראיות שאפשר לבדוק',
     hero: [
-      'הופכים שאלה, מסמכים ומקורות לתהליך חקירה חוזר שאפשר לעמוד מאחוריו.',
+      'הופכים שאלה, מסמכים ומקורות לתהליך מחקר מסודר שאפשר לעמוד מאחוריו.',
     ],
-    secondaryCta: { label: 'למסלול ההכשרה במחקר', href: '#education' },
+    secondaryCta: { label: 'לראות את תוכנית המפגשים', href: '#education' },
     useCasesHeading: 'איך זה נראה בפועל?',
     useCasesIntro: 'ארבעה מצבי מחקר מוכרים — ומה קורה כשמכניסים AI לתהליך. לצד כל דוגמה כתוב גם מה נשאר באחריותכם.',
     situations: [
@@ -441,12 +445,12 @@ const HE_HUBS: SubjectHub[] = [
     navLabel: 'AI לשיווק',
     title: 'שיווק עם בינה מלאכותית — תוכן, SEO וקמפיינים',
     metaDescription: 'למדו לשלב AI במחקר קהל, כתיבה, תוכן ויזואלי, וידאו, SEO ותכנון קמפיינים. דוגמאות מעשיות ומסלול אישי.',
-    h1: 'מתחילים מהמסר שלכם, לא מעוד תוכן.',
-    h1Accent: 'לא מעוד תוכן.',
+    h1: 'שיווק עם AI שמתחיל מהמסר שלכם, לא מעוד תוכן',
+    h1Accent: 'לא מעוד תוכן',
     hero: [
-      'הופכים מחשבה אמיתית לתהליך שיווק ותוכן שמתאים למותג, מגיע לאנשים הנכונים ואפשר למדוד.',
+      'הופכים מחשבה מקורית לתהליך שיווק ותוכן שמתאים למותג ואפשר למדוד.',
     ],
-    secondaryCta: { label: 'למסלול ההכשרה בשיווק', href: '#education' },
+    secondaryCta: { label: 'לראות את תוכנית המפגשים', href: '#education' },
     useCasesHeading: 'איך זה נראה בפועל?',
     useCasesIntro: 'ארבעה מצבים שיווקיים מוכרים — ומה קורה כשמכניסים AI לתהליך. לצד כל דוגמה כתוב גם מה נשאר באחריותכם.',
     situations: [
@@ -530,12 +534,12 @@ const HE_HUBS: SubjectHub[] = [
     navLabel: 'AI לבניית אתרים',
     title: 'בניית אתרים עם בינה מלאכותית — Vibe Coding ו-CMS',
     metaDescription: 'למדו לבנות אתרים עם AI, לתכנן ולבדוק קוד, לעבוד עם Git, לחבר CMS ולהתכונן לפרסום ולתחזוקה עצמאית.',
-    h1: 'בונים עם AI. שולטים באתר גם ביום שאחרי.',
+    h1: 'בניית אתרים עם AI. שולטים באתר גם ביום שאחרי.',
     h1Accent: 'שולטים באתר גם ביום שאחרי.',
     hero: [
-      'לומדים לאפיין, לבנות, לנהל תוכן, לבדוק ולתחזק אתר קטן או אבטיפוס, בלי תלות בסוכן או ספק אחד.',
+      'לומדים לאפיין, לבנות, לערוך ולתחזק אתר או אבטיפוס קטן, בלי תלות בכלי או בספק אחד.',
     ],
-    secondaryCta: { label: 'למסלול ההכשרה בבניית אתרים', href: '#education' },
+    secondaryCta: { label: 'לראות את תוכנית המפגשים', href: '#education' },
     useCasesHeading: 'איך זה נראה בפועל?',
     useCasesIntro: 'ארבעה מצבים מוכרים מעולם בניית האתרים — ומה קורה כשמכניסים AI לתהליך. לצד כל דוגמה כתוב גם מה נשאר באחריותכם.',
     situations: [
@@ -656,7 +660,7 @@ const HE_OVERVIEW: HubLocaleCopy['overview'] = {
   ],
   firstLessonHeading: 'המפגש הראשון',
   firstLessonText: [
-    'מפגש אישי של שעה בזום, שבו מגדירים מטרה, מתנסים במשימה מעשית ומבינים איך אפשר לבנות תהליך עבודה שיתאים לך. מחיר המפגש 150 ₪, ללא התחייבות למסלול המלא.',
+    'הביאו משימה אחת. נבין את הבעיה, ננסה יחד דרך עבודה בעזרת AI ונבדוק מה כדאי לעשות בהמשך. שעה אחת, אחד על אחד, בזום. 150 ₪, בלי התחייבות למסלול המלא.',
     'אם תחליטו להמשיך, המפגש נספר כמפגש הראשון מתוך עשרה והתשלום מתקזז מהמחיר המלא. כל המפגשים מוקלטים — תקבלו גישה לערוץ יוטיוב פרטי משלכם עם ההקלטות וסיכום מוכן של כל מפגש.',
   ],
   firstLessonCta: 'לבקשת מפגש ראשון ב-150 ₪',
@@ -827,7 +831,7 @@ const EN_HUBS: SubjectHub[] = [
     h1: 'Put AI to work where it actually helps.',
     h1Accent: 'where it actually helps.',
     hero: [
-      'Map what repeats, test what saves effort and build a workflow you understand and control.',
+      'Identify recurring work, test what is worth changing and build a workflow you understand and control.',
     ],
     secondaryCta: { label: 'Try the free AI Starter', href: '/tools/ai-starter' },
     useCasesHeading: 'What does it look like in practice?',
@@ -915,9 +919,9 @@ const EN_HUBS: SubjectHub[] = [
     h1: 'Research with AI. Evidence you can verify.',
     h1Accent: 'Evidence you can verify.',
     hero: [
-      'Turn a real question, documents and sources into a repeatable investigation you can defend. Start by working through one question together.',
+      'Turn a real question, documents and sources into a repeatable investigation you can defend.',
     ],
-    secondaryCta: { label: 'Explore the AI Research training path', href: '#education' },
+    secondaryCta: { label: 'View the learning plan', href: '#education' },
     useCasesHeading: 'What does it look like in practice?',
     useCasesIntro: 'Four familiar research situations — and what happens when AI enters the process. Each example also states what stays in your hands.',
     situations: [
@@ -1004,9 +1008,9 @@ const EN_HUBS: SubjectHub[] = [
     h1: 'Start with your message, not more content.',
     h1Accent: 'not more content.',
     hero: [
-      'Turn real thinking into a content and marketing workflow that fits your brand, reaches the right people and can be measured.',
+      'Turn original thinking into a marketing workflow that fits your brand and can be measured.',
     ],
-    secondaryCta: { label: 'Explore the AI Marketing training path', href: '#education' },
+    secondaryCta: { label: 'View the learning plan', href: '#education' },
     useCasesHeading: 'What does it look like in practice?',
     useCasesIntro: 'Four familiar marketing situations — and what happens when AI enters the process. Each example also states what stays in your hands.',
     situations: [
@@ -1093,9 +1097,9 @@ const EN_HUBS: SubjectHub[] = [
     h1: 'Build with AI. Own what happens after launch.',
     h1Accent: 'Own what happens after launch.',
     hero: [
-      'Learn to specify, build, manage content, test and maintain a small site or prototype without relying on one agent or one vendor.',
+      'Learn to specify, build, edit and maintain a small site or prototype without relying on one tool or vendor.',
     ],
-    secondaryCta: { label: 'Explore the AI Web Development training path', href: '#education' },
+    secondaryCta: { label: 'View the learning plan', href: '#education' },
     useCasesHeading: 'What does it look like in practice?',
     useCasesIntro: 'Four familiar website-building situations — and what happens when AI enters the process. Each example also states what stays in your hands.',
     situations: [
@@ -1216,7 +1220,7 @@ const EN_OVERVIEW: HubLocaleCopy['overview'] = {
   ],
   firstLessonHeading: 'The first lesson',
   firstLessonText: [
-    'A personal one-hour Zoom session where we define a goal, practice a real task and understand how to build a workflow that fits you. The lesson costs 150 ILS, with no commitment to the full path.',
+    "Bring one task. We'll understand the problem, try a practical AI-assisted approach together and agree what makes sense next. 60 minutes, one-to-one over Zoom. ₪150, with no commitment to the full path.",
     'If you decide to continue, the lesson counts as the first of ten and the payment is credited toward the full price. Every session is recorded — you get access to your own private YouTube channel with all the recordings and a prepared summary of each lesson.',
   ],
   firstLessonCta: 'Request a first session — ₪150',

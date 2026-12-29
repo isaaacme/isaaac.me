@@ -9,7 +9,8 @@ import {
   type SubjectHub,
 } from '@/content/education';
 import { localePath } from '@/lib/locale';
-import { ContactModal } from './contact-modal';
+import { EducationConversion, EducationRequestButton } from './education-conversion';
+import { getEducationOfferCopy } from '@/content/education-offer';
 import { EduHero } from './edu-hero';
 import { SketchCheck, gear, circle, line } from './sketch';
 
@@ -33,16 +34,19 @@ export function SubjectHubPage({
   const edu = getEducationCopy(locale);
   const path = getEducationPath(hub.pathId, locale);
   const ui = edu.ui;
+  const offer = getEducationOfferCopy(locale);
+  const sample = offer.samples[hub.pathId];
+  const faqs = [...hub.faqs, ...offer.offerFaqs];
+  const conversionPaths = (['research', 'business', 'marketing', 'web-development'] as const).map((id) => ({
+    id,
+    label: edu.paths[id].cardTitle.split('|')[0].trim(),
+  }));
   const price = formatIls(PATH_PRICES[hub.pathId], locale);
   const firstLesson = formatIls(EDUCATION_CONFIG.firstLessonIls, locale);
   const balance = formatIls(balanceAfterFirstLesson(hub.pathId), locale);
   const arrow = locale === 'he' ? '←' : '→';
   const hubSiblings = edu.hubs.filter((sibling) => sibling.slug !== hub.slug);
   const pageUrl = absoluteUrl(locale, `/services/${hub.slug}`);
-  const firstLessonMessage =
-    locale === 'he'
-      ? `מעוניין/ת במפגש ראשון במסלול ${path.cardTitle.split('|')[0].trim()}`
-      : `Interested in a first lesson in the ${path.cardTitle.split('|')[0].trim()} path`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -79,12 +83,12 @@ export function SubjectHubPage({
           availability: 'https://schema.org/InStock',
         },
       },
-      ...(hub.faqs.length
+      ...(faqs.length
         ? [{
             '@type': 'FAQPage',
             '@id': `${pageUrl}#faq`,
             inLanguage: locale === 'he' ? 'he-IL' : 'en-US',
-            mainEntity: hub.faqs.map(([q, a]) => ({
+            mainEntity: faqs.map(([q, a]) => ({
               '@type': 'Question',
               name: q,
               acceptedAnswer: { '@type': 'Answer', text: a },
@@ -107,15 +111,11 @@ export function SubjectHubPage({
         facts={ui.heroFacts}
         notes={ui.heroNotes}
         portraitAlt={ui.portraitAlt}
-        primaryAction={
-          <ContactModal
-            locale={locale}
-            f={copy.extra.form}
-            label={path.ctaStart}
-            variant="btn btn--accent"
-            defaultMessage={firstLessonMessage}
-          />
-        }
+        primaryAction={<EducationRequestButton pathId={hub.pathId} placement="hero" label={path.ctaStart} />}
+        offer={[
+          offer.heroOffer(price, firstLesson),
+          ...(EDUCATION_CONFIG.introCreditEnabled ? [offer.creditShort] : []),
+        ]}
         secondaryCta={hub.secondaryCta}
         locale={locale}
       />
@@ -156,52 +156,57 @@ export function SubjectHubPage({
         </div>
       </section>
 
-      <section className="service-page__section" data-reveal>
+      <section id="sample" className="service-page__section" data-reveal>
         <div className="service-page__section-body">
-          <div className="hub-explorer">
-            <h2 className="service-page__h2">{hub.explorer.heading}</h2>
-            {hub.explorer.text ? <p className="service-page__p">{hub.explorer.text}</p> : null}
-            {hub.explorer.items ? (
-              <ul className="service-page__bullets hub-explorer__items">
-                {hub.explorer.items.map((item) => (
-                  <li key={item}><span>{item}</span></li>
-                ))}
+          <h2 className="service-page__h2">{offer.sampleHeading}</h2>
+          <p className="hub-sample__label">{offer.sampleLabel}</p>
+          <div className="hub-sample">
+            <div className="hub-sample__compare">
+              <p className="hub-sample__before"><strong>{offer.beforeLabel}:</strong> {sample.before}</p>
+              <p className="hub-sample__after"><strong>{offer.afterLabel}:</strong> {sample.after}</p>
+            </div>
+            <div className="hub-sample__artifact">
+              <h3 className="hub-sample__artifact-title">{sample.artifactHeading}</h3>
+              <ul>
+                {sample.artifact.map((item) => <li key={item}>{item}</li>)}
               </ul>
-            ) : null}
-            <p className="service-page__hero-cta">
-              {hub.explorer.href.startsWith('#') ? (
-                <a className="btn btn--accent" href={hub.explorer.href}>{hub.explorer.ctaLabel} {arrow}</a>
-              ) : (
-                <Link className="btn btn--accent" href={localePath(locale, hub.explorer.href)}>
-                  {hub.explorer.ctaLabel} {arrow}
-                </Link>
-              )}
-            </p>
+            </div>
           </div>
         </div>
       </section>
 
       <section className="service-page__section" data-reveal>
         <div className="service-page__section-body">
-          <h2 className="service-page__h2">{hub.routesHeading}</h2>
-          <ul className="service-page__cards hub-routes">
-            {hub.routes.map((route) => (
-              <li key={route.title} className="service-page__card hub-route">
-                <span className="service-page__card-head">
-                  <BulletIcon name={route.icon} />
-                  <strong className="service-page__card-title">{route.title}</strong>
-                </span>
-                <span className="service-page__card-text">{route.text}</span>
-                {route.href.startsWith('#') ? (
-                  <a className="hub-route__link" href={route.href}>{route.ctaLabel} {arrow}</a>
-                ) : (
-                  <Link className="hub-route__link" href={localePath(locale, route.href)}>
-                    {route.ctaLabel} {arrow}
-                  </Link>
-                )}
+          <h2 className="service-page__h2">{hub.proofHeading}</h2>
+          {hub.proofNote ? <p className="service-page__p hub-proof__note">{hub.proofNote}</p> : null}
+          <ul className="hub-proof__links">
+            {hub.proofLinks.map((link) => (
+              <li key={link.href}>
+                <Link className="service-page__inline-link" href={localePath(locale, link.href)}>
+                  {link.label} {arrow}
+                </Link>
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section id="first-session" className="service-page__section" data-reveal>
+        <div className="service-page__section-body">
+          <div className="hub-explorer hub-trial">
+            <h2 className="service-page__h2">{offer.firstSession.heading}</h2>
+            <p className="service-page__p">{offer.firstSession.text}</p>
+            <ul className="service-page__bullets">
+              {offer.firstSession.points(firstLesson).map((point) => (
+                <li key={point}><span>{point}</span></li>
+              ))}
+            </ul>
+            <p className="service-page__p hub-trial__note">{offer.firstSession.realistic}</p>
+            {EDUCATION_CONFIG.introCreditEnabled ? <p className="service-page__p hub-trial__note">{offer.creditShort}</p> : null}
+            <p className="service-page__hero-cta">
+              <EducationRequestButton pathId={hub.pathId} placement="trial" label={path.ctaStart} />
+            </p>
+          </div>
         </div>
       </section>
 
@@ -253,30 +258,8 @@ export function SubjectHubPage({
           </div>
 
           <p className="service-page__hero-cta">
-            <ContactModal
-              locale={locale}
-              f={copy.extra.form}
-              label={path.ctaStart}
-              variant="btn btn--accent"
-              defaultMessage={firstLessonMessage}
-            />
+            <EducationRequestButton pathId={hub.pathId} placement="pricing" label={path.ctaStart} />
           </p>
-        </div>
-      </section>
-
-      <section className="service-page__section" data-reveal>
-        <div className="service-page__section-body">
-          <h2 className="service-page__h2">{hub.proofHeading}</h2>
-          {hub.proofNote ? <p className="service-page__p hub-proof__note">{hub.proofNote}</p> : null}
-          <ul className="hub-proof__links">
-            {hub.proofLinks.map((link) => (
-              <li key={link.href}>
-                <Link className="service-page__inline-link" href={localePath(locale, link.href)}>
-                  {link.label} {arrow}
-                </Link>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
@@ -284,7 +267,7 @@ export function SubjectHubPage({
         <div className="service-page__section-body">
           <h2 className="service-page__h2">{hub.faqHeading}</h2>
           <div className="neta-faq__list service-faq">
-            {hub.faqs.map(([q, a]) => (
+            {faqs.map(([q, a]) => (
               <details key={q} className="neta-faq__item">
                 <summary>{q}</summary>
                 <p>{a}</p>
@@ -298,8 +281,57 @@ export function SubjectHubPage({
         <h2 className="service-page__h2">{hub.finalHeading}</h2>
         <p className="service-page__p">{hub.finalParagraph}</p>
         <p className="service-page__hero-cta">
-          <ContactModal locale={locale} f={copy.extra.form} label={hub.finalCta} variant="btn btn--accent" />
+          <EducationRequestButton pathId={hub.pathId} placement="final" label={path.ctaStart} />
         </p>
+      </section>
+
+      <section className="service-page__section" data-reveal>
+        <div className="service-page__section-body">
+          <div className="hub-explorer">
+            <h2 className="service-page__h2">{hub.explorer.heading}</h2>
+            {hub.explorer.text ? <p className="service-page__p">{hub.explorer.text}</p> : null}
+            {hub.explorer.items ? (
+              <ul className="service-page__bullets hub-explorer__items">
+                {hub.explorer.items.map((item) => (
+                  <li key={item}><span>{item}</span></li>
+                ))}
+              </ul>
+            ) : null}
+            <p className="service-page__hero-cta">
+              {hub.explorer.href.startsWith('#') ? (
+                <a className="btn btn--accent" href={hub.explorer.href}>{hub.explorer.ctaLabel} {arrow}</a>
+              ) : (
+                <Link className="btn btn--accent" href={localePath(locale, hub.explorer.href)}>
+                  {hub.explorer.ctaLabel} {arrow}
+                </Link>
+              )}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="service-page__section" data-reveal>
+        <div className="service-page__section-body">
+          <h2 className="service-page__h2">{hub.routesHeading}</h2>
+          <ul className="service-page__cards hub-routes">
+            {hub.routes.map((route) => (
+              <li key={route.title} className="service-page__card hub-route">
+                <span className="service-page__card-head">
+                  <BulletIcon name={route.icon} />
+                  <strong className="service-page__card-title">{route.title}</strong>
+                </span>
+                <span className="service-page__card-text">{route.text}</span>
+                {route.href.startsWith('#') ? (
+                  <a className="hub-route__link" href={route.href}>{route.ctaLabel} {arrow}</a>
+                ) : (
+                  <Link className="hub-route__link" href={localePath(locale, route.href)}>
+                    {route.ctaLabel} {arrow}
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <nav className="service-page__related" aria-label={edu.overview.relatedHeading} data-reveal>
@@ -317,6 +349,7 @@ export function SubjectHubPage({
           </Link>
         </div>
       </nav>
+      <EducationConversion locale={locale} pathId={hub.pathId} paths={conversionPaths} planHref="#education" />
     </article>
     </div>
   );
