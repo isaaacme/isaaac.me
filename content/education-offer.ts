@@ -63,6 +63,8 @@ export type EducationOfferCopy = {
     dismiss: string;
   };
   overviewTopic: string;
+  bandTitle: string;
+  cardCta: string;
 };
 
 const HE: EducationOfferCopy = {
@@ -171,6 +173,8 @@ const HE: EducationOfferCopy = {
     dismiss: 'לא עכשיו',
   },
   overviewTopic: 'הכשרת AI',
+  bandTitle: 'מוכנים להתחיל? הביאו משימה אחת.',
+  cardCta: 'מפגש ראשון ב-150 ₪',
 };
 
 const EN: EducationOfferCopy = {
@@ -279,6 +283,8 @@ const EN: EducationOfferCopy = {
     dismiss: 'Not now',
   },
   overviewTopic: 'AI training',
+  bandTitle: 'Ready to start? Bring one task.',
+  cardCta: 'First session — ₪150',
 };
 
 export const getEducationOfferCopy = (locale: Locale) => (locale === 'he' ? HE : EN);

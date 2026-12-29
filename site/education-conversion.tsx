@@ -66,7 +66,7 @@ export function EducationRequestButton({
   pathId,
   placement,
   label,
-  className = 'btn btn--accent',
+  className = 'btn btn--accent edu-cta',
 }: {
   pathId: Choice;
   placement: Placement;
@@ -80,8 +80,38 @@ export function EducationRequestButton({
       data-edu-cta={placement}
       onClick={() => openEducationRequest({ pathId, placement })}
     >
-      {label}
+      <span>{label}</span>
+      <span className="edu-cta__arrow" aria-hidden="true">
+        <svg viewBox="0 0 16 16" fill="none">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </span>
     </button>
+  );
+}
+
+/** High-contrast offer band with the first-session button. */
+export function EducationCtaBand({
+  title,
+  lines,
+  pathId,
+  placement,
+  label,
+}: {
+  title: string;
+  lines: string[];
+  pathId: Choice;
+  placement: Placement;
+  label: string;
+}) {
+  return (
+    <div className="edu-cta-band">
+      <div className="edu-cta-band__text">
+        <p className="edu-cta-band__title">{title}</p>
+        {lines.map((line) => <p key={line}>{line}</p>)}
+      </div>
+      <EducationRequestButton pathId={pathId} placement={placement} label={label} className="btn edu-cta edu-cta--invert" />
+    </div>
   );
 }
 

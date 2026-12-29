@@ -9,7 +9,7 @@ import {
   type SubjectHub,
 } from '@/content/education';
 import { localePath } from '@/lib/locale';
-import { EducationConversion, EducationRequestButton } from './education-conversion';
+import { EducationConversion, EducationCtaBand, EducationRequestButton } from './education-conversion';
 import { getEducationOfferCopy } from '@/content/education-offer';
 import { EduHero } from './edu-hero';
 import { SketchCheck, gear, circle, line } from './sketch';
@@ -43,6 +43,10 @@ export function SubjectHubPage({
   }));
   const price = formatIls(PATH_PRICES[hub.pathId], locale);
   const firstLesson = formatIls(EDUCATION_CONFIG.firstLessonIls, locale);
+  const bandLines = [
+    offer.heroOffer(price, firstLesson),
+    ...(EDUCATION_CONFIG.introCreditEnabled ? [offer.creditShort] : []),
+  ];
   const balance = formatIls(balanceAfterFirstLesson(hub.pathId), locale);
   const arrow = locale === 'he' ? '←' : '→';
   const hubSiblings = edu.hubs.filter((sibling) => sibling.slug !== hub.slug);
@@ -172,6 +176,7 @@ export function SubjectHubPage({
               </ul>
             </div>
           </div>
+          <EducationCtaBand title={offer.bandTitle} lines={[offer.firstSession.points(firstLesson).join(' · ')]} pathId={hub.pathId} placement="sample" label={path.ctaStart} />
         </div>
       </section>
 
@@ -257,9 +262,7 @@ export function SubjectHubPage({
             ))}
           </div>
 
-          <p className="service-page__hero-cta">
-            <EducationRequestButton pathId={hub.pathId} placement="pricing" label={path.ctaStart} />
-          </p>
+          <EducationCtaBand title={offer.bandTitle} lines={bandLines} pathId={hub.pathId} placement="pricing" label={path.ctaStart} />
         </div>
       </section>
 
@@ -277,11 +280,11 @@ export function SubjectHubPage({
         </div>
       </section>
 
-      <section className="service-page__final" data-reveal>
+      <section className="service-page__final edu-final" data-reveal>
         <h2 className="service-page__h2">{hub.finalHeading}</h2>
         <p className="service-page__p">{hub.finalParagraph}</p>
         <p className="service-page__hero-cta">
-          <EducationRequestButton pathId={hub.pathId} placement="final" label={path.ctaStart} />
+          <EducationRequestButton pathId={hub.pathId} placement="final" label={path.ctaStart} className="btn edu-cta edu-cta--invert" />
         </p>
       </section>
 

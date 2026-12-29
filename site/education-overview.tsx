@@ -9,7 +9,7 @@ import {
 import { localePath } from '@/lib/locale';
 import { EduHero } from './edu-hero';
 import { FirstLessonBlock } from './first-lesson-block';
-import { EducationConversion, EducationRequestButton } from './education-conversion';
+import { EducationConversion, EducationCtaBand, EducationRequestButton } from './education-conversion';
 import { getEducationOfferCopy } from '@/content/education-offer';
 import { EDUCATION_CONFIG } from '@/content/education';
 import type { Copy } from '@/content/copy';
@@ -122,9 +122,12 @@ export function EducationOverview({
                     {' · '}
                     {formatIls(PATH_PRICES[pathId], locale)}
                   </p>
-                  <Link className="btn btn--ghost hub-path__cta" href={href}>
-                    {ui.viewPlanCta} {arrow}
-                  </Link>
+                  <div className="hub-path__actions">
+                    <EducationRequestButton pathId={pathId} placement="overview" label={offer.cardCta} className="btn btn--accent edu-cta edu-cta--sm" />
+                    <Link className="btn btn--ghost hub-path__cta" href={href}>
+                      {ui.viewPlanCta} {arrow}
+                    </Link>
+                  </div>
                 </li>
               );
             })}
@@ -192,6 +195,20 @@ export function EducationOverview({
               </details>
             ))}
           </div>
+          <EducationCtaBand
+            title={offer.bandTitle}
+            lines={[
+              offer.overviewOffer(
+                formatIls(Math.min(...prices), locale),
+                formatIls(Math.max(...prices), locale),
+                formatIls(EDUCATION_CONFIG.firstLessonIls, locale),
+              ),
+              ...(EDUCATION_CONFIG.introCreditEnabled ? [offer.creditShort] : []),
+            ]}
+            pathId="unsure"
+            placement="final"
+            label={overview.primaryCta}
+          />
         </div>
       </section>
 
