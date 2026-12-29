@@ -107,7 +107,15 @@ export function SubjectHubPage({
         facts={ui.heroFacts}
         notes={ui.heroNotes}
         portraitAlt={ui.portraitAlt}
-        primaryCta={hub.primaryCta}
+        primaryAction={
+          <ContactModal
+            locale={locale}
+            f={copy.extra.form}
+            label={path.ctaStart}
+            variant="btn btn--accent"
+            defaultMessage={firstLessonMessage}
+          />
+        }
         secondaryCta={hub.secondaryCta}
         locale={locale}
       />
@@ -239,7 +247,7 @@ export function SubjectHubPage({
                   {' '}
                   {lesson.title}
                 </summary>
-                <p>{lesson.description}</p>
+                <p><strong>{ui.outcomeLabel}:</strong> {lesson.description}</p>
               </details>
             ))}
           </div>

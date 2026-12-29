@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { rect, line } from './sketch';
@@ -13,6 +14,7 @@ export function EduHero({
   notes,
   portraitAlt,
   primaryCta,
+  primaryAction,
   secondaryCta,
   locale,
 }: {
@@ -22,7 +24,9 @@ export function EduHero({
   facts: string[];
   notes: [string, string, string];
   portraitAlt: string;
-  primaryCta: EduHeroCta;
+  primaryCta?: EduHeroCta;
+  /** Rendered instead of `primaryCta`, e.g. a dialog trigger. */
+  primaryAction?: ReactNode;
   secondaryCta: EduHeroCta;
   locale: Locale;
 }) {
@@ -53,7 +57,7 @@ export function EduHero({
           <p key={paragraph.slice(0, 24)} className="edu-hero__lead">{paragraph}</p>
         ))}
         <p className="edu-hero__ctas">
-          {renderCta(primaryCta, 'btn btn--accent')}
+          {primaryAction ?? (primaryCta ? renderCta(primaryCta, 'btn btn--accent') : null)}
           {renderCta(secondaryCta, 'btn btn--ghost')}
         </p>
         <ul className="edu-hero__facts">

@@ -81,7 +81,7 @@ export function EducationOverview({
         facts={edu.ui.heroFacts}
         notes={edu.ui.heroNotes}
         portraitAlt={edu.ui.portraitAlt}
-        primaryCta={{ label: overview.primaryCta, href: '#paths' }}
+        primaryCta={{ label: overview.primaryCta, href: '#first-lesson' }}
         secondaryCta={overview.secondaryCta}
         locale={locale}
       />
