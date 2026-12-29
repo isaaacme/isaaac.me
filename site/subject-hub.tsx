@@ -116,37 +116,35 @@ export function SubjectHubPage({
         <div className="service-page__section-body">
           <h2 className="service-page__h2">{hub.useCasesHeading}</h2>
           {hub.useCasesIntro ? <p className="service-page__p">{hub.useCasesIntro}</p> : null}
-          <div className="hub-strip-bleed">
-            <ul className="hub-strip">
-              {hub.situations.map((entry) => (
-                <li key={entry.situation} className="hub-card">
-                  <h3 className="hub-card__title">
-                    {entry.situation}
-                    <svg className="hub-card__underline" viewBox="0 0 120 12" aria-hidden="true">
-                      <path d={titleUnderline} pathLength={1} />
+          <ul className="hub-strip">
+            {hub.situations.map((entry) => (
+              <li key={entry.situation} className="hub-card">
+                <h3 className="hub-card__title">
+                  {entry.situation}
+                  <svg className="hub-card__underline" viewBox="0 0 120 12" aria-hidden="true">
+                    <path d={titleUnderline} pathLength={1} />
+                  </svg>
+                </h3>
+                <div className="hub-card__zone hub-card__zone--ai">
+                  <span className="hub-card__label">
+                    <svg className="sk sk--icon hub-card__icon" viewBox="0 0 48 48" aria-hidden="true">
+                      <path className="sk-ink" d={gearPath} pathLength={1} style={{ strokeWidth: 3.4 }} />
+                      <path className="sk-ink" d={gearHub} pathLength={1} style={{ strokeWidth: 3 }} />
                     </svg>
-                  </h3>
-                  <div className="hub-card__zone hub-card__zone--ai">
-                    <span className="hub-card__label">
-                      <svg className="sk sk--icon hub-card__icon" viewBox="0 0 48 48" aria-hidden="true">
-                        <path className="sk-ink" d={gearPath} pathLength={1} style={{ strokeWidth: 3.4 }} />
-                        <path className="sk-ink" d={gearHub} pathLength={1} style={{ strokeWidth: 3 }} />
-                      </svg>
-                      {ui.aiWorkflowLabel}
-                    </span>
-                    <p className="hub-card__text">{entry.aiWorkflow}</p>
-                  </div>
-                  <div className="hub-card__zone hub-card__zone--human">
-                    <span className="hub-card__label">
-                      <SketchCheck className="hub-card__icon" />
-                      {ui.humanLabel}
-                    </span>
-                    <p className="hub-card__text">{entry.humanResponsibility}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
+                    {ui.aiWorkflowLabel}
+                  </span>
+                  <p className="hub-card__text">{entry.aiWorkflow}</p>
+                </div>
+                <div className="hub-card__zone hub-card__zone--human">
+                  <span className="hub-card__label">
+                    <SketchCheck className="hub-card__icon" />
+                    {ui.humanLabel}
+                  </span>
+                  <p className="hub-card__text">{entry.humanResponsibility}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

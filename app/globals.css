@@ -5060,26 +5060,17 @@ a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
   letter-spacing: 0.02em;
   color: var(--accent-deep);
 }
-/* horizontal handoff strip: each card splits machine work / human judgment */
-.hub-strip-bleed {
-  margin-inline-end: min(0px, calc(50% - 50vw));
-}
+/* handoff cards: each card splits machine work / human judgment */
 .hub-strip {
   list-style: none;
   margin: 18px 0 8px;
   padding: 10px 4px 22px;
-  padding-inline-end: clamp(28px, 8vw, 120px);
-  display: flex;
-  align-items: stretch;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: thin;
-  scrollbar-color: var(--line-light) transparent;
 }
 .hub-card {
-  flex: 0 0 clamp(272px, 76vw, 330px);
-  scroll-snap-align: start;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -5144,8 +5135,8 @@ a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
   font-size: 14.5px;
   line-height: 1.65;
 }
-@media (max-width: 720px) {
-  .hub-card { flex-basis: clamp(260px, 82vw, 320px); }
+@media (max-width: 560px) {
+  .hub-strip { grid-template-columns: 1fr; }
 }
 .hub-explorer {
   padding: 24px;
