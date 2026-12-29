@@ -8,8 +8,11 @@ import type { PathId } from './education';
  */
 
 export type PathSample = {
-  before: string;
-  after: string;
+  heading?: string;
+  scenario?: { title: string; text: string };
+  table?: { caption: string; head: string[]; rows: string[][] };
+  before?: string;
+  after?: string;
   artifactHeading: string;
   artifact: string[];
 };
@@ -28,6 +31,7 @@ export type EducationOfferCopy = {
     text: string;
     points: (first: string) => string[];
     realistic: string;
+    byPath?: Partial<Record<PathId, { text: string; realistic: string }>>;
   };
   offerFaqs: [string, string][];
   request: {
@@ -77,14 +81,26 @@ const HE: EducationOfferCopy = {
   afterLabel: 'אחרי',
   samples: {
     research: {
-      before: 'שאלה פתוחה, עשרות לשוניות וסיכום של צ׳אט שאי אפשר לבדוק.',
-      after: 'כל טענה בדוח מקושרת למקור, נבדקה ומסומנת ברמת הוודאות שלה.',
-      artifactHeading: 'שורה אחת בטבלת הראיות',
+      heading: 'תוצר שאפשר להשתמש בו גם מחר',
+      scenario: {
+        title: 'דוגמה להמחשה: בחירת ספק לפרויקט',
+        text: 'במקום לסכם כמה הצעות ולקבל דירוג כללי מה-AI, נבנה השוואה שמבדילה בין מה שהספק כתב, מה שאפשר לאמת, ומה שחסר כדי לקבל החלטה. למשל, ספק אחד מציין תחזוקה בתכולת ההצעה, ואצל אחר לא ברור אם התמיכה כלולה. הפער מסומן כשאלה להמשך בירור, לא כהנחה.',
+      },
+      table: {
+        caption: 'קטע מטבלת הממצאים',
+        head: ['נושא', 'ספק א׳', 'ספק ב׳'],
+        rows: [
+          ['תחזוקה', 'כלולה, לפי ההצעה (טענת ספק)', 'לא צוין בהצעה'],
+          ['מקור ותאריך', 'הצעת מחיר, עמ׳ 3', 'הצעת מחיר, ללא פירוט'],
+          ['סטטוס', 'לאמת בחוזה', 'שאלה פתוחה לספק'],
+        ],
+      },
+      artifactHeading: 'מה מקבלים בסוף',
       artifact: [
-        'טענה: המתחרה העלה מחירים השנה',
-        'מקור: עמוד המחירון שלו, שמור עם תאריך',
-        'אימות: הושווה לגרסה קודמת בארכיון',
-        'אי-ודאות: לא ברור אם המחיר כולל מע״מ',
+        'מסמך הקשר שמסביר את מטרת המחקר.',
+        'טבלת ממצאים עם מקורות ותאריכים.',
+        'שאלות פתוחות והבחנה בין עובדות למסקנות.',
+        'דוח קצר שאפשר להציג, לעדכן ולהעביר לאדם נוסף או לכלי AI אחר.',
       ],
     },
     business: {
@@ -129,6 +145,12 @@ const HE: EducationOfferCopy = {
     text: 'הביאו משימה אחת. נבין את הבעיה, ננסה יחד דרך עבודה בעזרת AI ונבדוק מה כדאי לעשות בהמשך.',
     points: (first) => ['שעה אחת, אחד על אחד, בזום', `${first}, בלי התחייבות להמשך`, 'עובדים על משימה אמיתית שלכם'],
     realistic: 'בשעה אחת לא מסיימים אתר, קמפיין, אוטומציה או דוח שלמים. יוצאים עם כיוון ברור וצעד הבא.',
+    byPath: {
+      research: {
+        text: 'הביאו שאלה אמיתית שאתם מנסים לענות עליה, דוח שצריך להבין או כמה מקורות שתרצו להשוות. נעבוד יחד במשך שעה, נגדיר את המחקר, ננסה דרך עבודה מתאימה ונבדוק ממצא ראשון ככל שהמקורות מאפשרים. בסוף תדעו מה הצעד הבא, גם אם לא תמשיכו למסלול המלא.',
+        realistic: 'היקף התוצאה תלוי בנושא ובגישה למקורות. אין הבטחה להשלמת מחקר מורכב במפגש אחד.',
+      },
+    },
   },
   offerFaqs: [
     ['מה קורה במפגש הראשון?', 'מביאים משימה אחת, מבינים את הבעיה, מנסים יחד דרך עבודה בעזרת AI ומחליטים מה כדאי לעשות בהמשך. שעה אחת בזום, 150 ₪.'],
@@ -187,14 +209,26 @@ const EN: EducationOfferCopy = {
   afterLabel: 'After',
   samples: {
     research: {
-      before: 'An open question, dozens of tabs and a chatbot summary nobody can check.',
-      after: 'Every claim in the report links to a source, has been checked and is marked with its level of certainty.',
-      artifactHeading: 'One row of the evidence register',
+      heading: 'A result you can use tomorrow',
+      scenario: {
+        title: 'Illustrative scenario: selecting a supplier for a project',
+        text: "Instead of summarizing several proposals and accepting AI's overall ranking, we build a comparison that distinguishes vendor claims, evidence and information still needed to decide. For example, one proposal lists maintenance as included while another does not say whether support is included. The gap becomes a question to resolve, not an assumption.",
+      },
+      table: {
+        caption: 'Excerpt from the findings register',
+        head: ['Topic', 'Vendor A', 'Vendor B'],
+        rows: [
+          ['Maintenance', 'Included, per the proposal (vendor claim)', 'Not mentioned in the proposal'],
+          ['Source and date', 'Quote, page 3', 'Quote, no detail'],
+          ['Status', 'Verify in the contract', 'Open question for the vendor'],
+        ],
+      },
+      artifactHeading: 'What you end up with',
       artifact: [
-        'Claim: the competitor raised prices this year',
-        'Source: their pricing page, saved with a date',
-        'Verification: compared with an archived version',
-        'Uncertainty: unclear whether the price includes VAT',
+        'Context document explaining the purpose of the research.',
+        'Findings register with sources and dates.',
+        'Open questions and a clear distinction between facts and conclusions.',
+        'Concise report you can present, update or hand to another person or AI tool.',
       ],
     },
     business: {
@@ -239,6 +273,12 @@ const EN: EducationOfferCopy = {
     text: "Bring one task. We'll understand the problem, try a practical AI-assisted approach together and agree what makes sense next.",
     points: (first) => ['60 minutes, one-to-one over Zoom', `${first}, no obligation to continue`, 'We work on a real task of yours'],
     realistic: "One hour won't produce a finished website, campaign, automation or report. You leave with a clear direction and a next step.",
+    byPath: {
+      research: {
+        text: "Bring a real question, a report you need to understand or sources you would like to compare. In one hour, we define the research, try a suitable approach and check a first finding where the sources permit. You'll know what to do next, even if you don't continue with the full path.",
+        realistic: 'The result depends on the subject and on access to sources. Complex research cannot be promised in one session.',
+      },
+    },
   },
   offerFaqs: [
     ['What happens in the first session?', "You bring one task. We understand the problem, try a practical AI-assisted approach together and agree what makes sense next. 60 minutes over Zoom, ₪150."],

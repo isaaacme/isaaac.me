@@ -36,6 +36,7 @@ export function SubjectHubPage({
   const ui = edu.ui;
   const offer = getEducationOfferCopy(locale);
   const sample = offer.samples[hub.pathId];
+  const firstSessionCopy = offer.firstSession.byPath?.[hub.pathId] ?? offer.firstSession;
   const faqs = [...hub.faqs, ...offer.offerFaqs];
   const conversionPaths = (['research', 'business', 'marketing', 'web-development'] as const).map((id) => ({
     id,
@@ -160,15 +161,51 @@ export function SubjectHubPage({
         </div>
       </section>
 
+      {hub.why ? (
+        <section className="service-page__section" data-reveal>
+          <div className="service-page__section-body">
+            <h2 className="service-page__h2">{hub.why.heading}</h2>
+            {hub.why.paragraphs.map((paragraph) => (
+              <p key={paragraph.slice(0, 24)} className="service-page__p">{paragraph}</p>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
       <section id="sample" className="service-page__section" data-reveal>
         <div className="service-page__section-body">
-          <h2 className="service-page__h2">{offer.sampleHeading}</h2>
+          <h2 className="service-page__h2">{sample.heading ?? offer.sampleHeading}</h2>
           <p className="hub-sample__label">{offer.sampleLabel}</p>
-          <div className="hub-sample">
-            <div className="hub-sample__compare">
-              <p className="hub-sample__before"><strong>{offer.beforeLabel}:</strong> {sample.before}</p>
-              <p className="hub-sample__after"><strong>{offer.afterLabel}:</strong> {sample.after}</p>
+          {sample.scenario ? (
+            <div className="hub-sample__scenario">
+              <h3 className="hub-sample__artifact-title">{sample.scenario.title}</h3>
+              <p className="service-page__p">{sample.scenario.text}</p>
             </div>
+          ) : null}
+          <div className="hub-sample">
+            {sample.table ? (
+              <div className="hub-sample__table-wrap">
+                <table className="hub-sample__table">
+                  <caption>{sample.table.caption}</caption>
+                  <thead>
+                    <tr>{sample.table.head.map((cell) => <th key={cell} scope="col">{cell}</th>)}</tr>
+                  </thead>
+                  <tbody>
+                    {sample.table.rows.map(([label, ...cells]) => (
+                      <tr key={label}>
+                        <th scope="row">{label}</th>
+                        {cells.map((cell) => <td key={cell}>{cell}</td>)}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <div className="hub-sample__compare">
+                <p className="hub-sample__before"><strong>{offer.beforeLabel}:</strong> {sample.before}</p>
+                <p className="hub-sample__after"><strong>{offer.afterLabel}:</strong> {sample.after}</p>
+              </div>
+            )}
             <div className="hub-sample__artifact">
               <h3 className="hub-sample__artifact-title">{sample.artifactHeading}</h3>
               <ul>
@@ -200,13 +237,13 @@ export function SubjectHubPage({
         <div className="service-page__section-body">
           <div className="hub-explorer hub-trial">
             <h2 className="service-page__h2">{offer.firstSession.heading}</h2>
-            <p className="service-page__p">{offer.firstSession.text}</p>
+            <p className="service-page__p">{firstSessionCopy.text}</p>
             <ul className="service-page__bullets">
               {offer.firstSession.points(firstLesson).map((point) => (
                 <li key={point}><span>{point}</span></li>
               ))}
             </ul>
-            <p className="service-page__p hub-trial__note">{offer.firstSession.realistic}</p>
+            <p className="service-page__p hub-trial__note">{firstSessionCopy.realistic}</p>
             {EDUCATION_CONFIG.introCreditEnabled ? <p className="service-page__p hub-trial__note">{offer.creditShort}</p> : null}
             <p className="service-page__hero-cta">
               <EducationRequestButton pathId={hub.pathId} placement="trial" label={path.ctaStart} />
@@ -249,18 +286,21 @@ export function SubjectHubPage({
           </div>
 
           <h3 className="hub-education__lessons-heading">{ui.lessonsHeading}</h3>
-          <div className="neta-faq__list service-faq hub-lessons">
+          <ol className="hub-curriculum">
             {path.lessons.map((lesson, index) => (
-              <details key={lesson.title} className="neta-faq__item">
-                <summary>
-                  <span className="hub-lessons__number">{ui.lessonLabel} {index + 1}</span>
-                  {' '}
-                  {lesson.title}
-                </summary>
-                <p><strong>{ui.outcomeLabel}:</strong> {lesson.description}</p>
-              </details>
+              <li key={lesson.title} className="hub-curriculum__item">
+                <span className="hub-curriculum__number" aria-hidden="true">{index + 1}</span>
+                <div className="hub-curriculum__body">
+                  <h4 className="hub-curriculum__title">
+                    <span className="visually-hidden">{ui.lessonLabel} {index + 1}: </span>
+                    {lesson.title}
+                  </h4>
+                  <p className="hub-curriculum__text">{lesson.description}</p>
+                  <p className="hub-curriculum__outcome"><strong>{ui.outcomeLabel}:</strong> {lesson.outcome}</p>
+                </div>
+              </li>
             ))}
-          </div>
+          </ol>
 
           <EducationCtaBand title={offer.bandTitle} lines={bandLines} pathId={hub.pathId} placement="pricing" label={path.ctaStart} />
         </div>

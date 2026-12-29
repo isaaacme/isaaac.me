@@ -47,7 +47,7 @@ export type HubUseCase = {
   humanResponsibility: string;
 };
 
-export type Lesson = { title: string; description: string };
+export type Lesson = { title: string; description: string; outcome: string };
 
 export type EducationPath = {
   id: PathId;
@@ -83,6 +83,8 @@ export type SubjectHub = {
   secondaryCta: { label: string; href: string };
   useCasesHeading: string;
   useCasesIntro?: string;
+  /** Optional argument section shown after the use cases. */
+  why?: { heading: string; paragraphs: string[] };
   situations: HubUseCase[];
   explorer: {
     heading: string;
@@ -171,16 +173,56 @@ const HE_PATHS: Record<PathId, EducationPath> = {
     forWhom: 'חוקרים, יועצים, מנהלים, סטודנטים ואנשים שעובדים עם מידע.',
     deliverable: 'דוח מחקר מאומת, טבלת ראיות ושיטת מחקר ניידת.',
     lessons: [
-      { title: 'ממחשבה לתדריך מחקר', description: 'תדריך מחקר וממצא ראשון שאומת.' },
-      { title: 'נותנים להקשר של המחקר בית', description: 'מסמך הקשר ומצב מחקר לשימוש חוזר.' },
-      { title: 'בוחרים כלי ומודל לפי המשימה, לא לפי המותג', description: 'דף החלטה אישי לבחירת כלי מחקר.' },
-      { title: 'הופכים שאלות לתהליך חקירה שאפשר לראות', description: 'מפת מחקר ותוכנית איתור מקורות.' },
-      { title: 'קודם המקור, אחר כך התשובה', description: 'טבלת ראיות: טענה, מקור, אימות ואי-ודאות.' },
-      { title: 'בונים סביבת ידע שמבוססת על מקורות', description: 'אוסף מקורות מסודר וחילוץ ממצאים מאומת.' },
-      { title: 'הופכים נתונים למשהו שאפשר להסביר', description: 'טבלת השוואה או תרשים לאחר אימות.' },
-      { title: 'מערערים על התוצאה במקום להתפעל ממנה', description: 'בדיקת טענות וממצאים מתוקנים.' },
-      { title: 'דוח קצר בלי לאבד את המשמעות', description: 'דוח לקבלת החלטה וקובץ מצב תמציתי.' },
-      { title: 'מחקר עצמאי שאפשר לשחזר גם מחר', description: 'דוח מחקר מאומת, טבלת מקורות ושיטת עבודה חוזרת.' },
+      {
+        title: 'ממחשבה לתדריך מחקר',
+        description: 'נתחיל משאלה אמיתית מהעבודה שלכם, לא מפרומפט מוכן מראש. נהפוך מחשבה, שיחה או הערות לתדריך מחקר ברור ונגדיר מה באמת צריך לברר.',
+        outcome: 'תדריך מחקר וממצא ראשון שאומת.',
+      },
+      {
+        title: 'נותנים להקשר של המחקר בית',
+        description: 'נרכז את המידע, ההנחות וההחלטות במסמך הקשר אחד. נלמד לפתוח שיחה חדשה או לעבור לכלי AI אחר בלי להסביר מחדש את כל המחקר.',
+        outcome: 'מסמך הקשר ומצב מחקר לשימוש חוזר.',
+      },
+      {
+        title: 'בוחרים כלי ומודל לפי המשימה, לא לפי המותג',
+        description: 'לא כל משימת מחקר דורשת אותו AI. נשווה כלים המתאימים לחיפוש מידע, ניתוח מסמכים ונתונים, ונבחן דיוק, פרטיות, עלות וזמן שנדרש לבדיקת התשובות.',
+        outcome: 'דף החלטה אישי לבחירת כלי מחקר.',
+      },
+      {
+        title: 'הופכים שאלות לתהליך חקירה שאפשר לראות',
+        description: 'במקום לשאול שאלה גדולה ולקבל תשובה אחת, נפרק את הנושא למפת שאלות ברורה. נבין אילו מקורות דרושים, מה עדיין חסר ואיפה צריך להעמיק.',
+        outcome: 'מפת מחקר ותוכנית איתור מקורות.',
+      },
+      {
+        title: 'קודם המקור, אחר כך התשובה',
+        description: 'AI יכול לייצר תשובה משכנעת גם בלי ראיות אמינות. נלמד לאתר מקורות ראשוניים, לבדוק תאריכים ולהצליב טענות, כדי שאפשר יהיה לחזור למקור של כל ממצא חשוב.',
+        outcome: 'טבלת ראיות: טענה, מקור, אימות ואי-ודאות.',
+      },
+      {
+        title: 'בונים סביבת ידע שמבוססת על מקורות',
+        description: 'נעבוד עם מסמכים, קובצי PDF והמידע שכבר יש לכם, בסביבה מבוססת מקורות כמו NotebookLM כשזה מתאים. נלמד לארגן את החומר ולשאול שאלות בלי להתייחס לסיכום של AI כתחליף למקור.',
+        outcome: 'אוסף מקורות מסודר וחילוץ ממצאים מאומת.',
+      },
+      {
+        title: 'הופכים נתונים למשהו שאפשר להסביר',
+        description: 'נעשה סדר בגיליון, בדוח או באוסף נתונים. נשתמש ב-AI כדי לזהות דפוסים וליצור השוואה או המחשה שימושית, ונבדוק את החישובים ואת המשמעות האמיתית של המספרים.',
+        outcome: 'טבלת השוואה או תרשים לאחר אימות.',
+      },
+      {
+        title: 'מערערים על התוצאה במקום להתפעל ממנה',
+        description: 'נתרגל לערער גם על הממצאים שה-AI עצמו מציג ולזהות מידע חסר, ראיות סותרות ומסקנות מרחיקות לכת. נלמד להבחין בין ממצא מבוסס לתשובה שנשמעת משכנעת.',
+        outcome: 'בדיקת טענות וממצאים מתוקנים.',
+      },
+      {
+        title: 'דוח קצר בלי לאבד את המשמעות',
+        description: 'נהפוך את המידע שאספנו לדוח קריא שעוזר לקבל החלטה. נלמד לקצר את התוכן בלי לאבד ראיות חשובות, הסתייגויות או שאלות שעדיין פתוחות.',
+        outcome: 'דוח לקבלת החלטה וקובץ מצב תמציתי.',
+      },
+      {
+        title: 'מחקר עצמאי שאפשר לשחזר גם מחר',
+        description: 'ניישם את השיטה השלמה על שאלת מחקר אמיתית, מההקשר הראשוני ועד לתוצאה שנבדקה. נארגן את העבודה בצורה שתאפשר לכם לחזור על התהליך ולהתאים אותו בעצמכם. ',
+        outcome: 'דוח מחקר מאומת, טבלת מקורות ושיטת עבודה חוזרת.',
+      },
     ],
     ctaStart: 'לבקשת מפגש ראשון ב-150 ₪',
   },
@@ -196,16 +238,56 @@ const HE_PATHS: Record<PathId, EducationPath> = {
     forWhom: 'בעלי עסקים קטנים, עצמאים ומנהלים.',
     deliverable: 'מסמך הקשר עסקי, תהליך שנבדק ומפת יישום מעשית.',
     lessons: [
-      { title: 'מתחילים מהעבודה, לא מה-AI', description: 'מפת הזדמנויות ומשימה ראשונה שבוצעה.' },
-      { title: 'בונים את ההקשר העסקי פעם אחת', description: 'מסמך הקשר עסקי והוראות עבודה חוזרות.' },
-      { title: 'בוחנים כלים על העבודה האמיתית שלכם', description: 'בדיקת כלים והחלטה מה להשאיר או לשנות.' },
-      { title: 'מפרקים עבודה לישויות ופעולות', description: 'מפת תהליך ונקודות אישור.' },
-      { title: 'בונים תהליך חוזר בהובלה אנושית', description: 'תבנית עובדת וצ׳קליסט אישור.' },
-      { title: 'מחליטים מה באמת כדאי לאטמט', description: 'רשימת מועמדים מדורגת לאוטומציה וניסוי ראשון.' },
-      { title: 'לקנות, לחבר או לבנות?', description: 'טבלת החלטה ופתרון בהיקף מוגדר.' },
-      { title: 'מחברים תהליך קטן בצורה מבוקרת', description: 'אבטיפוס מבוקר או מפרט שאפשר לבדוק.' },
-      { title: 'מודדים ערך ומזהים כשמשהו נשבר', description: 'תוצאות בדיקה וצ׳קליסט תחזוקה.' },
-      { title: 'מחזירים את השליטה לעסק', description: 'מדריך עבודה לעסק, תהליך שנבדק ומפת המשך.' },
+      {
+        title: 'מתחילים מהעבודה, לא מה-AI',
+        description: 'נבחן איך העסק שלכם באמת עובד ונזהה משימה אחת שאפשר לבצע בצורה יעילה יותר. כבר במפגש הראשון נעבוד על המשימה עצמה, במקום להציג רשימה של כלי AI.',
+        outcome: 'מפת הזדמנויות ומשימה ראשונה שבוצעה.',
+      },
+      {
+        title: 'בונים את ההקשר העסקי פעם אחת',
+        description: 'נבנה מסמך הקשר עסקי לשימוש חוזר, הכולל את השירותים, הלקוחות, המדיניות ודרך העבודה שלכם. כך שיחות חדשות יתחילו עם המידע הנכון בלי שתצטרכו להסביר שוב איך העסק פועל.',
+        outcome: 'מסמך הקשר עסקי והוראות עבודה חוזרות.',
+      },
+      {
+        title: 'בוחנים כלים על העבודה האמיתית שלכם',
+        description: 'נבדוק כלי AI זמינים על משימה עסקית אמיתית לפני שקונים עוד תוכנה. נשווה איכות, עלות, פרטיות ומאמץ, כולל העבודה שנדרשת כדי לתקן טעויות.',
+        outcome: 'בדיקת כלים והחלטה מה להשאיר או לשנות.',
+      },
+      {
+        title: 'מפרקים עבודה לישויות ופעולות',
+        description: 'ניקח תהליך עסקי יומיומי, כמו טיפול בפניות או הכנת הצעות מחיר, ונמחיש את השלבים שלו. נזהה מה קורה בכל שלב, מי אחראי עליו ואיפה נדרש שיקול דעת אנושי.',
+        outcome: 'מפת תהליך ונקודות אישור.',
+      },
+      {
+        title: 'בונים תהליך חוזר בהובלה אנושית',
+        description: 'נבנה תהליך חוזר סביב המשימה שבחרתם. במקום להתחיל מאפס בכל מייל, הצעת מחיר או מסמך, ניצור תבנית עבודה שאפשר לבדוק ולהשתמש בה שוב.',
+        outcome: 'תבנית עובדת וצ׳קליסט אישור.',
+      },
+      {
+        title: 'מחליטים מה באמת כדאי לאטמט',
+        description: 'נבדוק אילו משימות חוזרות באמת כדאי לאטמט ואילו עדיף להשאיר ידניות. נבחן תדירות, מאמץ והשלכות של טעויות כדי שהניסוי הראשון יפתור בעיה אמיתית.',
+        outcome: 'רשימת מועמדים מדורגת לאוטומציה וניסוי ראשון.',
+      },
+      {
+        title: 'לקנות, לחבר או לבנות?',
+        description: 'האם כדאי לעסק לקנות כלי נוסף, לחבר מערכות קיימות או לבנות משהו חדש? נלמד להשוות בין האפשרויות לפי הצורך האמיתי, העלויות, הבעלות והשינויים בעתיד.',
+        outcome: 'טבלת החלטה ופתרון בהיקף מוגדר.',
+      },
+      {
+        title: 'מחברים תהליך קטן בצורה מבוקרת',
+        description: 'נתכנן או נבדוק אוטומציה קטנה שמעבירה מידע בין משימות או כלים עסקיים. נגדיר הרשאות, חריגים ושלבי אישור כדי שהתהליך יישאר ברור ובשליטתכם.',
+        outcome: 'אבטיפוס מבוקר או מפרט שאפשר לבדוק.',
+      },
+      {
+        title: 'מודדים ערך ומזהים כשמשהו נשבר',
+        description: 'תהליך עבודה שימושי רק אם הוא מתפקד גם כשהדברים משתבשים. נבדוק את התוצאה מול שיטת העבודה הקודמת, נזהה נקודות כשל ונגדיר איך מודדים ערך ומתחזקים את התהליך.',
+        outcome: 'תוצאות בדיקה וצ׳קליסט תחזוקה.',
+      },
+      {
+        title: 'מחזירים את השליטה לעסק',
+        description: 'נחבר את החלקים לתהליך עסקי שתוכלו להפעיל בלי להיות תלויים בכלי AI אחד או בגורם חיצוני. נתעד את מה שנבנה, נבחן את התוצאה ונבחר את השיפור הבא. ',
+        outcome: 'מדריך עבודה לעסק, תהליך שנבדק ומפת המשך.',
+      },
     ],
     ctaStart: 'לבקשת מפגש ראשון ב-150 ₪',
   },
@@ -221,16 +303,56 @@ const HE_PATHS: Record<PathId, EducationPath> = {
     forWhom: 'בעלי עסקים, אנשי שיווק, מנהלי תוכן ויוצרים.',
     deliverable: 'ערכת קמפיין שנבדקה, מסמך הקשר למותג, תהליך פרסום ותוכנית מדידה.',
     lessons: [
-      { title: 'מתחילים מבעיה שיווקית אמיתית', description: 'תדריך קמפיין ותוצר ראשוני.' },
-      { title: 'בונים הקשר למותג, לא אוסף פרומפטים', description: 'מסמך הקשר למותג וכללי בדיקה.' },
-      { title: 'חוקרים כוונת קהל לפני שבוחרים מסר', description: 'מפת קהל וכוונה מבוססת ראיות.' },
-      { title: 'הופכים מחשבה לפוסט מקורי', description: 'פוסט מקורי שנבדק ותהליך עריכה חוזר.' },
-      { title: 'דואגים שימצאו אתכם לפני שמייצרים עוד תוכן', description: 'תוכנית SEO ותוכן מדורגת.' },
-      { title: 'נותנים לייצור ויזואלי שיטת עבודה', description: 'בריף חזותי ונכס שנבדק.' },
-      { title: 'מקור אחד, כמה פורמטים', description: 'מקור אחד וערכת תוצרים מתואמת.' },
-      { title: 'בונים דף נחיתה סביב פעולה אחת', description: 'תוכן דף נחיתה והשערת המרה לבדיקה.' },
-      { title: 'בונים תהליך שיווקי מבוקר', description: 'תרשים תהליך, רשימת אישורים ותוכנית מדידה.' },
-      { title: 'מריצים ומשפרים קמפיין קטן', description: 'ערכת קמפיין שנבדקה, מדדים ושיטת עבודה חוזרת.' },
+      {
+        title: 'מתחילים מבעיה שיווקית אמיתית',
+        description: 'נתחיל מהבעיה השיווקית האמיתית: מה אתם מציעים, למי ומה תרצו שהלקוח יעשה. נבנה בריף ממוקד ונעבוד יחד על תוצר שיווקי ראשון.',
+        outcome: 'תדריך קמפיין ותוצר ראשוני.',
+      },
+      {
+        title: 'בונים הקשר למותג, לא אוסף פרומפטים',
+        description: 'ניתן ל-AI את ההקשר האמיתי של המותג: שפה, קהל, מוצרים, דוגמאות והוכחות. נלמד להשתמש באותו בסיס בעבודות הבאות כדי שהתוכן לא יישמע כמו טקסט AI גנרי.',
+        outcome: 'מסמך הקשר למותג וכללי בדיקה.',
+      },
+      {
+        title: 'חוקרים כוונת קהל לפני שבוחרים מסר',
+        description: 'נחקור מה הקהל מנסה להבין או להחליט לפני שנכתוב מסר. נשתמש בשאלות אמיתיות של לקוחות, בעמודי מתחרים ובמידע קיים כדי להפריד בין רעיונות שימושיים לניחושים.',
+        outcome: 'מפת קהל וכוונה מבוססת ראיות.',
+      },
+      {
+        title: 'הופכים מחשבה לפוסט מקורי',
+        description: 'נהפוך מחשבות, הערות או רעיונות מוקלטים שלכם לפוסט ברור ומקורי. נלמד להיעזר ב-AI כעורך ושותף לכתיבה, בלי לוותר על הקול שלכם, העמדה והדיוק העובדתי.',
+        outcome: 'פוסט מקורי שנבדק ותהליך עריכה חוזר.',
+      },
+      {
+        title: 'דואגים שימצאו אתכם לפני שמייצרים עוד תוכן',
+        description: 'לפני שמייצרים עוד תוכן, נבדוק אם האנשים הנכונים בכלל יכולים למצוא אותו. נבין את הקשר בין כוונת חיפוש, מצב האתר, מבנה התוכן והבחירה אילו עמודים כדאי ליצור או לשפר.',
+        outcome: 'תוכנית SEO ותוכן מדורגת.',
+      },
+      {
+        title: 'נותנים לייצור ויזואלי שיטת עבודה',
+        description: 'נלמד ליצור תוכן חזותי מתוך רעיון ברור ושפה קיימת של המותג, במקום להסתפק במה שה-AI מייצר. נעבוד על נכס אחד בעזרת רפרנסים, מגבלות עיצוב ובדיקת איכות.',
+        outcome: 'בריף חזותי ונכס שנבדק.',
+      },
+      {
+        title: 'מקור אחד, כמה פורמטים',
+        description: 'תוכן אחד טוב יכול להפוך למספר פורמטים שימושיים. נתחיל ממקור מקורי ונעבד אותו לערוצים מתאימים, כמו פוסטים חברתיים, וידאו ואודיו, תוך שמירה על מסר עקבי.',
+        outcome: 'מקור אחד וערכת תוצרים מתואמת.',
+      },
+      {
+        title: 'בונים דף נחיתה סביב פעולה אחת',
+        description: 'נבנה מסר ומבנה לדף נחיתה סביב הצעה אמיתית ופעולה אחת רצויה. נלמד להבהיר את הערך, לענות להתנגדויות בכנות ולחבר את העמוד ליעד שאפשר למדוד.',
+        outcome: 'תוכן דף נחיתה והשערת המרה לבדיקה.',
+      },
+      {
+        title: 'בונים תהליך שיווקי מבוקר',
+        description: 'נחבר מחקר, כתיבה, יצירה חזותית, אישור, פרסום ומדידה לתהליך חוזר. נזהה איפה AI יכול לעזור ואילו שלבים חייבים להישאר בשליטה אנושית לפני שהתוכן מתפרסם.',
+        outcome: 'תרשים תהליך, רשימת אישורים ותוכנית מדידה.',
+      },
+      {
+        title: 'מריצים ומשפרים קמפיין קטן',
+        description: 'נרכיב קמפיין קטן ועקבי מהעבודה שנוצרה לאורך המסלול. נבחן את התוצרים, נגדיר איך מודדים הצלחה ונבנה דרך לשפר את הקמפיין הבא בלי להתחיל מחדש. ',
+        outcome: 'ערכת קמפיין שנבדקה, מדדים ושיטת עבודה חוזרת.',
+      },
     ],
     ctaStart: 'לבקשת מפגש ראשון ב-150 ₪',
   },
@@ -246,16 +368,56 @@ const HE_PATHS: Record<PathId, EducationPath> = {
     forWhom: 'מעצבים, עצמאים, בעלי עסקים ויוצרים; אפשר להתחיל בלי ידע בקוד בפרויקט בהיקף מתאים.',
     deliverable: 'אתר קטן שאפשר לתחזק או אבטיפוס עובד, פרויקט עם גרסאות, תהליך ניהול תוכן ומדריך תפעול. מערכות גדולות דורשות עבודה נוספת.',
     lessons: [
-      { title: 'מתחילים מהבעיה האמיתית ומאבטיפוס קטן', description: 'מסמך הקשר ואבטיפוס קטן.' },
-      { title: 'מאפיינים את האתר לפני שהסוכן בונה אותו', description: 'PRD לאתר קטן וצ׳קליסט קבלה.' },
-      { title: 'מכירים את המפה הטכנית ובוחרים כלים', description: 'החלטת כלים ותשתית וסביבת פרויקט עובדת.' },
-      { title: 'מגדירים גרסאות וזיכרון משותף לסוכנים', description: 'פרויקט עם גרסאות, הוראות משותפות ותרגול שחזור.' },
-      { title: 'בונים לפי אפיון ומבקרים בעזרת בדיקה', description: 'ממשק עובד, גרסה מתוקנת ותיעוד QA.' },
-      { title: 'דואגים שאפשר לערוך את האתר גם אחרי ההשקה', description: 'החלטת CMS ומודל תוכן שאפשר לערוך או חיבור בסיסי.' },
-      { title: 'מחברים רק מה שהפרויקט באמת צריך', description: 'אינטגרציה שימושית מבוקרת ותיעוד זרימת נתונים.' },
-      { title: 'מדבגים לפי ראיות ובוחרים מודל בחוכמה', description: 'תקלה ניתנת לשחזור, תיקון שנבדק ונקודת שחזור.' },
-      { title: 'מתכוננים לפרסום אמיתי ול-SEO טכני', description: 'צ׳קליסט שחרור וגרסת פרסום מאומתת או Staging.' },
-      { title: 'לוקחים בעלות על האתר ביום שאחרי', description: 'אתר קטן לתחזוקה או אבטיפוס עובד, ריפו, תהליך ניהול תוכן ומדריך תפעול.' },
+      {
+        title: 'מתחילים מהבעיה האמיתית ומאבטיפוס קטן',
+        description: 'הביאו רעיון, אתר קיים או בעיה שתרצו לפתור. נגדיר למי הוא מיועד, מה הוא צריך לעשות ואיך לבדוק גרסה קטנה לפני שמתחייבים לבנייה מלאה.',
+        outcome: 'מסמך הקשר ואבטיפוס קטן.',
+      },
+      {
+        title: 'מאפיינים את האתר לפני שהסוכן בונה אותו',
+        description: 'לפני שמבקשים מ-AI להתחיל לבנות, ניצור אפיון אתר ברור. נגדיר עמודים, תוכן, ניווט, פונקציונליות וקריטריונים להצלחה כדי שהבנייה תתקדם לפי תוכנית ולא לפי פרומפטים אקראיים.',
+        outcome: 'PRD לאתר קטן וצ׳קליסט קבלה.',
+      },
+      {
+        title: 'מכירים את המפה הטכנית ובוחרים כלים',
+        description: 'נכיר את החלקים הבסיסיים של אתר ואת הכלים שמחברים ביניהם, מה-Frontend והאחסון ועד נתונים ו-API. נבחר סביבת עבודה עם AI לפי הפרויקט, הרמה שלכם וצורכי התחזוקה.',
+        outcome: 'החלטת כלים ותשתית וסביבת פרויקט עובדת.',
+      },
+      {
+        title: 'מגדירים גרסאות וזיכרון משותף לסוכנים',
+        description: 'נלמד להגן על העבודה בעזרת Git ולאפשר חזרה משינויים לא רצויים. נגדיר הוראות פרויקט משותפות כדי שסוכני קוד שונים יוכלו להמשיך מאותו הקשר ומאותן החלטות.',
+        outcome: 'פרויקט עם גרסאות, הוראות משותפות ותרגול שחזור.',
+      },
+      {
+        title: 'בונים לפי אפיון ומבקרים בעזרת בדיקה',
+        description: 'נהפוך את האפיון והתוכן האמיתי לעמודים עובדים ונבדוק מה ה-AI באמת בנה. נתרגל ביקורת של התוצאה החזותית, פריסת המובייל, תמיכה בעברית, נגישות ושינויים שדורשים תיקון.',
+        outcome: 'ממשק עובד, גרסה מתוקנת ותיעוד QA.',
+      },
+      {
+        title: 'דואגים שאפשר לערוך את האתר גם אחרי ההשקה',
+        description: 'אתר לא מוכן רק מפני שהוא נראה טוב. נלמד להפריד תוכן מקוד, לבחור CMS מתאים ולבנות מבנה שמאפשר לערוך תוכן שוטף בלי להזדקק בכל פעם לסוכן AI או למפתח.',
+        outcome: 'החלטת CMS ומודל תוכן שאפשר לערוך או חיבור בסיסי.',
+      },
+      {
+        title: 'מחברים רק מה שהפרויקט באמת צריך',
+        description: 'נבין איך אתר מתחבר לטופס, למסד נתונים, לאחסון קבצים או ל-API חיצוני. נבחר אינטגרציה אחת שהפרויקט באמת צריך ונבחן את זרימת הנתונים, ההרשאות והבדיקות הנדרשות.',
+        outcome: 'אינטגרציה שימושית מבוקרת ותיעוד זרימת נתונים.',
+      },
+      {
+        title: 'מדבגים לפי ראיות ובוחרים מודל בחוכמה',
+        description: 'כאשר אתר שנבנה עם AI לא עובד, נלמד לחקור את התקלה לפני שמבקשים מהסוכן לתקן הכול. נשתמש בהודעות שגיאה, לוגים וכלי דפדפן כדי להבין את הבעיה ולבדוק תיקון ממוקד.',
+        outcome: 'תקלה ניתנת לשחזור, תיקון שנבדק ונקודת שחזור.',
+      },
+      {
+        title: 'מתכוננים לפרסום אמיתי ול-SEO טכני',
+        description: 'נכין את הפרויקט לפרסום אמיתי, לא רק לתצוגה שעובדת במחשב שלכם. נבחן אחסון, דומיין, מובייל, אינדוקס, SEO טכני ובדיקות חיוניות לפני העלייה לאוויר.',
+        outcome: 'צ׳קליסט שחרור וגרסת פרסום מאומתת או Staging.',
+      },
+      {
+        title: 'לוקחים בעלות על האתר ביום שאחרי',
+        description: 'נלמד לבצע בעצמכם שינוי תוכן או קוד, לבדוק את התוצאה ולפרסם בבטחה כשזה מתאים. נסיים עם אתר קטן או אבטיפוס שאפשר לתחזק ודרך ברורה להמשיך לשפר אותו עצמאית. ',
+        outcome: 'אתר קטן לתחזוקה או אבטיפוס עובד, ריפו, תהליך ניהול תוכן ומדריך תפעול.',
+      },
     ],
     ctaStart: 'לבקשת מפגש ראשון ב-150 ₪',
   },
@@ -356,14 +518,21 @@ const HE_HUBS: SubjectHub[] = [
     navLabel: 'AI למחקר',
     title: 'מחקר וניהול ידע עם בינה מלאכותית',
     metaDescription: 'למדו לעבוד עם AI במחקר, ניתוח מסמכים, הצלבת מקורות והפקת דוחות. דוגמאות מעשיות ומסלול הדרכה אישי.',
-    h1: 'מחקר עם בינה מלאכותית, עם ראיות שאפשר לבדוק',
-    h1Accent: 'עם ראיות שאפשר לבדוק',
+    h1: 'מחקר עם בינה מלאכותית: מהשאלה לתשובה שאפשר לבדוק',
+    h1Accent: 'מהשאלה לתשובה שאפשר לבדוק',
     hero: [
-      'הופכים שאלה, מסמכים ומקורות לתהליך מחקר מסודר שאפשר לעמוד מאחוריו.',
+      'אם אתם מנסים להבין שוק, לבחור ספק, להתמודד עם עשרות מסמכים או לגבש החלטה מתוך מידע מפוזר, תשובה מהירה מ-AI היא רק נקודת התחלה. נלמד לבנות תהליך מחקר שאפשר לבדוק, לעדכן ולהמשיך בעצמכם, בלי להיות תלויים בצ׳אט מסוים.',
     ],
     secondaryCta: { label: 'לראות את תוכנית המפגשים', href: '#education' },
     useCasesHeading: 'איך זה נראה בפועל?',
     useCasesIntro: 'ארבעה מצבי מחקר מוכרים — ומה קורה כשמכניסים AI לתהליך. לצד כל דוגמה כתוב גם מה נשאר באחריותכם.',
+    why: {
+      heading: 'למה לא להסתפק בתשובה מהצ׳אט?',
+      paragraphs: [
+        'קל לקבל סיכום שנשמע מקצועי. הרבה יותר קשה לדעת מהיכן הגיע המידע, אילו מסקנות באמת מבוססות ומה עדיין לא ידוע. כשחוזרים למחקר לאחר שבוע, לפעמים גם לא זוכרים מה הוביל לתוצאה.',
+        'הגישה שלנו מתחילה בשאלה ובהקשר שלה. נבנה סביבת עבודה שמרכזת מקורות, החלטות וממצאים, נבחר את הכלים לפי המשימה ונבדוק את התוצאה. המטרה היא לא להחליף את שיקול הדעת שלכם אלא לחזק אותו.',
+      ],
+    },
     situations: [
       {
         situation: 'יועץ שבוחן ספקים או חלופות',
@@ -418,11 +587,11 @@ const HE_HUBS: SubjectHub[] = [
       },
     ],
     proofHeading: 'להעמיק',
-    proofNote: 'AI עלול להמציא מקורות ולטעות בביטחון מלא. מחקר טוב עם AI דורש אימות אנושי — ובדיוק לכן הוא גם שימושי.',
+    proofNote: 'AI עלול להמציא מקורות ולטעות בביטחון מלא. השיטה מבוססת על ניסויים ועבודה מעשית של יצחק עם כלי AI, ואלה כמה מהדברים שכתב עליה:',
     proofLinks: [
-      { label: 'כמה באמת עולה טוקן', href: '/posts/how-much-does-a-token-cost' },
-      { label: 'מודל חינמי שרץ מקומית — גם לפרטיות', href: '/posts/free-ai-model-slow-great-result' },
-      { label: 'איך נראית עבודה עם סוכן קוד ומודלים מתחלפים', href: '/posts/pi-coding-agent-ai-agent-harness-local-models' },
+      { label: 'המחשבות שלכם הן ממשק המשתמש הטוב ביותר ל-AI', href: '/posts/your-thoughts-are-the-best-ui' },
+      { label: 'ההקשר שלכם', href: '/posts/field-guide-v2' },
+      { label: 'כמה עולה טוקן?', href: '/posts/how-much-does-a-token-cost' },
       { label: 'איך לזהות הבטחות ריקות על AI', href: '/posts/how-to-spot-false-ai-promises' },
     ],
     faqHeading: 'שאלות על מחקר עם AI',
@@ -731,16 +900,56 @@ const EN_PATHS: Record<PathId, EducationPath> = {
     forWhom: 'Research professionals, consultants, managers, students and anyone working with information.',
     deliverable: 'A verified research report, evidence register and portable research workflow.',
     lessons: [
-      { title: 'From a thought to a research brief', description: 'Research brief and first verified finding.' },
-      { title: 'Give the research context a home', description: 'Reusable research context and state file.' },
-      { title: 'Choose a model and tool by task, not brand', description: 'Personal research-tool decision sheet.' },
-      { title: 'Turn questions into a visible investigation', description: 'Research map and source plan.' },
-      { title: 'Source first, answer second', description: 'Evidence register: claim, source, verification and uncertainty.' },
-      { title: 'Build a source-based knowledge workspace', description: 'Curated source collection and validated extraction.' },
-      { title: 'Make data explainable', description: 'Checked comparison table or analysis chart.' },
-      { title: 'Challenge the result rather than admire it', description: 'Claim audit and revised findings.' },
-      { title: 'Compress meaning, not evidence', description: 'Decision-ready report and compact state file.' },
-      { title: 'Independent research, reproducible tomorrow', description: 'Verified research report, source register and reusable research workflow.' },
+      {
+        title: 'From a thought to a research brief',
+        description: 'We begin with a question from your actual work, not a ready-made prompt. Together we turn a rough thought, conversation or set of notes into a clear research brief and decide what we need to find out.',
+        outcome: 'Research brief and first verified finding.',
+      },
+      {
+        title: 'Give the research context a home',
+        description: 'Learn to keep important information, assumptions and decisions together in a research context document. Start a new conversation or change AI tools without explaining the whole project again.',
+        outcome: 'Reusable research context and state file.',
+      },
+      {
+        title: 'Choose a model and tool by task, not brand',
+        description: 'Not every research task needs the same AI. Compare suitable options for finding information, examining documents and analyzing data, considering accuracy, privacy, cost and the time spent checking answers.',
+        outcome: 'Personal research-tool decision sheet.',
+      },
+      {
+        title: 'Turn questions into a visible investigation',
+        description: 'Instead of asking one big question and accepting one big answer, turn your subject into a map of smaller questions. Identify which sources you need, what is missing and where to investigate next.',
+        outcome: 'Research map and source plan.',
+      },
+      {
+        title: 'Source first, answer second',
+        description: 'AI can produce a convincing answer without reliable evidence. Learn to locate original sources, check dates and compare competing claims, so important findings can be traced back to something real.',
+        outcome: 'Evidence register: claim, source, verification and uncertainty.',
+      },
+      {
+        title: 'Build a source-based knowledge workspace',
+        description: 'Work with documents, PDFs and the information you already have, using a source-based environment such as NotebookLM where appropriate. Organize relevant material and ask questions without treating an AI summary as the original document.',
+        outcome: 'Curated source collection and validated extraction.',
+      },
+      {
+        title: 'Make data explainable',
+        description: 'Bring order to spreadsheets, reports or figures. Use AI to identify patterns and create a useful comparison or visualization, then check the calculations and what the numbers actually mean.',
+        outcome: 'Checked comparison table or analysis chart.',
+      },
+      {
+        title: 'Challenge the result rather than admire it',
+        description: 'Practice challenging AI\'s own findings, looking for missing information, contradictory evidence and conclusions that go too far. Distinguish a solid result from one that simply sounds convincing.',
+        outcome: 'Claim audit and revised findings.',
+      },
+      {
+        title: 'Compress meaning, not evidence',
+        description: 'Turn gathered information into a readable report that helps someone make a decision. Learn to make it concise without losing important evidence, qualifications or open questions.',
+        outcome: 'Decision-ready report and compact state file.',
+      },
+      {
+        title: 'Independent research, reproducible tomorrow',
+        description: 'Put the complete method to work on a real research question, from initial context to a checked result. Organize the work so you can repeat and adapt the process independently. ',
+        outcome: 'Verified research report, source register and reusable research workflow.',
+      },
     ],
     ctaStart: 'Request a first session — ₪150',
   },
@@ -756,16 +965,56 @@ const EN_PATHS: Record<PathId, EducationPath> = {
     forWhom: 'Small-business owners, freelancers and managers.',
     deliverable: 'A business context file, tested workflow and practical implementation roadmap.',
     lessons: [
-      { title: 'Start with work, not AI', description: 'Opportunity map and completed first task.' },
-      { title: 'Build the business context once', description: 'Business context and reusable assistant instructions.' },
-      { title: 'Test tools on your real work', description: 'Tool evaluation and keep/change decision.' },
-      { title: 'Map work as entities and actions', description: 'Process map and approval points.' },
-      { title: 'Create one repeatable human-led workflow', description: 'Working template and review checklist.' },
-      { title: 'Decide what is worth automating', description: 'Ranked automation candidates and first experiment.' },
-      { title: 'Buy, connect, or build?', description: 'Decision matrix and scoped solution.' },
-      { title: 'Connect a small workflow safely', description: 'Controlled workflow prototype or detailed testable specification.' },
-      { title: 'Measure value and detect failures', description: 'Test results and maintenance checklist.' },
-      { title: 'Hand the workflow back to the business', description: 'Business playbook, tested process and next-step roadmap.' },
+      {
+        title: 'Start with work, not AI',
+        description: 'We look at how your business actually works and identify one task that could be done more effectively. The first meeting is already a working session on that task, not an introduction to a list of AI tools.',
+        outcome: 'Opportunity map and completed first task.',
+      },
+      {
+        title: 'Build the business context once',
+        description: 'Create a reusable context describing your services, customers, policies and way of working. New conversations can begin with the right information instead of asking you to explain your business each time.',
+        outcome: 'Business context and reusable assistant instructions.',
+      },
+      {
+        title: 'Test tools on your real work',
+        description: 'Test available AI tools on a representative business task before paying for more software. Compare quality, cost, privacy and actual effort, including correcting mistakes.',
+        outcome: 'Tool evaluation and keep/change decision.',
+      },
+      {
+        title: 'Map work as entities and actions',
+        description: 'Take an everyday process, such as handling inquiries or preparing proposals, and make its steps visible. Identify what happens, who is responsible and where human judgment remains necessary.',
+        outcome: 'Process map and approval points.',
+      },
+      {
+        title: 'Create one repeatable human-led workflow',
+        description: 'Build a repeatable workflow around your chosen task. Instead of starting from scratch on every email, proposal or document, create a working template that can be checked and reused.',
+        outcome: 'Working template and review checklist.',
+      },
+      {
+        title: 'Decide what is worth automating',
+        description: 'Explore which recurring tasks are worth automating and which should remain manual. Evaluate frequency, effort and the consequences of errors so the first experiment solves a real problem.',
+        outcome: 'Ranked automation candidates and first experiment.',
+      },
+      {
+        title: 'Buy, connect, or build?',
+        description: 'Should your business buy another tool, connect systems it already uses or build something new? Compare these options based on actual needs, costs, ownership and future changes.',
+        outcome: 'Decision matrix and scoped solution.',
+      },
+      {
+        title: 'Connect a small workflow safely',
+        description: 'Design or test a small automation that moves information between tasks or business tools. Include permissions, exceptions and approval steps so the workflow remains understandable and under your control.',
+        outcome: 'Controlled workflow prototype or detailed testable specification.',
+      },
+      {
+        title: 'Measure value and detect failures',
+        description: 'A workflow is useful only if it remains manageable when things go wrong. Test it against the old way of working, identify failure points and decide how to measure value and maintain it.',
+        outcome: 'Test results and maintenance checklist.',
+      },
+      {
+        title: 'Hand the workflow back to the business',
+        description: 'Bring the pieces together into a workflow you can operate without depending on one AI tool or outside specialist. Document what was built, review the results and map the next practical improvement. ',
+        outcome: 'Business playbook, tested process and next-step roadmap.',
+      },
     ],
     ctaStart: 'Request a first session — ₪150',
   },
@@ -781,16 +1030,56 @@ const EN_PATHS: Record<PathId, EducationPath> = {
     forWhom: 'Business owners, marketers, content managers and creators.',
     deliverable: 'Reviewed campaign kit, reusable brand context, publication workflow and measurement plan.',
     lessons: [
-      { title: 'Start from a real marketing problem', description: 'Campaign brief and initial asset.' },
-      { title: 'Create the brand\'s context, not a prompt collection', description: 'Brand context document and review rules.' },
-      { title: 'Research intent before choosing messages', description: 'Evidence-backed audience and intent map.' },
-      { title: 'Turn a thought into an original post', description: 'Original reviewed post and editorial process.' },
-      { title: 'Build discoverability before more content', description: 'Prioritized SEO/content plan.' },
-      { title: 'Give visual production a method', description: 'Marketing visual brief and reviewed asset.' },
-      { title: 'One source, multiple media', description: 'One source and coordinated derivative content pack.' },
-      { title: 'Build a landing page around one action', description: 'Landing-page copy and a conversion hypothesis.' },
-      { title: 'Create a controlled marketing workflow', description: 'Workflow diagram, approval checklist and measurement plan.' },
-      { title: 'Run and improve a small campaign', description: 'Reviewed campaign kit, metrics plan and repeatable workflow.' },
+      {
+        title: 'Start from a real marketing problem',
+        description: 'Start with what you offer, who needs it and what action you want them to take. Together we make a focused brief and begin working on an initial marketing asset.',
+        outcome: 'Campaign brief and initial asset.',
+      },
+      {
+        title: 'Create the brand\'s context, not a prompt collection',
+        description: 'Give AI the context of your brand, including its voice, audience, products, examples and proof. Reuse this foundation so every new piece doesn\'t sound like generic AI copy.',
+        outcome: 'Brand context document and review rules.',
+      },
+      {
+        title: 'Research intent before choosing messages',
+        description: 'Investigate what your audience is trying to understand or decide before writing the message. Use customer questions, competitor pages and available evidence to distinguish useful ideas from guesswork.',
+        outcome: 'Evidence-backed audience and intent map.',
+      },
+      {
+        title: 'Turn a thought into an original post',
+        description: 'Turn your thoughts, notes or recorded ideas into a clear piece of writing. Learn to use AI as an editor and collaborator while preserving your point of view, voice and factual accuracy.',
+        outcome: 'Original reviewed post and editorial process.',
+      },
+      {
+        title: 'Build discoverability before more content',
+        description: 'Before producing more content, check whether the right people can find it. Learn the relationship between search intent, technical website health, content structure and choosing pages worth creating or improving.',
+        outcome: 'Prioritized SEO/content plan.',
+      },
+      {
+        title: 'Give visual production a method',
+        description: 'Produce visual content from a clear idea and existing brand, rather than accepting whatever AI generates. Create or refine one asset using references, design constraints and a practical quality review.',
+        outcome: 'Marketing visual brief and reviewed asset.',
+      },
+      {
+        title: 'One source, multiple media',
+        description: 'One strong piece of content can become several useful formats. Start from an original source and adapt it to selected social, video or audio channels while keeping the message consistent.',
+        outcome: 'One source and coordinated derivative content pack.',
+      },
+      {
+        title: 'Build a landing page around one action',
+        description: 'Build a landing page around one real offer and desired action. Learn to make the value clear, address objections honestly and connect the page to a measurable goal.',
+        outcome: 'Landing-page copy and a conversion hypothesis.',
+      },
+      {
+        title: 'Create a controlled marketing workflow',
+        description: 'Connect research, writing, visual production, approval, publishing and measurement into a repeatable process. Identify where AI can help and what should remain human-controlled before content goes live.',
+        outcome: 'Workflow diagram, approval checklist and measurement plan.',
+      },
+      {
+        title: 'Run and improve a small campaign',
+        description: 'Assemble a small, coherent campaign from the work created during the path. Review the assets, define how success will be measured and develop a practical way to improve the next campaign without starting over. ',
+        outcome: 'Reviewed campaign kit, metrics plan and repeatable workflow.',
+      },
     ],
     ctaStart: 'Request a first session — ₪150',
   },
@@ -806,16 +1095,56 @@ const EN_PATHS: Record<PathId, EducationPath> = {
     forWhom: 'Designers, freelancers, business owners and creators; no prior coding required for a suitably scoped project.',
     deliverable: 'A maintainable small website or functional prototype, versioned project, content workflow and operations guide. Larger commercial systems may require more work.',
     lessons: [
-      { title: 'Start with the real problem and a tiny prototype', description: 'Project context and small prototype.' },
-      { title: 'Specify the site before the agent builds it', description: 'Small-site PRD and acceptance checklist.' },
-      { title: 'Learn the technical map and choose tools', description: 'Tool/stack decision with running project environment.' },
-      { title: 'Establish version control and shared agent memory', description: 'Versioned project with shared instructions and recovery practice.' },
-      { title: 'Build by specification, critique by inspection', description: 'Working interface, corrected version and QA notes.' },
-      { title: 'Make the site editable after launch', description: 'CMS decision and editable content model or basic connection.' },
-      { title: 'Connect exactly what the project needs', description: 'Controlled useful integration and data-flow documentation.' },
-      { title: 'Debug with evidence and choose models intelligently', description: 'Reproducible issue, reviewed fix and recovery point.' },
-      { title: 'Prepare for real deployment and technical SEO', description: 'Release checklist and verified deployment or staging build.' },
-      { title: 'Own the site the day after', description: 'Small maintainable site or functional prototype, repo, content workflow and operations guide.' },
+      {
+        title: 'Start with the real problem and a tiny prototype',
+        description: 'Bring an idea, existing website or problem you want to solve. Define who it serves, what it should do and how to test a small version before committing to a full build.',
+        outcome: 'Project context and small prototype.',
+      },
+      {
+        title: 'Specify the site before the agent builds it',
+        description: 'Before asking AI to start building, create a clear website specification. Define pages, content, navigation, functionality and success criteria so development follows a plan rather than random prompts.',
+        outcome: 'Small-site PRD and acceptance checklist.',
+      },
+      {
+        title: 'Learn the technical map and choose tools',
+        description: 'Understand the basic parts of a website, from frontend and hosting to data and APIs. Choose an appropriate AI-assisted environment based on your project, skills and maintenance needs.',
+        outcome: 'Tool/stack decision with running project environment.',
+      },
+      {
+        title: 'Establish version control and shared agent memory',
+        description: 'Protect your work with Git and make recovery from unwanted changes possible. Establish shared project instructions so different coding agents can continue from the same decisions and context.',
+        outcome: 'Versioned project with shared instructions and recovery practice.',
+      },
+      {
+        title: 'Build by specification, critique by inspection',
+        description: 'Turn the specification and real content into working pages, then inspect what AI actually built. Review the visual result, mobile layout, Hebrew support, accessibility and changes that require correction.',
+        outcome: 'Working interface, corrected version and QA notes.',
+      },
+      {
+        title: 'Make the site editable after launch',
+        description: 'A website isn\'t finished once it looks good. Learn to separate content from code, choose a suitable CMS and structure the site so routine editing doesn\'t require an AI agent or developer every time.',
+        outcome: 'CMS decision and editable content model or basic connection.',
+      },
+      {
+        title: 'Connect exactly what the project needs',
+        description: 'Understand how a website connects to forms, databases, file storage or an external API. Select one integration the project needs and examine data flow, permissions and necessary tests.',
+        outcome: 'Controlled useful integration and data-flow documentation.',
+      },
+      {
+        title: 'Debug with evidence and choose models intelligently',
+        description: 'When an AI-built site fails, investigate before asking the agent to fix everything. Use error messages, logs and browser tools to understand the problem, review a focused change and avoid unnecessary rebuilding.',
+        outcome: 'Reproducible issue, reviewed fix and recovery point.',
+      },
+      {
+        title: 'Prepare for real deployment and technical SEO',
+        description: 'Prepare for a real release, not just a preview that works on your computer. Review hosting, domain, mobile, indexability, essential technical SEO and checks before publishing.',
+        outcome: 'Release checklist and verified deployment or staging build.',
+      },
+      {
+        title: 'Own the site the day after',
+        description: 'Make your own content or code change, inspect the result and release it safely where appropriate. Finish with a maintainable small website or prototype and a clear way to keep improving it independently. ',
+        outcome: 'Small maintainable site or functional prototype, repo, content workflow and operations guide.',
+      },
     ],
     ctaStart: 'Request a first session — ₪150',
   },
@@ -916,14 +1245,21 @@ const EN_HUBS: SubjectHub[] = [
     navLabel: 'AI for Research',
     title: 'AI Research and Knowledge Management',
     metaDescription: 'Learn to use AI for research, document analysis, source verification and reporting. Practical examples and a personal learning path.',
-    h1: 'Research with AI. Evidence you can verify.',
-    h1Accent: 'Evidence you can verify.',
+    h1: 'Research with AI: from a question to an answer you can verify.',
+    h1Accent: 'from a question to an answer you can verify.',
     hero: [
-      'Turn a real question, documents and sources into a repeatable investigation you can defend.',
+      'Whether you are exploring a market, evaluating a vendor, working through documents or making a decision from scattered information, a quick AI answer is only the beginning. Learn to build a research process you can verify, update and continue independently of any one chatbot.',
     ],
     secondaryCta: { label: 'View the learning plan', href: '#education' },
     useCasesHeading: 'What does it look like in practice?',
     useCasesIntro: 'Four familiar research situations — and what happens when AI enters the process. Each example also states what stays in your hands.',
+    why: {
+      heading: 'Why not settle for a chatbot answer?',
+      paragraphs: [
+        'It\'s easy to get a professional-sounding summary. It is harder to know where the information came from, which conclusions are supported, and what remains unknown. When you return to the research a week later, you may not even remember how you reached the result.',
+        'Our approach begins with the question and its context. We build a workspace that brings together sources, decisions and findings, select tools that fit the task and check the result. The goal isn\'t to replace your judgment; it is to strengthen it.',
+      ],
+    },
     situations: [
       {
         situation: 'A consultant evaluates vendors or options',
@@ -978,11 +1314,11 @@ const EN_HUBS: SubjectHub[] = [
       },
     ],
     proofHeading: 'Go deeper',
-    proofNote: 'AI can invent sources and err with full confidence. Good AI-assisted research requires human verification — which is exactly why it is also useful.',
+    proofNote: 'AI can invent sources and err with full confidence. This method grows out of Isaac\'s own experiments and practical work with AI tools; here is some of what he has written about it:',
     proofLinks: [
-      { label: 'How much does a token really cost', href: '/posts/how-much-does-a-token-cost' },
-      { label: 'A free model that runs locally — privacy included', href: '/posts/free-ai-model-slow-great-result' },
-      { label: 'Working with a coding agent and rotating models', href: '/posts/pi-coding-agent-ai-agent-harness-local-models' },
+      { label: 'Your thoughts are the best user interface for AI', href: '/posts/your-thoughts-are-the-best-ui' },
+      { label: 'Your context', href: '/posts/field-guide-v2' },
+      { label: 'How much does a token cost?', href: '/posts/how-much-does-a-token-cost' },
       { label: 'How to spot false AI promises', href: '/posts/how-to-spot-false-ai-promises' },
     ],
     faqHeading: 'Questions about AI-assisted research',
