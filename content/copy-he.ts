@@ -303,7 +303,7 @@ export const he = {
     },
     "accessibility": {
       "title": "הצהרת נגישות",
-      "description": "הצהרת הנגישות של isaaac/ai.",
+      "description": "הצהרת הנגישות של isaaac/ai: רמת התאימות לתקן WCAG 2.2 AA, ההתאמות שבוצעו באתר ודרכים לדווח על בעיית נגישות.",
       "ogDescription": "המחויבות של isaaac/ai לחוויית שימוש ברורה, נוחה ושוויונית ככל האפשר.",
       "imageAlt": "הצהרת הנגישות של isaaac/ai",
       "eyebrow": "נגישות",

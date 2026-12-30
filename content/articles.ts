@@ -6,6 +6,8 @@ export type ArticleMeta = {
   slug: string;
   locale: Locale;
   title: string;
+  /** Optional <title> override when the display title is too short or generic for search. */
+  seoTitle?: string;
   description: string;
   date: string;
   kind: string;
@@ -293,6 +295,7 @@ const articles: Article[] = Object.entries(files)
       slug: fileMatch[1],
       locale,
       title: data.title ?? fileMatch[1],
+      ...(data.seoTitle ? { seoTitle: data.seoTitle } : {}),
       description: data.description ?? '',
       date: data.date ?? '',
       kind: data.kind ?? '',

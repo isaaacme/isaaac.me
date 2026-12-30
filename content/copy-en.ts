@@ -303,7 +303,7 @@ export const en = {
     },
     "accessibility": {
       "title": "Accessibility statement",
-      "description": "The accessibility statement of isaaac/ai.",
+      "description": "The isaaac/ai accessibility statement: WCAG 2.2 AA conformance, the adjustments made on the site, and how to report an accessibility issue.",
       "ogDescription": "isaaac/ai's commitment to a clear, comfortable and as-equal-as-possible user experience.",
       "imageAlt": "isaaac/ai accessibility statement",
       "eyebrow": "Accessibility",

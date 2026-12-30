@@ -84,8 +84,10 @@ export function pageMetadata({
   const resolvedOgDescription = ogDescription ?? description;
   const resolvedImageAlt = imageAlt ?? resolvedOgTitle;
 
+  // Long titles drop the layout's " | isaaac/ai" suffix so search results show the meaningful part.
+  const fullTitle = `${title} | ${siteName}`;
   return {
-    title,
+    title: fullTitle.length > 60 ? { absolute: title } : title,
     description,
     alternates: { canonical: url, languages },
     openGraph: {

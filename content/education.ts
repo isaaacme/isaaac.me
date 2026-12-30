@@ -810,7 +810,7 @@ const HE_UI: HubLocaleCopy['ui'] = {
 };
 
 const HE_OVERVIEW: HubLocaleCopy['overview'] = {
-  title: 'הדרכות בינה מלאכותית לאנשי מקצוע ולעסקים | isaaac/ai Education',
+  title: 'הדרכות בינה מלאכותית לאנשי מקצוע ולעסקים',
   metaDescription: 'ארבעה מסלולי הכשרת AI מעשיים: מחקר, עסקים, שיווק ובניית אתרים. עשרה מפגשים אישיים ופרויקט מותאם, עם מפגש ראשון ב־150 ₪.',
   kicker: 'isaaac/ai Education',
   h1: 'ללמוד AI דרך העבודה שלכם.',
@@ -1537,7 +1537,7 @@ const EN_UI: HubLocaleCopy['ui'] = {
 };
 
 const EN_OVERVIEW: HubLocaleCopy['overview'] = {
-  title: 'AI Training for Professionals and Businesses | isaaac/ai Education',
+  title: 'AI Training for Professionals and Businesses',
   metaDescription: 'Four practical AI training paths: research, business, marketing and web development. Ten personal sessions and a tailored project, with a first lesson for 150 ILS.',
   kicker: 'isaaac/ai Education',
   h1: 'Learn AI through your own work.',

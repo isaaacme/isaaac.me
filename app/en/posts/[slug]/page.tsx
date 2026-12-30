@@ -25,7 +25,7 @@ export async function generateMetadata({
   return pageMetadata({
     locale,
     path: `/posts/${slug}`,
-    title: article.title,
+    title: article.seoTitle ?? article.title,
     description: article.description,
     imageAlt: `${article.title} — isaaac/ai`,
     image: postOgImage(slug, locale),
