@@ -116,3 +116,59 @@ export function pageMetadata({
     },
   };
 }
+
+type JsonLdNode = Record<string, unknown>;
+
+export function webPageJsonLd({
+  locale,
+  path,
+  type = 'WebPage',
+  name,
+  description,
+  mainEntity,
+}: {
+  locale: Locale;
+  path: string;
+  type?: string;
+  name: string;
+  description: string;
+  mainEntity?: JsonLdNode;
+}): JsonLdNode {
+  const url = absoluteUrl(locale, path);
+  return {
+    '@context': 'https://schema.org',
+    '@type': type,
+    '@id': `${url}#webpage`,
+    url,
+    name,
+    description,
+    inLanguage: locale,
+    isPartOf: { '@type': 'WebSite', name: siteName, url: siteUrl },
+    author: { '@type': 'Person', '@id': `${siteUrl}/#person` },
+    ...(mainEntity ? { mainEntity } : {}),
+  };
+}
+
+export function itemListJsonLd(items: { name: string; url: string }[]): JsonLdNode {
+  return {
+    '@type': 'ItemList',
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      url: item.url,
+    })),
+  };
+}
+
+export function webAppJsonLd(name: string, description: string): JsonLdNode {
+  return {
+    '@type': 'WebApplication',
+    name,
+    description,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Any',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: 0, priceCurrency: 'ILS' },
+  };
+}

@@ -1,6 +1,8 @@
 ---
 title: "Off-the-shelf tool or custom development? How to decide before you invest"
+seoTitle: "Off-the-shelf tool or custom development? How to decide"
 description: "A decision guide for businesses: when an off-the-shelf tool is enough, when automation between existing tools is the answer, and when custom software is worth the investment. Includes a decision table and what to count when comparing cost over three years."
+seoDescription: "When an off-the-shelf tool is enough, when automating between existing tools works, and when custom software pays off. With a decision table and 3-year costs."
 date: "2026-12-21"
 kind: "Custom development"
 ---

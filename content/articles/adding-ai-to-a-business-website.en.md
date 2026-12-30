@@ -1,6 +1,8 @@
 ---
 title: "How to add AI to a business website: what's worth it, what isn't, and what to check first"
+seoTitle: "How to add AI to a business website: what's worth it"
 description: "A practical guide to adding AI to a website: a chatbot that answers from your own content, smart search, enquiry triage and AI avatars. What fits which business, what it costs, and what to define before the bot talks to customers."
+seoDescription: "A practical guide to adding AI to a website: a chatbot that answers from your content, smart search, enquiry triage and AI avatars, and what each costs."
 date: "2026-12-21"
 kind: "AI in business"
 ---

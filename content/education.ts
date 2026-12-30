@@ -1538,7 +1538,7 @@ const EN_UI: HubLocaleCopy['ui'] = {
 
 const EN_OVERVIEW: HubLocaleCopy['overview'] = {
   title: 'AI Training for Professionals and Businesses',
-  metaDescription: 'Four practical AI training paths: research, business, marketing and web development. Ten personal sessions and a tailored project, with a first lesson for 150 ILS.',
+  metaDescription: 'Four practical AI training paths: research, business, marketing and web development. Ten one-to-one sessions, starting with a first session for ₪150.',
   kicker: 'isaaac/ai Education',
   h1: 'Learn AI through your own work.',
   h1Accent: 'through your own work.',

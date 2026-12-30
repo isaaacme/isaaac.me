@@ -1,6 +1,8 @@
 ---
 title: "I tried building a website with AI on my own computer. In the end I moved to the cloud"
+seoTitle: "Building a website with a local AI model: a real test"
 description: "I tried building a website with Pi and AI running on my own machine. In the end a free cloud model helped me finish: but the explanations, fixes and time I put in told a different story."
+seoDescription: "I tried building a website with Pi and a local AI model on my own machine. A free cloud model helped me finish, but the time and fixes told a different story."
 kind: "Building your own AI setup"
 date: "2026-08-31"
 ---

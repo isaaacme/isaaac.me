@@ -1,6 +1,8 @@
 ---
 title: "Pi Coding Agent: how to build your own AI agent without committing to one model"
+seoTitle: "Pi Coding Agent: build your own AI agent harness"
 description: "A practical guide to Pi Coding Agent: what an AI agent harness is, how it differs from ChatGPT, Claude and Codex, and how to start with a free model and progress to local models and OpenRouter."
+seoDescription: "A practical guide to Pi Coding Agent: what an AI agent harness is, how it differs from ChatGPT, Claude and Codex, and how to move from free to local models."
 kind: "Build your own AI environment"
 date: "2026-08-31"
 ---

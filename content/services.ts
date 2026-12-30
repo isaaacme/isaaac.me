@@ -467,7 +467,7 @@ export const SERVICES_EN: ServicePage[] = [
     navLabel: 'Websites',
     title: 'Website design and development for small businesses',
     metaDescription:
-      'Website design and development for small businesses with Isaac Feldman: custom design, a convenient CMS and solid technical SEO. We define the scope up front and move through to launch.',
+      'Website design and development for small businesses: custom design, an easy CMS and solid technical SEO, with the scope defined up front through to launch.',
     h1: 'A website that explains the business and makes it easy to get in touch',
     intro: [
       "I'm Isaac Feldman — a designer and developer. I build websites that help people understand what you offer, see your work, and know how to take the next step.",
@@ -550,7 +550,7 @@ export const SERVICES_EN: ServicePage[] = [
     navLabel: 'Custom development',
     title: 'Custom SaaS and software development',
     metaDescription:
-      'Custom SaaS and software development with Isaac Feldman: an MVP for your idea, an internal team tool, a client portal or a dashboard. We start with the smallest version that proves value and move in iterations.',
+      'Custom SaaS and software development: an MVP, an internal tool, a client portal or a dashboard. We start with the smallest version that proves value.',
     h1: 'When the tool you need doesn’t exist, we build it',
     intro: [
       'Sometimes the answer isn’t on the shelf: your process is unusual, the idea is new, or the existing tools simply don’t fit what you need.',
@@ -615,7 +615,7 @@ export const SERVICES_EN: ServicePage[] = [
     navLabel: 'Automation',
     title: 'Business process automation and custom tools',
     metaDescription:
-      'Business process automation and custom tools with Isaac Feldman. We map repetitive manual work, check what existing tools allow, and build a solution for a defined process.',
+      'Business process automation and custom tools. We map repetitive manual work, check what your tools allow, and build a solution for a defined process.',
     h1: 'Less manual work that repeats itself',
     intro: [
       'Copying data, scattered documents, and manually tracking every inquiry can turn simple tasks into endless work.',
@@ -718,7 +718,7 @@ export const SERVICES_EN: ServicePage[] = [
     navLabel: 'Tech help calls',
     title: 'Tech help calls: AI, vibe coding, websites and automations',
     metaDescription:
-      'Stuck with an AI tool, a vibe-coding project, a website or an automation? Book a one-hour call with Isaac Feldman, share your screen, and fix it together in real time. ₪150 per call, with 3- and 5-call bundles.',
+      'Stuck with an AI tool, a vibe-coding project, a website or an automation? Book a one-hour screen-share call and fix it together. ₪150 per call, bundles too.',
     h1: 'Stuck? Let’s fix it together, in one call',
     intro: [
       'Book an hour, share your screen, and we work on the actual problem together: an AI tool that won’t do what you need, a vibe-coding project that broke, a site that won’t deploy, or an automation that won’t run.',

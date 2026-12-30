@@ -1,6 +1,8 @@
 ---
 title: "What is a website specification, and why skipping it makes the site cost more along the way"
+seoTitle: "What is a website specification, and why it saves money"
 description: "What a website specification is, what belongs in it, and what one looks like for a small business site. Including ownership after launch, specs for building with AI, and a prep list for business owners."
+seoDescription: "What a website specification is, what belongs in it and an example for a small business site, plus ownership after launch and specs for building with AI."
 date: "2026-12-21"
 kind: "Website specification"
 ---

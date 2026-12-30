@@ -1,6 +1,7 @@
 ---
 title: "10 things every vibe coder should know"
 description: "Git, GitHub, SSH, Terminal, APIs, JSON, DevTools and more: the basic technical map that helps you understand what the AI is doing, fix problems and work with coding agents without becoming a developer."
+seoDescription: "Git, GitHub, SSH, the terminal, APIs, JSON, DevTools and more: the technical map that helps you understand what AI is doing and fix problems yourself."
 kind: "Guide"
 ---
 

@@ -9,6 +9,8 @@ export type ArticleMeta = {
   /** Optional <title> override when the display title is too short or generic for search. */
   seoTitle?: string;
   description: string;
+  /** Optional meta description override when `description` is too long for a snippet. */
+  seoDescription?: string;
   date: string;
   kind: string;
 };
@@ -296,6 +298,7 @@ const articles: Article[] = Object.entries(files)
       locale,
       title: data.title ?? fileMatch[1],
       ...(data.seoTitle ? { seoTitle: data.seoTitle } : {}),
+      ...(data.seoDescription ? { seoDescription: data.seoDescription } : {}),
       description: data.description ?? '',
       date: data.date ?? '',
       kind: data.kind ?? '',

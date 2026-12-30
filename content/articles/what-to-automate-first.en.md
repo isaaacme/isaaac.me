@@ -1,6 +1,7 @@
 ---
 title: "Business automation: what to automate first, and what to keep manual"
 description: "How to choose your first process to automate: a simple scoring table, a full example from website enquiry to follow-up, examples from HR and content, and what's not worth automating at all."
+seoDescription: "How to choose your first process to automate: a simple scoring table, a full enquiry-to-follow-up example, and what's not worth automating at all."
 date: "2026-12-21"
 kind: "Automation"
 ---

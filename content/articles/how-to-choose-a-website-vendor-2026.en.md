@@ -1,6 +1,8 @@
 ---
 title: "Website spec before choosing a vendor: how to pick a website for a business in 2026"
+seoTitle: "Website spec before choosing a vendor (2026 guide)"
 description: "Spec your website before choosing a vendor: define goals, content, SEO, measurement and cost of change before deciding on WordPress, Next.js or custom development."
+seoDescription: "Spec your website before choosing a vendor: goals, content, SEO, measurement and cost of change, before deciding on WordPress, Next.js or custom code."
 kind: "Website spec"
 ---
 

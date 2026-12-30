@@ -1,6 +1,7 @@
 ---
 title: "How much does a token cost?"
 description: "A token is not a word, not an idea, and not a universal unit of price. On Hebrew vs English, information density, semantic compression and AI workflows that aren't tied to one model."
+seoDescription: "A token isn't a word or a universal unit of price. On Hebrew vs English, information density, semantic compression and AI workflows not tied to one model."
 kind: "Post"
 ---
 

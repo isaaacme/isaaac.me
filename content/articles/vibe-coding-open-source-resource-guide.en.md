@@ -1,6 +1,7 @@
 ---
 title: "10 vibe coding questions: where do you actually start?"
 description: "A list of open-source starting points for 10 common scenarios: users and auth, payments and subscriptions, CRM, AI chat, file uploads, scheduling, marketplace, CMS, mobile and production deployment."
+seoDescription: "Open-source starting points for 10 common scenarios, from auth, payments and CRM to AI chat, file uploads, scheduling, marketplaces, CMS and deployment."
 kind: "Guide"
 ---
 

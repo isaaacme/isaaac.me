@@ -1,6 +1,7 @@
 ---
 title: "How to spot false AI promises before you pay"
 description: "Clear rules for filtering AI promises before you sign: which phrases should set off an alarm, which questions to ask the vendor, and how to test a tool on your own work before committing."
+seoDescription: "Rules for filtering AI promises before you sign: phrases that should set off alarms, questions to ask the vendor, and how to test a tool on your own work."
 date: "2026-12-21"
 kind: "AI in business"
 ---

@@ -1,6 +1,8 @@
 ---
 title: "From design to system: how I break down a reference to work with AI without starting over every time"
+seoTitle: "From design reference to system: working with AI"
 description: "I took one visual reference and broke it into a system: facts, assumptions, tokens, components and quality gates, so it could be built from again and again without losing direction."
+seoDescription: "I broke one visual reference into a system of facts, assumptions, tokens, components and quality gates, so it can be rebuilt without losing direction."
 kind: "Post"
 date: "2026-09-22"
 ---
