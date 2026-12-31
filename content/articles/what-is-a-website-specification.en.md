@@ -69,6 +69,8 @@ What happens from the moment someone arrives until they get in touch. Where they
 
 Forms, booking, payments, a customer area. And which systems need to talk to the site: CRM, email marketing, calendar, invoicing, Google Analytics.
 
+If the site needs to take payments, choose the payment provider at this stage. I covered the options for Israeli businesses in [website payments in Israel: what to know before choosing a provider](/en/posts/website-payments-israel).
+
 Every one of those connections is work. If it isn't in the spec, it isn't in the quote, and someone will find out too late.
 
 ### Languages, accessibility and privacy

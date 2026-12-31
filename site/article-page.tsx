@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { getArticle, getArticlePodcast, getArticleVideo } from '@/content/articles';
 import type { Copy } from '@/content/copy';
 import { localePath, type Locale } from '@/lib/locale';
+import { extraLanguageAlternates } from '@/lib/seo';
 import { ArticleCta } from '@/site/article-cta';
 import { ArticleFaq } from '@/site/article-faq';
 import { ArticleHtml } from '@/site/article-html';
@@ -22,6 +23,7 @@ export function ArticlePage({
   if (!article) return null;
   const episode = locale === 'he' ? getArticlePodcast(slug) : undefined;
   const video = locale === 'he' ? getArticleVideo(slug) : undefined;
+  const spanishUrl = extraLanguageAlternates(`/posts/${slug}`).es;
 
   return (
     <>
@@ -35,6 +37,11 @@ export function ArticlePage({
         </p>
         <h1 className="page-hero__title page-hero__title--article">{article.title}</h1>
         {article.description && <p className="page-hero__lead">{article.description}</p>}
+        {spanishUrl && (
+          <p className="page-hero__alt-lang">
+            <a href={spanishUrl} hrefLang="es" lang="es">Leer en español</a>
+          </p>
+        )}
       </section>
 
       <section className="site-screen site-screen--white prose-section">

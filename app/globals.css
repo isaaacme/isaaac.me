@@ -1967,6 +1967,9 @@ a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
   font-weight: 400;
   letter-spacing: -0.02em;
 }
+.page-hero__alt-lang { margin: 18px 0 0; font-size: 0.95rem; }
+.page-hero__alt-lang a { color: var(--accent-bright); text-decoration: underline; text-underline-offset: 3px; }
+
 .page-hero__lead {
   max-width: 56ch;
   margin: 28px 0 0;

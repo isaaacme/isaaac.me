@@ -457,6 +457,26 @@ const PAGE_CARDS = {
     he: { eyebrow: 'isaaac/ai Education', lines: [['ללמוד AI', 0], ['דרך העבודה שלך.', 1]] },
     en: { eyebrow: 'isaaac/ai Education', lines: [['LEARN AI', 0], ['THROUGH YOUR OWN WORK.', 1]] },
   },
+  'locations-netanya': {
+    spot: 'signpost',
+    he: { eyebrow: 'נתניה · השרון', lines: [['בניית אתרים בנתניה,', 0], ['עם בסיס SEO שעובד.', 1]] },
+    en: { eyebrow: 'NETANYA · HASHARON', lines: [['WEBSITE DESIGN IN NETANYA,', 0], ['BUILT TO BE FOUND.', 1]] },
+  },
+  'services-websites': {
+    spot: 'launch',
+    he: { eyebrow: 'בניית אתרים', lines: [['אתר שמסביר את העסק', 0], ['ומקל לפנות אליכם.', 1]] },
+    en: { eyebrow: 'WEBSITES', lines: [['A WEBSITE THAT EXPLAINS', 0], ['YOUR BUSINESS.', 1]] },
+  },
+  'services-automation': {
+    spot: 'calendar',
+    he: { eyebrow: 'אוטומציה לעסקים', lines: [['פחות עבודה ידנית', 0], ['שחוזרת על עצמה.', 1]] },
+    en: { eyebrow: 'AUTOMATION', lines: [['LESS MANUAL WORK', 0], ['THAT REPEATS ITSELF.', 1]] },
+  },
+  'services-custom-development': {
+    spot: 'results',
+    he: { eyebrow: 'פיתוח SaaS ותוכנה', lines: [['כשהכלי שצריך לא קיים,', 0], ['בונים אותו.', 1]] },
+    en: { eyebrow: 'CUSTOM SOFTWARE', lines: [["WHEN THE TOOL YOU NEED DOESN'T EXIST,", 0], ['WE BUILD IT.', 1]] },
+  },
   accessibility: {
     spot: 'elevator',
     he: { eyebrow: 'נגישות', lines: [['הצהרת נגישות.', 1]] },

@@ -1,5 +1,6 @@
 ---
 title: "Vibe coding para diseñadores: 5 herramientas que recuperan el editor visual"
+seoTitle: "Vibe coding para diseñadores: 5 editores visuales"
 description: "Cinco herramientas que conectan vibe coding, agentes de código, código real y edición visual: Stacki, Instatic, TeleportHQ, Webstudio y Nordcraft."
 kind: "Guía a fondo"
 date: "2026-12-10"

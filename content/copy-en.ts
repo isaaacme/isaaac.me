@@ -61,7 +61,7 @@ export const en = {
   },
   "home": {
     "meta": {
-      "title": "Isaac Feldman | Designer, developer & AI implementer",
+      "title": "Websites & AI implementation for businesses | Isaac Feldman",
       "description": "AI implementation for businesses and teams, plus website and product design and development: digital systems and tools people actually understand and use.",
       "ogDescription": "Building digital systems and work tools people actually understand and use.",
       "imageAlt": "Illustration of an envelope-shaped hot-air balloon beside the text: Less manual work. More work that moves forward.",

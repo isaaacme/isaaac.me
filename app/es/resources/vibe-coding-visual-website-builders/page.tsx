@@ -32,7 +32,7 @@ const articleJsonLd = {
 };
 
 export const metadata: Metadata = {
-  title: data.title,
+  title: data.seoTitle || data.title,
   description: data.description,
   openGraph: {
     title: data.title,

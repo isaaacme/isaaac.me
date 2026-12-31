@@ -6,8 +6,9 @@ import { NetanyaPageView } from '@/site/netanya-page';
 export const metadata: Metadata = pageMetadata({
   locale: 'he',
   path: '/locations/netanya',
-  title: 'בניית אתרים בנתניה וקידום טכני | יצחק פלדמן',
-  description: 'אתרים לעסקים בנתניה עם מבנה ברור, בסיס טכני לחיפוש ומדידה. אני יצחק פלדמן, מעצב ומפתח בנתניה. בואו נבדוק מה האתר שלכם צריך.',
+  title: 'בניית אתרים בנתניה לעסקים | עיצוב ו-SEO טכני | יצחק פלדמן',
+  description: 'בניית אתרים לעסקים בנתניה והשרון: אפיון, עיצוב מותאם, מובייל ו-SEO טכני. בדיקה ראשונית והמלצה על הצעד הנכון לאתר שלכם.',
+  image: '/og/locations-netanya-he.png',
   ogTitle: 'אתרים שנמצאים בגוגל. בנויים בנתניה, מול הים.',
 });
 

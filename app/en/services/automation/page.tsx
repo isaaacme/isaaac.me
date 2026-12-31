@@ -13,6 +13,7 @@ export const metadata: Metadata = pageMetadata({
   path: `/services/automation`,
   title: service?.title ?? '',
   description: service?.metaDescription ?? '',
+  image: '/og/services-automation-en.png',
 });
 
 export default function Page() {
