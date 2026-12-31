@@ -625,3 +625,34 @@
 @media (max-width: 560px) {
   .ai-starter__prompt-head { flex-direction: column; align-items: flex-start; }
 }
+
+/* Static server-rendered intro content below the wizard */
+.ai-starter-static {
+  background: var(--paper, #faf7f2);
+  padding: 48px 20px 64px;
+}
+.ai-starter-static__inner {
+  max-width: 640px;
+  margin: 0 auto;
+}
+.ai-starter-static h2 {
+  font-size: 1.25rem;
+  margin: 28px 0 8px;
+}
+.ai-starter-static h2:first-child {
+  margin-top: 0;
+}
+.ai-starter-static p,
+.ai-starter-static li {
+  font-size: 1rem;
+  line-height: 1.7;
+}
+.ai-starter-static ul {
+  padding-inline-start: 22px;
+  margin: 8px 0;
+}
+.ai-starter-static__link {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

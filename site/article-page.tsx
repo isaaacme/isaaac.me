@@ -1,7 +1,6 @@
-import Link from 'next/link';
 import { getArticle, getArticlePodcast, getArticleVideo } from '@/content/articles';
 import type { Copy } from '@/content/copy';
-import { localePath, type Locale } from '@/lib/locale';
+import type { Locale } from '@/lib/locale';
 import { extraLanguageAlternates } from '@/lib/seo';
 import { ArticleCta } from '@/site/article-cta';
 import { ArticleFaq } from '@/site/article-faq';
@@ -9,6 +8,7 @@ import { ArticleHtml } from '@/site/article-html';
 import { ArticlePodcast } from '@/site/article-podcast';
 import { ArticleSubscribe } from '@/site/article-subscribe';
 import { ArticleVideo } from '@/site/article-video';
+import { Breadcrumbs } from '@/site/breadcrumbs';
 
 export function ArticlePage({
   locale,
@@ -28,9 +28,14 @@ export function ArticlePage({
   return (
     <>
       <section className="site-screen site-screen--dark page-hero page-hero--short page-hero--article">
-        <Link className="project-hero__back" href={localePath(locale, '/posts')}>
-          <span aria-hidden="true">{locale === 'he' ? '→' : '←'}</span> {copy.extra.articlesPage.back}
-        </Link>
+        <Breadcrumbs
+          locale={locale}
+          currentPath={`/posts/${slug}`}
+          items={[
+            { label: copy.chrome.nav.resources, path: '/posts' },
+            { label: article.title },
+          ]}
+        />
         <p className="page-hero__eyebrow">
           {article.kind}
           {article.date ? ` · ${article.date}` : ''}

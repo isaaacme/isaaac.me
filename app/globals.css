@@ -1967,6 +1967,15 @@ a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
   font-weight: 400;
   letter-spacing: -0.02em;
 }
+
+.breadcrumbs { font-size: 0.82rem; margin-bottom: 14px; }
+.breadcrumbs ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding: 0; }
+.breadcrumbs li { display: flex; align-items: center; gap: 6px; opacity: 0.85; min-width: 0; }
+.breadcrumbs li + li::before { content: '/'; opacity: 0.45; }
+.breadcrumbs a { color: inherit; text-decoration: none; opacity: 0.75; }
+.breadcrumbs a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
+.breadcrumbs span[aria-current] { opacity: 0.55; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 46vw; }
+
 .page-hero__alt-lang { margin: 18px 0 0; font-size: 0.95rem; }
 .page-hero__alt-lang a { color: var(--accent-bright); text-decoration: underline; text-underline-offset: 3px; }
 

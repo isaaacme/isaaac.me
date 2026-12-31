@@ -202,6 +202,8 @@ The price of the work also includes time, attention and frustration, not just mo
 
 That is also why I ask not only how many tokens were spent, but [how much it costs to get the work done right](/en/posts/how-much-does-a-token-cost).
 
+**Want to run a local model on your machine and not sure how?** You can [book a short technical help call](/en/services/help-calls) and we'll check the hardware and setup together.
+
 ## Links and resources
 
 - [Published version of the demo page](https://isaaacme.github.io/pi-komoreli-demo/)

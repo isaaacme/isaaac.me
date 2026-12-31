@@ -41,6 +41,35 @@ function latestDate(dates: (Date | undefined)[]): Date | undefined {
   return timestamps.length ? new Date(Math.max(...timestamps)) : undefined;
 }
 
+// Dates of the last material content change per route, in UTC.
+// Update a date when you edit that page's content; never bump a date without a real edit,
+// since Google ignores lastmod values that don't reflect actual changes.
+const STATIC_LASTMOD: Record<string, string> = {
+  '/': '2026-12-31',
+  '/posts': '2026-12-30',
+  '/projects': '2026-12-30',
+  '/contact': '2026-12-30',
+  '/privacy': '2026-12-26',
+  '/accessibility': '2026-12-26',
+  '/tools/site-move': '2026-12-26',
+  '/tools/ai-starter': '2026-12-31',
+  '/locations/netanya': '2026-12-31',
+};
+
+const SERVICE_LASTMOD: Record<string, string> = {
+  websites: '2026-12-31',
+  automation: '2026-12-31',
+  'custom-development': '2026-12-31',
+  'ai-training': '2026-12-29',
+  'help-calls': '2026-12-26',
+};
+
+const EDUCATION_LASTMOD = '2026-12-31';
+
+function staticDate(value: string | undefined): Date | undefined {
+  return value ? contentDate(value) : undefined;
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const spanishLastModified = contentDate(parseFrontmatter(spanishVisualArticleRaw).data.date);
   const spanishArticle: MetadataRoute.Sitemap = [
@@ -79,13 +108,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...spanishArticle,
-    ...staticPaths.flatMap(([path, priority]) => entries(path, priority)),
-    ...entries('/tools/site-move', 0.6),
-    ...entries('/tools/ai-starter', 0.6),
-    ...SERVICES_HE.flatMap((service) => entries(`/services/${service.slug}`, 0.8)),
-    ...EDUCATION_SUBJECT_SLUGS.flatMap((slug) => entries(`/services/${slug}`, 0.8)),
-    ...entries('/locations/netanya', 0.8),
-    ...projects.flatMap((p) => entries(`/projects/${p.slug}`, 0.7)),
+    ...staticPaths.flatMap(([path, priority]) => entries(path, priority, { lastModified: staticDate(STATIC_LASTMOD[path]) })),
+    ...entries('/tools/site-move', 0.6, { lastModified: staticDate(STATIC_LASTMOD['/tools/site-move']) }),
+    ...entries('/tools/ai-starter', 0.6, { lastModified: staticDate(STATIC_LASTMOD['/tools/ai-starter']) }),
+    ...SERVICES_HE.flatMap((service) => entries(`/services/${service.slug}`, 0.8, { lastModified: staticDate(SERVICE_LASTMOD[service.slug]) })),
+    ...EDUCATION_SUBJECT_SLUGS.flatMap((slug) => entries(`/services/${slug}`, 0.8, { lastModified: contentDate(EDUCATION_LASTMOD) })),
+    ...entries('/locations/netanya', 0.8, { lastModified: staticDate(STATIC_LASTMOD['/locations/netanya']) }),
+    ...projects.flatMap((p) => entries(`/projects/${p.slug}`, 0.7, { lastModified: contentDate('2026-12-30') })),
     ...postSlugs.flatMap((slug) => {
       const path = `/posts/${slug}`;
       const active: Locale[] = [

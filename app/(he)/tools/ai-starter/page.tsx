@@ -3,6 +3,7 @@ import { getAiStarterResources } from '@/lib/ai-starter-content';
 import { pageMetadata, webAppJsonLd, webPageJsonLd } from '@/lib/seo';
 import { JsonLd } from '@/site/json-ld';
 import { AiStarter } from '@/site/ai-starter';
+import { AiStarterStatic } from '@/site/ai-starter-static';
 import '@/app/en/tools/ai-starter/ai-starter.css';
 
 const description =
@@ -30,6 +31,7 @@ export default function Page() {
         })}
       />
       <AiStarter locale="he" resources={getAiStarterResources('he')} />
+      <AiStarterStatic locale="he" />
     </>
   );
 }

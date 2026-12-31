@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { Copy } from '@/content/copy';
 import { getProject, projects } from '@/content/projects';
 import { localePath, type Locale } from '@/lib/locale';
+import { Breadcrumbs } from '@/site/breadcrumbs';
 
 export function ProjectPage({
   locale,
@@ -28,13 +29,14 @@ export function ProjectPage({
     <>
       <section className="site-screen site-screen--dark project-hero">
         <div className="project-hero__rail">
-          <Link
-            className="project-hero__back"
-            href={localePath(locale, '/projects')}
-          >
-            <span aria-hidden="true">{locale === 'he' ? '→' : '←'}</span>{' '}
-            {p.back}
-          </Link>
+          <Breadcrumbs
+            locale={locale}
+            currentPath={`/projects/${slug}`}
+            items={[
+              { label: copy.chrome.nav.work, path: '/projects' },
+              { label: localized.title },
+            ]}
+          />
           <span>
             {copy.project.index.replace(
               '{number}',

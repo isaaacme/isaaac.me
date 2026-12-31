@@ -10,6 +10,7 @@ import { TOOL_LOGOS } from '@/content/tool-logos';
 import type { Copy } from '@/content/copy';
 import type { Locale } from '@/lib/locale';
 import { absoluteUrl, siteUrl } from '@/lib/seo';
+import { Breadcrumbs } from '@/site/breadcrumbs';
 
 export function ServicePageView({
   service,
@@ -62,6 +63,11 @@ export function ServicePageView({
       />
       <header className="page-hero page-hero--short service-hero">
         <div className="service-hero__text">
+          <Breadcrumbs
+            locale={locale}
+            currentPath={servicePath(service.slug)}
+            items={[{ label: service.navLabel }]}
+          />
           <h1 className="page-hero__title">{service.h1}</h1>
           {service.intro.map((paragraph) => (
             <p key={paragraph.slice(0, 24)} className="page-hero__lead">

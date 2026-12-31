@@ -238,6 +238,8 @@ we'll check the hardware, find the strongest local model that runs usefully, and
 
 - Later we'll add cloud models, OpenRouter and automatic model routing.
 
+**Stuck on the install or the agent setup?** You can [book a short technical help call](/en/services/help-calls) and we'll sort the environment out together.
+
 ## Links and resources
 
 - [Pi: official site](https://pi.dev/)

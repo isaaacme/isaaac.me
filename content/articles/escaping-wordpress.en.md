@@ -228,4 +228,4 @@ The real success of the AI revolution in the website world will not be measured 
 
 **Build with AI. Manage without depending on it.**
 
-**If you are considering moving to a modern site** — I built a [free tool that estimates your site move](/en/tools/site-move), it is also worth reading the [technical SEO checklist](/en/posts/technical-seo-checklist), and you can always [talk to me about building a new site](/en/services/websites).
+**If you are considering moving to a modern site** — I built a [free tool that estimates your site move](/en/tools/site-move), it is also worth reading the [technical SEO checklist](/en/posts/technical-seo-checklist), and you can always [talk to me about building a new site](/en/services/websites). And if you'd rather build and run it yourself — the [website building with AI path](/en/services/ai-web-development) teaches exactly that in ten personal lessons.

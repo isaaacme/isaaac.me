@@ -31,6 +31,9 @@ export default function HeLayout({
   return (
     <html lang="he" dir="rtl" data-scroll-behavior="smooth">
       <body>
+        <link rel="preload" href="/fonts/Heblock-Black-v2.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/Heebo-hebrew.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/Heebo-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <StyleModeProvider>
         <a className="skip-link" href="#main">{copy.chrome.skipLink}</a>
         <SiteHeader locale="he" copy={copy} />
