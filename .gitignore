@@ -41,3 +41,5 @@ isaaacme-*.json
 
 # Local booking store (production lives on the Dokploy volume)
 .data/
+
+youtube/
