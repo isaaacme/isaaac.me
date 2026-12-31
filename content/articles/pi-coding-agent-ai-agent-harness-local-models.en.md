@@ -1,6 +1,8 @@
 ---
 title: "Pi Coding Agent: how to build your own AI agent without committing to one model"
+seoTitle: "Pi Coding Agent: build your own AI agent harness"
 description: "A practical guide to Pi Coding Agent: what an AI agent harness is, how it differs from ChatGPT, Claude and Codex, and how to start with a free model and progress to local models and OpenRouter."
+seoDescription: "A practical guide to Pi Coding Agent: what an AI agent harness is, how it differs from ChatGPT, Claude and Codex, and how to move from free to local models."
 kind: "Build your own AI environment"
 date: "2026-08-31"
 ---
@@ -235,6 +237,8 @@ we'll check the hardware, find the strongest local model that runs usefully, and
 - **Next chapter moves to local LLM.** [Compare a local model on the same task](/en/posts/pi-ollama-local-llm-m1-pro-real-test).
 
 - Later we'll add cloud models, OpenRouter and automatic model routing.
+
+**Stuck on the install or the agent setup?** You can [book a short technical help call](/en/services/help-calls) and we'll sort the environment out together.
 
 ## Links and resources
 

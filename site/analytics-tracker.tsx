@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import {
   ANALYTICS_CONSENT_EVENT,
+  flushPendingEvents,
   GA_MEASUREMENT_ID,
   getAnalyticsConsent,
   trackEvent,
@@ -104,6 +105,7 @@ function loadGoogleAnalytics() {
     allow_ad_personalization_signals: false,
     allow_google_signals: false,
   });
+  flushPendingEvents();
 
   // Defer the 160KB gtag.js payload until after load + idle; the dataLayer
   // stub above queues any events pushed in the meantime.

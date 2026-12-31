@@ -1,6 +1,8 @@
 ---
 title: "Accepting payments on an Israeli business website: what to know before choosing a provider"
+seoTitle: "Accepting payments on an Israeli business website"
 description: "Website payments for an Israeli business in 2026: why Stripe still isn't available to Israeli businesses, how to choose a local payment provider, what a secure payment page is, and what Israel's invoice model and allocation numbers mean for your site."
+seoDescription: "Website payments for Israeli businesses in 2026: why Stripe isn't available yet, how to choose a local provider, and what allocation numbers mean for your site."
 date: "2026-12-21"
 kind: "Websites"
 ---

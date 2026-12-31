@@ -31,6 +31,8 @@ export default function EnLayout({
   return (
     <html lang="en" dir="ltr" data-scroll-behavior="smooth">
       <body>
+        <link rel="preload" href="/fonts/Heblock-Black-v2.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/Heebo-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <StyleModeProvider>
         <a className="skip-link" href="#main">{copy.chrome.skipLink}</a>
         <SiteHeader locale="en" copy={copy} />

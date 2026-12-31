@@ -107,8 +107,10 @@ export function pageMetadata({
   const resolvedOgDescription = ogDescription ?? description;
   const resolvedImageAlt = imageAlt ?? resolvedOgTitle;
 
+  // Long titles drop the layout's " | isaaac/ai" suffix so search results show the meaningful part.
+  const fullTitle = `${title} | ${siteName}`;
   return {
-    title,
+    title: fullTitle.length > 60 ? { absolute: title } : title,
     description,
     alternates: { canonical: url, languages },
     openGraph: {
@@ -135,5 +137,61 @@ export function pageMetadata({
       description: resolvedOgDescription,
       images: [{ url: ogImage, alt: resolvedImageAlt }],
     },
+  };
+}
+
+type JsonLdNode = Record<string, unknown>;
+
+export function webPageJsonLd({
+  locale,
+  path,
+  type = 'WebPage',
+  name,
+  description,
+  mainEntity,
+}: {
+  locale: Locale;
+  path: string;
+  type?: string;
+  name: string;
+  description: string;
+  mainEntity?: JsonLdNode;
+}): JsonLdNode {
+  const url = absoluteUrl(locale, path);
+  return {
+    '@context': 'https://schema.org',
+    '@type': type,
+    '@id': `${url}#webpage`,
+    url,
+    name,
+    description,
+    inLanguage: locale,
+    isPartOf: { '@type': 'WebSite', name: siteName, url: siteUrl },
+    author: { '@type': 'Person', '@id': `${siteUrl}/#person` },
+    ...(mainEntity ? { mainEntity } : {}),
+  };
+}
+
+export function itemListJsonLd(items: { name: string; url: string }[]): JsonLdNode {
+  return {
+    '@type': 'ItemList',
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      url: item.url,
+    })),
+  };
+}
+
+export function webAppJsonLd(name: string, description: string): JsonLdNode {
+  return {
+    '@type': 'WebApplication',
+    name,
+    description,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Any',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: 0, priceCurrency: 'ILS' },
   };
 }

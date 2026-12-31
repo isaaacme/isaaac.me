@@ -1,6 +1,8 @@
 ---
 title: "What is a website specification, and why skipping it makes the site cost more along the way"
+seoTitle: "What is a website specification, and why it saves money"
 description: "What a website specification is, what belongs in it, and what one looks like for a small business site. Including ownership after launch, specs for building with AI, and a prep list for business owners."
+seoDescription: "What a website specification is, what belongs in it and an example for a small business site, plus ownership after launch and specs for building with AI."
 date: "2026-12-21"
 kind: "Website specification"
 ---
@@ -66,6 +68,8 @@ What happens from the moment someone arrives until they get in touch. Where they
 ### Functional requirements and integrations
 
 Forms, booking, payments, a customer area. And which systems need to talk to the site: CRM, email marketing, calendar, invoicing, Google Analytics.
+
+If the site needs to take payments, choose the payment provider at this stage. I covered the options for Israeli businesses in [website payments in Israel: what to know before choosing a provider](/en/posts/website-payments-israel).
 
 Every one of those connections is work. If it isn't in the spec, it isn't in the quote, and someone will find out too late.
 

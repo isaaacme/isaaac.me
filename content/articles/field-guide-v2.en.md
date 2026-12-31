@@ -1,5 +1,6 @@
 ---
 title: "Your context"
+seoTitle: "Field Guide: a tool that builds an AI context document"
 description: "A short tool that generates a Markdown document with context and a working order for your next AI conversation."
 ---
 

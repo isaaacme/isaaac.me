@@ -1,5 +1,6 @@
 ---
 title: "Design MD"
+seoTitle: "Design MD: a working framework for designing with AI tools"
 description: "A practical working framework for thinking, executing and implementing designs with AI tools. Design MD, forbidden defaults, and an iteration process."
 ---
 

@@ -1,6 +1,8 @@
 ---
 title: "One AGENTS.md that turns a repo into a shared workroom for coding agents"
+seoTitle: "One AGENTS.md: a shared workroom for coding agents"
 description: "A single AGENTS.md file that turns a regular repo into a shared workroom for coding agents: with setup, decision logs and commit habits that stay with the project."
+seoDescription: "One AGENTS.md file that turns a regular repo into a shared workroom for coding agents, with setup, decision logs and commit habits that stay with it."
 ---
 
 A single AGENTS.md file that turns a regular repo into a shared workroom for coding agents.

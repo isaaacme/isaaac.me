@@ -1,6 +1,8 @@
 ---
 title: "Escaping WordPress: building a website is no longer the problem. Managing one still is."
+seoTitle: "Escaping WordPress: managing a website is the real problem"
 description: "AI made building a website easy. Managing it the day after is still the real problem. What WordPress actually gave us, what a modern site is made of, and how to choose a headless CMS, a database and infrastructure without giving up independent management."
+seoDescription: "AI made building a website easy; managing it after launch is the real problem. What WordPress gave us, and how to pick a headless CMS, database and hosting."
 date: "2026-12-24"
 kind: "Websites"
 ---
@@ -226,4 +228,4 @@ The real success of the AI revolution in the website world will not be measured 
 
 **Build with AI. Manage without depending on it.**
 
-**If you are considering moving to a modern site** — I built a [free tool that estimates your site move](/en/tools/site-move), it is also worth reading the [technical SEO checklist](/en/posts/technical-seo-checklist), and you can always [talk to me about building a new site](/en/services/websites).
+**If you are considering moving to a modern site** — I built a [free tool that estimates your site move](/en/tools/site-move), it is also worth reading the [technical SEO checklist](/en/posts/technical-seo-checklist), and you can always [talk to me about building a new site](/en/services/websites). And if you'd rather build and run it yourself — the [website building with AI path](/en/services/ai-web-development) teaches exactly that in ten personal lessons.

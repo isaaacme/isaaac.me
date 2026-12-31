@@ -6,7 +6,11 @@ export type ArticleMeta = {
   slug: string;
   locale: Locale;
   title: string;
+  /** Optional <title> override when the display title is too short or generic for search. */
+  seoTitle?: string;
   description: string;
+  /** Optional meta description override when `description` is too long for a snippet. */
+  seoDescription?: string;
   date: string;
   kind: string;
 };
@@ -147,8 +151,35 @@ export function parseFrontmatter(raw: string): { data: Record<string, string>; b
   return { data, body: match[2] };
 }
 
+function slugifyHeading(text: string): string {
+  return text
+    .replace(/<[^>]+>/g, '')
+    .trim()
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 60);
+}
+
+/** Adds stable anchor ids to article headings so sections can be linked and cited directly. */
+function addHeadingIds(html: string): string {
+  const used = new Set<string>();
+  return html.replace(/<(h[23])>([^\n]+?)<\/\1>/g, (match, tag: string, inner: string) => {
+    const base = slugifyHeading(inner);
+    if (!base) return match;
+    let slug = base;
+    let suffix = 2;
+    while (used.has(slug)) {
+      slug = `${base}-${suffix}`;
+      suffix += 1;
+    }
+    used.add(slug);
+    return `<${tag} id="${slug}">${inner}</${tag}>`;
+  });
+}
+
 function postProcessArticleHtml(html: string): string {
-  return html
+  return addHeadingIds(html)
     .replace(/<pre(?=[\s>])/g, '<pre tabindex="0"')
     .replace(/<table(?=[\s>])/g, '<table tabindex="0"');
 }
@@ -293,6 +324,8 @@ const articles: Article[] = Object.entries(files)
       slug: fileMatch[1],
       locale,
       title: data.title ?? fileMatch[1],
+      ...(data.seoTitle ? { seoTitle: data.seoTitle } : {}),
+      ...(data.seoDescription ? { seoDescription: data.seoDescription } : {}),
       description: data.description ?? '',
       date: data.date ?? '',
       kind: data.kind ?? '',

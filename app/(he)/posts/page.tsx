@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
+import { getArticles } from '@/content/articles';
 import { getCopy } from '@/content/copy';
-import { pageMetadata } from '@/lib/seo';
+import { absoluteUrl, itemListJsonLd, pageMetadata, webPageJsonLd } from '@/lib/seo';
+import { JsonLd } from '@/site/json-ld';
 import { ArticlesIndex } from '@/site/articles-index';
 
 const copy = getCopy('he');
@@ -17,5 +19,21 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function Page() {
-  return <ArticlesIndex locale="he" copy={copy} />;
+  return (
+    <>
+      <JsonLd
+        data={webPageJsonLd({
+          locale: 'he',
+          path: '/posts',
+          type: 'CollectionPage',
+          name: copy.articles.meta.title,
+          description: copy.articles.meta.description,
+          mainEntity: itemListJsonLd(
+            getArticles('he').map((a) => ({ name: a.title, url: absoluteUrl('he', `/posts/${a.slug}`) })),
+          ),
+        })}
+      />
+      <ArticlesIndex locale="he" copy={copy} />
+    </>
+  );
 }

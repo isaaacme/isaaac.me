@@ -6,8 +6,9 @@ import { NetanyaPageView } from '@/site/netanya-page';
 export const metadata: Metadata = pageMetadata({
   locale: 'en',
   path: '/locations/netanya',
-  title: 'Web design & SEO in Netanya | Isaac Feldman',
-  description: 'Websites for businesses in Netanya and HaSharon with technical SEO and measurement from day one. Meet locally, get a clear proposal, and skip the monthly retainer. Projects from ₪3,000.',
+  title: 'Website design in Netanya for businesses | Design & technical SEO',
+  description: 'Websites for businesses in Netanya and HaSharon, with technical SEO and measurement from day one. Meet locally, no monthly retainer. Projects from ₪3,000.',
+  image: '/og/locations-netanya-en.png',
   ogTitle: 'Websites that get found on Google. Built in Netanya, by the sea.',
 });
 

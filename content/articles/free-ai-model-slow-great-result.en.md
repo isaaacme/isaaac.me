@@ -1,6 +1,7 @@
 ---
 title: "I gave GLM 5.2 one good prompt. This is what it built."
 description: "I found a detailed website-building prompt online, gave it to free GLM 5.2 as a one-shot experiment, and let it work for as long as it needed. This is what I got and what I learned along the way."
+seoDescription: "I gave a detailed website-building prompt to the free GLM 5.2 model as a one-shot experiment and let it run as long as it needed. Here's what I got."
 kind: "AI & Design"
 ---
 

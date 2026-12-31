@@ -1,6 +1,7 @@
 ---
 title: "Your thoughts are the best user interface for AI"
 description: "Why voice made working with AI more effective, how text becomes an edited version of thought, and why the best interface isn't a prompt box or voice alone: it's the thought itself, given shape."
+seoDescription: "Why voice made working with AI more effective, how text becomes edited thought, and why the best interface is neither a prompt box nor voice but shaped thought."
 kind: "Post"
 ---
 

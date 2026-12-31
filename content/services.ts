@@ -243,6 +243,37 @@ export const SERVICES_HE: ServicePage[] = [
         ],
         link: { label: 'כלי קצר להפוך בעיה למסמך הקשר', href: '/posts/field-guide-v2' },
       },
+      {
+        heading: 'איך נראה תהליך לפני ואחרי?',
+        paragraphs: [
+          'דוגמה לתהליך שמופיע אצל הרבה עסקים: פנייה נכנסת בטופס, מעתיקים אותה ידנית לגיליון, כותבים הצעת מחיר במסמך נפרד, שולחים במייל — ואז מנסים לזכור למי לחזור. אחרי סידור התהליך: הפרטים נאספים אוטומטית במקום אחד, מסמך ההצעה נפתח חצי־מוכן, ומי שלא קיבל מענה מופיע ברשימת מעקב.',
+          'האוטומציה לא מחליפה שיקול דעת: כשצריך החלטה אנושית — אישור הצעה, תשובה ללקוח חריג, בדיקת תוכן רגיש — התהליך עוצר ומחכה לכם. ההיגיון פשוט: מכונה לחלקים שחוזרים, אדם להחלטות.',
+        ],
+        link: { label: 'איזו משימה כדאי לאטמט קודם?', href: '/posts/what-to-automate-first' },
+      },
+      {
+        heading: 'לא חייבים להחליף את הכלים',
+        bulletIcons: ['transfer', 'documents', 'tracking', 'reminder', 'form-collect'],
+        bullets: [
+          'דוא״ל ויומן שכבר בשימוש',
+          'גיליונות וטבלאות קיימות',
+          'טפסים ואיסוף פניות',
+          'חשבוניות ומסמכים ללקוחות',
+          'חיבור בין מערכות עם פלטפורמות אוטומציה כשמתאים',
+        ],
+        paragraphs: [
+          'ברוב המקרים לא צריכים מערכת חדשה בכלל: מחברים את מה שכבר קיים — דואר, גיליונות, CRM או טפסים — ומוסיפים שכבה קטנה שמעבירה מידע ומזכירה במועד. כשהכלים הקיימים לא מספיקים, בונים כלי קטן וממוקד במקום לרכוש מערכת גדולה.',
+        ],
+      },
+      {
+        heading: 'שאלות נפוצות',
+        faqs: [
+          ['איך יודעים אם בכלל שווה לאטמט?', 'בודקים כמה זמן המשימה לוקחת וכמה פעמים היא חוזרת. משימה של עשר דקות פעם בחודש לא מצדיקה פיתוח; משימה שחוזרת כל יום אצל כמה אנשים — כן. השיחה הראשונה נועדה בדיוק לבדוק את זה, ואם אוטומציה לא משתלמת — אגיד את זה.'],
+          ['כמה זה עולה?', 'אין מחירון קבוע, כי ההיקף משתנה: חיבור בין שני כלים קיימים שונה מכלי מותאם עם לוגיקה משלו. לכן מתחילים בהגדרת התהליך ובהצעה שקובעת היקף ומחיר מראש, בלי הפתעות באמצע.'],
+          ['מה קורה כשאחד הכלים משתנה או מתקלקל?', 'כמו כל מערכת, אוטומציה דורשת תחזוקה קלה. התהליך נבנה כך שקל להבין ולתקן אותו, עם תיעוד קצר — ואפשר גם לתאם בדיקה תקופתית או ליווי שוטף אם צריך.'],
+          ['האם AI חלק מהאוטומציה?', 'לא בהכרח. חלק מהתהליכים הם העברת מידע ותזכורות בלבד. כשיש טקסט לסכם, מסמכים לזהות או החלטות מורכבות — שם AI יכול לעזור, תוך שמירה על בדיקה אנושית של התוצרים.'],
+        ],
+      },
     ],
     finalHeading: 'איזו משימה אתם עושים שוב ושוב?',
     finalParagraph: 'ספרו מה אתם עושים ידנית, באילו כלים אתם משתמשים ואיפה התהליך מסתבך.',
@@ -467,7 +498,7 @@ export const SERVICES_EN: ServicePage[] = [
     navLabel: 'Websites',
     title: 'Website design and development for small businesses',
     metaDescription:
-      'Website design and development for small businesses with Isaac Feldman: custom design, a convenient CMS and solid technical SEO. We define the scope up front and move through to launch.',
+      'Website design and development for small businesses: custom design, an easy CMS and solid technical SEO, with the scope defined up front through to launch.',
     h1: 'A website that explains the business and makes it easy to get in touch',
     intro: [
       "I'm Isaac Feldman — a designer and developer. I build websites that help people understand what you offer, see your work, and know how to take the next step.",
@@ -550,7 +581,7 @@ export const SERVICES_EN: ServicePage[] = [
     navLabel: 'Custom development',
     title: 'Custom SaaS and software development',
     metaDescription:
-      'Custom SaaS and software development with Isaac Feldman: an MVP for your idea, an internal team tool, a client portal or a dashboard. We start with the smallest version that proves value and move in iterations.',
+      'Custom SaaS and software development: an MVP, an internal tool, a client portal or a dashboard. We start with the smallest version that proves value.',
     h1: 'When the tool you need doesn’t exist, we build it',
     intro: [
       'Sometimes the answer isn’t on the shelf: your process is unusual, the idea is new, or the existing tools simply don’t fit what you need.',
@@ -615,7 +646,7 @@ export const SERVICES_EN: ServicePage[] = [
     navLabel: 'Automation',
     title: 'Business process automation and custom tools',
     metaDescription:
-      'Business process automation and custom tools with Isaac Feldman. We map repetitive manual work, check what existing tools allow, and build a solution for a defined process.',
+      'Business process automation and custom tools. We map repetitive manual work, check what your tools allow, and build a solution for a defined process.',
     h1: 'Less manual work that repeats itself',
     intro: [
       'Copying data, scattered documents, and manually tracking every inquiry can turn simple tasks into endless work.',
@@ -645,6 +676,37 @@ export const SERVICES_EN: ServicePage[] = [
           "We map the current steps, choose a starting point, and define how we'll know the solution helps. Sometimes that takes automation, sometimes a small tool, and sometimes a simple change in how work is done.",
         ],
         link: { label: 'A short tool for turning a problem into a context document', href: '/posts/field-guide-v2' },
+      },
+      {
+        heading: 'What does a process look like before and after?',
+        paragraphs: [
+          'A process many businesses share: an enquiry arrives through a form, gets copied manually into a spreadsheet, a quote is written in a separate document, sent by email — and then someone tries to remember who needs a follow-up. Once the process is organized: the details are collected automatically in one place, the quote document opens half-ready, and anyone who has not received an answer appears on a follow-up list.',
+          'Automation does not replace judgment: when a human decision is needed — approving a quote, answering an unusual customer, checking sensitive content — the process stops and waits for you. The logic is simple: machines for the parts that repeat, people for the decisions.',
+        ],
+        link: { label: 'Which task is worth automating first?', href: '/posts/what-to-automate-first' },
+      },
+      {
+        heading: 'No need to replace your tools',
+        bulletIcons: ['transfer', 'documents', 'tracking', 'reminder', 'form-collect'],
+        bullets: [
+          'Email and calendar already in use',
+          'Existing spreadsheets and tables',
+          'Forms and enquiry collection',
+          'Invoices and client documents',
+          'Connecting systems with automation platforms where suitable',
+        ],
+        paragraphs: [
+          'In most cases no new system is needed at all: we connect what already exists — email, spreadsheets, a CRM or forms — and add a small layer that moves information and reminds on time. When the existing tools are not enough, we build a small focused tool instead of buying a large system.',
+        ],
+      },
+      {
+        heading: 'Common questions',
+        faqs: [
+          ['How do we know if automation is even worth it?', 'We check how long the task takes and how often it repeats. A ten-minute task once a month does not justify development; a task that repeats daily across several people does. The first conversation exists exactly to check this — and if automation is not worthwhile, I will say so.'],
+          ['How much does it cost?', 'There is no fixed price list, because the scope varies: connecting two existing tools is different from a custom tool with its own logic. That is why we start by defining the process and a proposal that fixes scope and price up front — no surprises halfway through.'],
+          ['What happens when one of the tools changes or breaks?', 'Like any system, automation needs light maintenance. The process is built so it is easy to understand and fix, with short documentation — and we can also arrange a periodic check or ongoing support if needed.'],
+          ['Is AI part of the automation?', 'Not necessarily. Some processes are only moving information and reminders. When there is text to summarize, documents to identify or complex decisions — that is where AI can help, while keeping human review of the outputs.'],
+        ],
       },
     ],
     finalHeading: 'Which task do you do again and again?',
@@ -718,7 +780,7 @@ export const SERVICES_EN: ServicePage[] = [
     navLabel: 'Tech help calls',
     title: 'Tech help calls: AI, vibe coding, websites and automations',
     metaDescription:
-      'Stuck with an AI tool, a vibe-coding project, a website or an automation? Book a one-hour call with Isaac Feldman, share your screen, and fix it together in real time. ₪150 per call, with 3- and 5-call bundles.',
+      'Stuck with an AI tool, a vibe-coding project, a website or an automation? Book a one-hour screen-share call and fix it together. ₪150 per call, bundles too.',
     h1: 'Stuck? Let’s fix it together, in one call',
     intro: [
       'Book an hour, share your screen, and we work on the actual problem together: an AI tool that won’t do what you need, a vibe-coding project that broke, a site that won’t deploy, or an automation that won’t run.',

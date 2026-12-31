@@ -1,6 +1,8 @@
 ---
 title: "Technical SEO: a checklist for site owners before chasing more content"
+seoTitle: "Technical SEO checklist for site owners"
 description: "A practical technical SEO checklist: indexing, sitemap, robots, canonical, redirects, 404 pages, mobile and what to check in Search Console before adding more content."
+seoDescription: "A practical technical SEO checklist: indexing, sitemap, robots, canonical, redirects, 404 pages, mobile, and what to check in Search Console first."
 kind: "Technical SEO"
 ---
 

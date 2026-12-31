@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getCopy } from '@/content/copy';
 import { getProject, projects } from '@/content/projects';
-import { pageMetadata } from '@/lib/seo';
+import { pageMetadata, siteUrl, webPageJsonLd } from '@/lib/seo';
+import { JsonLd } from '@/site/json-ld';
 import { ProjectPage } from '@/site/project-page';
 
 const copy = getCopy('he');
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     path: `/projects/${slug}`,
     title: localized.seoTitle ?? localized.title,
     ogTitle: localized.title,
-    description: localized.description,
+    description: localized.seoDescription ?? localized.description,
     imageAlt: copy.project.imageAlt.replace('{title}', localized.title),
     image: `/og/projects-${slug}.png`,
   });
@@ -29,6 +30,29 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  if (!getProject(slug)) notFound();
-  return <ProjectPage locale="he" copy={copy} slug={slug} />;
+  const project = getProject(slug);
+  if (!project) notFound();
+  const localized = project['he'];
+  const image = project.images.find((im) => im.role === 'featured') ?? project.images[0];
+  const description = localized.seoDescription ?? localized.description;
+  return (
+    <>
+      <JsonLd
+        data={webPageJsonLd({
+          locale: 'he',
+          path: `/projects/${slug}`,
+          name: localized.seoTitle ?? localized.title,
+          description,
+          mainEntity: {
+            '@type': 'CreativeWork',
+            name: localized.title,
+            description,
+            ...(image ? { image: `${siteUrl}${image.src}` } : {}),
+            creator: { '@type': 'Person', '@id': `${siteUrl}/#person` },
+          },
+        })}
+      />
+      <ProjectPage locale="he" copy={copy} slug={slug} />
+    </>
+  );
 }

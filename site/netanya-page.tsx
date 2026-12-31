@@ -44,8 +44,8 @@ type NetanyaPageCopy = {
 const netanyaCopy: Record<Locale, NetanyaPageCopy> = {
   he: {
     eyebrow: 'נתניה · השרון · ישראל',
-    title: 'אתרים שנמצאים בגוגל.',
-    titleAccent: 'בנויים בנתניה, מול הים.',
+    title: 'בניית אתרים בנתניה,',
+    titleAccent: 'עם בסיס SEO שעובד.',
     lead: 'אני יצחק פלדמן, מעצב ומפתח שגר ועובד בנתניה. אני בונה אתרים, מערכות דיגיטליות ותהליכי AI לעסקים שרוצים שהאתר שלהם יעשה עבודה אמיתית: יימצא בחיפוש, יסביר, ימכור ויקדם את הצעד הבא. נמצאים בעיר או בסביבה? אפשר גם להיפגש לקפה.',
     secondaryCta: 'מה אפשר לעשות יחד',
     servicesHeading: 'מה אפשר לעשות יחד',
@@ -105,8 +105,8 @@ const netanyaCopy: Record<Locale, NetanyaPageCopy> = {
   },
   en: {
     eyebrow: 'Netanya · HaSharon · Israel',
-    title: 'Websites that get found on Google.',
-    titleAccent: 'Built in Netanya, by the sea.',
+    title: 'Website design in Netanya,',
+    titleAccent: 'on an SEO foundation that works.',
     lead: 'I’m Isaac Feldman, a designer and developer living and working in Netanya. I build websites, digital systems and AI workflows for businesses that want their site to do real work: get found in search, explain, sell, and move people to the next step. In the city or nearby? We can meet for coffee.',
     secondaryCta: 'What we can do together',
     servicesHeading: 'What we can do together',

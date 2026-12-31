@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { rect, line } from './sketch';
@@ -13,7 +14,9 @@ export function EduHero({
   notes,
   portraitAlt,
   primaryCta,
+  primaryAction,
   secondaryCta,
+  offer,
   locale,
 }: {
   h1: string;
@@ -22,8 +25,12 @@ export function EduHero({
   facts: string[];
   notes: [string, string, string];
   portraitAlt: string;
-  primaryCta: EduHeroCta;
+  primaryCta?: EduHeroCta;
+  /** Rendered instead of `primaryCta`, e.g. a dialog trigger. */
+  primaryAction?: ReactNode;
   secondaryCta: EduHeroCta;
+  /** Price and terms shown right under the buttons. */
+  offer?: string[];
   locale: Locale;
 }) {
   const accentIndex = h1.indexOf(h1Accent);
@@ -53,9 +60,16 @@ export function EduHero({
           <p key={paragraph.slice(0, 24)} className="edu-hero__lead">{paragraph}</p>
         ))}
         <p className="edu-hero__ctas">
-          {renderCta(primaryCta, 'btn btn--accent')}
+          {primaryAction ?? (primaryCta ? renderCta(primaryCta, 'btn btn--accent') : null)}
           {renderCta(secondaryCta, 'btn btn--ghost')}
         </p>
+        {offer?.length ? (
+          <div className="edu-hero__offer">
+            {offer.map((line, index) => (
+              <p key={line} className={index === 0 ? 'edu-hero__offer-price' : 'edu-hero__offer-note'}>{line}</p>
+            ))}
+          </div>
+        ) : null}
         <ul className="edu-hero__facts">
           {facts.map((fact) => <li key={fact}>{fact}</li>)}
         </ul>

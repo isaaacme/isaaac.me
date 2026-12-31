@@ -1,6 +1,7 @@
 ---
 title: "Technical SEO: the complete guide for site owners"
 description: "A comprehensive technical SEO guide: crawling and indexing, canonical, redirects and migrations, Core Web Vitals, structured data and multilingual sites, with real examples from a site migration I ran myself."
+seoDescription: "A comprehensive technical SEO guide: crawling, indexing, canonicals, redirects and migrations, Core Web Vitals, structured data and multilingual sites."
 kind: "Technical SEO"
 ---
 
