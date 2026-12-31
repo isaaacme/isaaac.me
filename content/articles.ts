@@ -151,8 +151,35 @@ export function parseFrontmatter(raw: string): { data: Record<string, string>; b
   return { data, body: match[2] };
 }
 
+function slugifyHeading(text: string): string {
+  return text
+    .replace(/<[^>]+>/g, '')
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9\u0590-\u05ff]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 60);
+}
+
+/** Adds stable anchor ids to article headings so sections can be linked and cited directly. */
+function addHeadingIds(html: string): string {
+  const used = new Set<string>();
+  return html.replace(/<(h[23])>([^\n]+?)<\/\1>/g, (match, tag: string, inner: string) => {
+    const base = slugifyHeading(inner);
+    if (!base) return match;
+    let slug = base;
+    let suffix = 2;
+    while (used.has(slug)) {
+      slug = `${base}-${suffix}`;
+      suffix += 1;
+    }
+    used.add(slug);
+    return `<${tag} id="${slug}">${inner}</${tag}>`;
+  });
+}
+
 function postProcessArticleHtml(html: string): string {
-  return html
+  return addHeadingIds(html)
     .replace(/<pre(?=[\s>])/g, '<pre tabindex="0"')
     .replace(/<table(?=[\s>])/g, '<table tabindex="0"');
 }
