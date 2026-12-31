@@ -1,4 +1,11 @@
 import type { MetadataRoute } from 'next';
+import {
+  archiveArticleLanguages,
+  archiveArticleUrl,
+  archiveArticles,
+  archivePages,
+} from '@/content/archive';
+import { ARCHIVE_RESTORED_DATE } from '@/lib/archive-seo';
 import { getArticles, getArticleSlugs, parseFrontmatter } from '@/content/articles';
 import spanishVisualArticleRaw from '@/content/articles/vibe-coding-visual-website-builders.es.md?raw';
 import { projects } from '@/content/projects';
@@ -51,8 +58,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: {
         languages: {
           es: 'https://isaaac.me/es/resources/vibe-coding-visual-website-builders',
+          ru: 'https://isaaac.me/ru/resources/vibe-coding-visual-website-builders',
           en: 'https://isaaac.me/en/posts/vibe-coding-visual-website-builders',
           he: 'https://isaaac.me/posts/vibe-coding-visual-website-builders',
+          'x-default': 'https://isaaac.me/posts/vibe-coding-visual-website-builders',
         },
       },
     },
@@ -67,6 +76,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ['/accessibility', 0.2],
   ];
 
+  const archiveLastModified = new Date(ARCHIVE_RESTORED_DATE);
+  const archiveHubEntries: MetadataRoute.Sitemap = archivePages.map((page) => {
+    const url = `https://isaaac.me${page.path}`;
+    return {
+      url,
+      lastModified: archiveLastModified,
+      priority: page.type === 'home' ? 0.8 : 0.75,
+      alternates: {
+        languages: {
+          [page.locale]: url,
+          'x-default': url,
+        },
+      },
+    };
+  });
+  const archiveArticleEntries: MetadataRoute.Sitemap = archiveArticles.map((article) => ({
+    url: archiveArticleUrl(article),
+    lastModified: archiveLastModified,
+    priority: 0.7,
+    alternates: {
+      languages: archiveArticleLanguages(article),
+    },
+  }));
+
   const postSlugs = getArticleSlugs();
   const heArticles = getArticles('he');
   const enArticles = getArticles('en');
@@ -79,6 +112,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...spanishArticle,
+    ...archiveHubEntries,
+    ...archiveArticleEntries,
     ...staticPaths.flatMap(([path, priority]) => entries(path, priority)),
     ...entries('/tools/site-move', 0.6),
     ...entries('/tools/ai-starter', 0.6),

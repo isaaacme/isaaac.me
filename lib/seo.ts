@@ -10,8 +10,31 @@ export function absoluteUrl(locale: Locale, path: string): string {
 }
 
 const EXTRA_LANGUAGE_ALTERNATES: Record<string, Record<string, string>> = {
+  '/posts/pi-coding-agent-ai-agent-harness-local-models': {
+    ru: `${siteUrl}/ru/resources/pi-coding-agent-ai-agent-harness-local-models`,
+    es: `${siteUrl}/es/resources/pi-coding-agent-ai-agent-harness-local-models`,
+  },
+  '/posts/your-thoughts-are-the-best-ui': {
+    ru: `${siteUrl}/ru/resources/your-thoughts-are-the-best-ui-he`,
+  },
   '/posts/vibe-coding-visual-website-builders': {
+    ru: `${siteUrl}/ru/resources/vibe-coding-visual-website-builders`,
     es: `${siteUrl}/es/resources/vibe-coding-visual-website-builders`,
+  },
+  '/posts/technical-seo-checklist': {
+    ru: `${siteUrl}/ru/resources/technical-seo-checklist`,
+  },
+  '/posts/pi-ollama-local-llm-m1-pro-real-test': {
+    ru: `${siteUrl}/ru/resources/pi-ollama-local-llm-m1-pro-real-test`,
+  },
+  '/posts/technical-seo-guide': {
+    ru: `${siteUrl}/ru/resources/technical-seo-guide-he`,
+  },
+  '/posts/how-to-choose-a-website-vendor-2026': {
+    ru: `${siteUrl}/ru/resources/how-to-choose-a-website-vendor-2026`,
+  },
+  '/posts/ai-design-field-guide': {
+    es: `${siteUrl}/es/resources/ai-design-field-guide`,
   },
 };
 

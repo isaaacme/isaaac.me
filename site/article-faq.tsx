@@ -4,12 +4,16 @@ import { useRef, useState } from 'react';
 import type { ArticleFaq } from '@/content/articles';
 import type { Locale } from '@/lib/locale';
 
-const DEFAULT_TITLE: Record<Locale, string> = {
+type ArticleFaqLocale = Locale | 'ru' | 'es';
+
+const DEFAULT_TITLE: Record<ArticleFaqLocale, string> = {
   he: 'שאלות ותשובות',
   en: 'Frequently asked questions',
+  ru: 'Частые вопросы',
+  es: 'Preguntas frecuentes',
 };
 
-export function ArticleFaq({ locale, slug, faq }: { locale: Locale; slug: string; faq?: ArticleFaq }) {
+export function ArticleFaq({ locale, slug, faq }: { locale: ArticleFaqLocale; slug: string; faq?: ArticleFaq }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
 

@@ -301,6 +301,7 @@ const POST_CARDS = {
     spot: 'proposal',
     he: ['Design MD', 'מסגרת עבודה', 'לעיצוב עם AI.'],
     en: ['DESIGN MD', 'A WORKING FRAMEWORK', 'FOR DESIGNING WITH AI.'],
+    es: ['DESIGN MD:', 'GUÍA PRÁCTICA', 'DE DISEÑO CON IA.'],
   },
   'claude-code-multiplier': {
     spot: 'talk',
@@ -330,26 +331,32 @@ const POST_CARDS = {
     spot: 'signpost',
     he: ['אפיון אתר', 'לפני בחירת ספק.'],
     en: ['SPEC YOUR SITE BEFORE', 'CHOOSING A VENDOR.'],
+    ru: ['КАК ВЫБРАТЬ', 'РАЗРАБОТЧИКА', 'САЙТА В 2026.'],
   },
   'pi-coding-agent-ai-agent-harness-local-models': {
     spot: 'paraglider',
     he: ['AI Agent משלך,', 'בלי להתחייב', 'למודל אחד.'],
     en: ['YOUR OWN AI AGENT,', 'WITHOUT COMMITTING', 'TO ONE MODEL.'],
+    ru: ['PI CODING AGENT:', 'СВОЙ АГЕНТ ИИ', 'БЕЗ ОДНОЙ МОДЕЛИ.'],
+    es: ['PI CODING AGENT:', 'TU AGENTE DE IA', 'CON VARIOS MODELOS.'],
   },
   'pi-ollama-local-llm-m1-pro-real-test': {
     spot: 'balloon',
     he: ['ניסיתי לבנות אתר עם AI', 'על המחשב שלי.', 'בסוף עברתי לענן.'],
     en: ['I TRIED LOCAL AI', 'ON MY OWN MACHINE.', 'ENDED UP IN THE CLOUD.'],
+    ru: ['ЛОКАЛЬНЫЙ ИИ', 'НА MAC:', 'РЕАЛЬНЫЙ ТЕСТ.'],
   },
   'technical-seo-checklist': {
     spot: 'proposal',
     he: ['SEO טכני:', 'הצ׳קליסט', 'לבעלי אתרים.'],
     en: ['TECHNICAL SEO:', 'THE CHECKLIST', 'FOR SITE OWNERS.'],
+    ru: ['ТЕХНИЧЕСКОЕ SEO:', 'ЧЕК-ЛИСТ', 'ВЛАДЕЛЬЦА САЙТА.'],
   },
   'technical-seo-guide': {
     spot: 'notebook',
     he: ['SEO טכני:', 'המדריך המלא', 'לבעלי אתרים.'],
     en: ['TECHNICAL SEO:', 'THE COMPLETE GUIDE', 'FOR SITE OWNERS.'],
+    ru: ['ТЕХНИЧЕСКОЕ SEO:', 'ПОЛНОЕ', 'РУКОВОДСТВО.'],
   },
   'vibe-coding-open-source-resource-guide': {
     spot: 'signpost',
@@ -361,6 +368,7 @@ const POST_CARDS = {
     he: ['5 כלים שמחזירים', 'את העורך החזותי', 'למעצבים.'],
     en: ['VIBE CODING FOR DESIGNERS:', '5 TOOLS THAT BRING BACK', 'THE VISUAL EDITOR.'],
     es: ['VIBE CODING PARA DISEÑADORES:', '5 HERRAMIENTAS QUE RECUPERAN', 'EL EDITOR VISUAL.'],
+    ru: ['VIBE CODING:', '5 ВИЗУАЛЬНЫХ', 'РЕДАКТОРОВ.'],
   },
   'what-is-a-website-specification': {
     spot: 'proposal',
@@ -401,10 +409,11 @@ const POST_CARDS = {
     spot: 'talk',
     he: ['המחשבות שלכם הן', 'הממשק הטוב ביותר', 'ל־AI.'],
     en: ['YOUR THOUGHTS ARE', 'THE BEST INTERFACE', 'FOR AI.'],
+    ru: ['ВАШИ МЫСЛИ —', 'ЛУЧШИЙ ИНТЕРФЕЙС', 'ДЛЯ ИИ.'],
   },
 };
 
-const POST_EYEBROW = { he: 'כתיבה מעשית', en: 'PRACTICAL WRITING', es: 'ESCRITURA PRÁCTICA' };
+const POST_EYEBROW = { he: 'כתיבה מעשית', en: 'PRACTICAL WRITING', es: 'ESCRITURA PRÁCTICA', ru: 'ПРАКТИЧЕСКИЕ МАТЕРИАЛЫ' };
 
 const PAGE_CARDS = {
   home: {
@@ -462,6 +471,16 @@ const PAGE_CARDS = {
     he: { eyebrow: 'נגישות', lines: [['הצהרת נגישות.', 1]] },
     en: { eyebrow: 'ACCESSIBILITY', lines: [['ACCESSIBILITY', 0], ['STATEMENT.', 1]] },
   },
+  'archive-home': {
+    spot: 'balloon',
+    ru: { eyebrow: 'СТАТЬИ НА РУССКОМ', lines: [['ИИ, ДИЗАЙН', 0], ['И ВЕБ-РАЗРАБОТКА', 0], ['НА РУССКОМ.', 1]] },
+    es: { eyebrow: 'ARTÍCULOS EN ESPAÑOL', lines: [['IA, DISEÑO', 0], ['Y DESARROLLO WEB', 0], ['EN ESPAÑOL.', 1]] },
+  },
+  'archive-resources': {
+    spot: 'notebook',
+    ru: { eyebrow: 'АРХИВ СТАТЕЙ', lines: [['СТАТЬИ ОБ ИИ,', 0], ['САЙТАХ И SEO', 0], ['НА РУССКОМ.', 1]] },
+    es: { eyebrow: 'ARCHIVO DE ARTÍCULOS', lines: [['ARTÍCULOS SOBRE IA,', 0], ['DISEÑO Y VIBE CODING', 0], ['EN ESPAÑOL.', 1]] },
+  },
 };
 
 const PROJECT_CARDS = {
@@ -484,7 +503,7 @@ function emit(name, cfg) {
 
 // posts — one card per slug per locale that exists in content
 for (const [slug, card] of Object.entries(POST_CARDS)) {
-  for (const locale of ['he', 'en', 'es']) {
+  for (const locale of ['he', 'en', 'es', 'ru']) {
     const raw = card[locale];
     if (!raw) continue;
     const dir = locale === 'he' ? 'rtl' : 'ltr';
@@ -496,8 +515,9 @@ for (const [slug, card] of Object.entries(POST_CARDS)) {
 }
 // pages — he + en each
 for (const [page, card] of Object.entries(PAGE_CARDS)) {
-  for (const locale of ['he', 'en']) {
+  for (const locale of ['he', 'en', 'es', 'ru']) {
     const c = card[locale];
+    if (!c) continue;
     emit(`${page}-${locale}`, {
       dir: locale === 'he' ? 'rtl' : 'ltr', lang: locale,
       eyebrow: c.eyebrow, spot: card.spot, lines: c.lines,
@@ -518,7 +538,7 @@ console.log('wrote', manifest.length, 'cards');
 /* ---------- generated manifest for lib/seo.ts fallback logic ---------- */
 const keys = [];
 for (const [slug, card] of Object.entries(POST_CARDS)) {
-  for (const locale of ['he', 'en', 'es']) {
+  for (const locale of ['he', 'en', 'es', 'ru']) {
     if (card[locale]) keys.push(`${slug}:${locale}`);
   }
 }

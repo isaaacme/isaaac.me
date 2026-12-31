@@ -2,9 +2,45 @@ import type { NextConfig } from 'next';
 import { EN_ONLY_POSTS } from './lib/locale';
 
 // Legacy URL map for the isaaac-ai → rebuild migration.
-// Old locales: he (root), en (/en), ru, fr, es. The rebuild keeps he + en;
-// ru/fr/es/he_il land on the Hebrew (x-default) equivalents.
+// Old locales: he (root), en (/en), ru, fr, es. The rebuild keeps he + en as
+// the main locales, plus a selective ru/es article archive. Legacy ru/fr/es/he_il
+// URLs still land on the Hebrew (x-default) equivalents unless they are live archive routes.
 const SOURCE_LOCALES = ['', '/en', '/ru', '/fr', '/es', '/he_il'] as const;
+
+// Live restored archive articles. Exact matches must be excluded from legacy
+// redirects; every other legacy localized URL keeps the old migration behavior.
+const LIVE_ARCHIVE_RESOURCES: Partial<Record<(typeof SOURCE_LOCALES)[number], string[]>> = {
+  '/ru': [
+    'pi-coding-agent-ai-agent-harness-local-models',
+    'your-thoughts-are-the-best-ui-he',
+    'vibe-coding-visual-website-builders',
+    'technical-seo-checklist',
+    'pi-ollama-local-llm-m1-pro-real-test',
+    'technical-seo-guide-he',
+    'how-to-choose-a-website-vendor-2026',
+  ],
+  '/es': [
+    'pi-coding-agent-ai-agent-harness-local-models',
+    'ai-design-field-guide',
+    'vibe-coding-visual-website-builders',
+  ],
+};
+
+function archiveResourceCatchallSource(loc: string): string {
+  const exclusions = (LIVE_ARCHIVE_RESOURCES[loc as keyof typeof LIVE_ARCHIVE_RESOURCES] ?? [])
+    .map((slug) => `(?!${slug}$)`)
+    .join('');
+  return `${loc}/resources/:path(${exclusions}(?!.*\\.).+)`;
+}
+
+function archiveLocaleCatchallSource(loc: string): string {
+  const livePaths = [
+    'resources',
+    ...(LIVE_ARCHIVE_RESOURCES[loc as keyof typeof LIVE_ARCHIVE_RESOURCES] ?? []).map((slug) => `resources/${slug}`),
+  ];
+  const exclusions = livePaths.map((path) => `(?!${path}/?$)`).join('');
+  return `${loc}/:path(${exclusions}.+)`;
+}
 
 const targetPrefix = (source: string) => (source === '/en' ? '/en' : '');
 
@@ -26,11 +62,13 @@ const postRedirects = SOURCE_LOCALES.flatMap((loc) => {
   const t = targetPrefix(loc);
   return [
     // Renamed slugs must precede the extensionless /resources article catch-all.
-    ...Object.entries(RENAMED_POSTS).map(([oldSlug, newSlug]) => ({
-      source: `${loc}/resources/${oldSlug}`,
-      destination: `${t}/posts/${newSlug}`,
-      permanent: true,
-    })),
+    ...Object.entries(RENAMED_POSTS)
+      .filter(([oldSlug]) => !(LIVE_ARCHIVE_RESOURCES[loc] ?? []).includes(oldSlug))
+      .map(([oldSlug, newSlug]) => ({
+        source: `${loc}/resources/${oldSlug}`,
+        destination: `${t}/posts/${newSlug}`,
+        permanent: true,
+      })),
     ...EN_ONLY_POSTS.filter(() => loc !== '/en').flatMap((slug) => [
       { source: `${loc}/resources/${slug}`, destination: `/en/posts/${slug}`, permanent: true },
       { source: `${loc}/posts/${slug}`, destination: `/en/posts/${slug}`, permanent: true },
@@ -42,15 +80,16 @@ const postRedirects = SOURCE_LOCALES.flatMap((loc) => {
       destination: `${t}/posts/${newSlug}`,
       permanent: true,
     })),
-    { source: `${loc}/resources`, destination: `${t}/posts`, permanent: true },
-    // /es keeps one real Spanish article at its legacy URL; the rest redirects.
-    ...(loc === '/es'
-      ? [{
-          source: `${loc}/resources/:path((?!vibe-coding-visual-website-builders$)(?!.*\\.).+)`,
-          destination: `${t}/posts/:path*`,
-          permanent: true,
-        }]
-      : [{ source: `${loc}/resources/:path((?!.*\\.).+)`, destination: `${t}/posts/:path*`, permanent: true }]),
+    // /ru/resources and /es/resources are live archive indexes; their restored
+    // article URLs are excluded from the legacy resource catch-all below.
+    ...((loc === '/ru' || loc === '/es')
+      ? []
+      : [{ source: `${loc}/resources`, destination: `${t}/posts`, permanent: true }]),
+    {
+      source: archiveResourceCatchallSource(loc),
+      destination: `${t}/posts/:path*`,
+      permanent: true,
+    },
     { source: `${loc}/ai/resources`, destination: `${t}/posts`, permanent: true },
   ];
 });
@@ -159,12 +198,13 @@ const miscRedirects = SOURCE_LOCALES.flatMap((loc) => {
 // specific legacy rules above win first.
 const DEAD_LOCALES = ['/he', '/ru', '/fr', '/es', '/he_il'];
 const localeStripRedirects = DEAD_LOCALES.flatMap((loc) => [
-  { source: loc, destination: '/', permanent: true },
-  // /es/resources/vibe-coding-visual-website-builders is a real Spanish
-  // article — everything else under dead prefixes still strips.
-  ...(loc === '/es'
+  // /ru and /es are live archive homes; other old locale homes still strip to /.
+  ...((loc === '/ru' || loc === '/es') ? [] : [{ source: loc, destination: '/', permanent: true }]),
+  // Live archive indexes/articles under /ru and /es are excluded; everything
+  // else under dead prefixes still strips to the canonical Hebrew path.
+  ...((loc === '/ru' || loc === '/es')
     ? [{
-        source: `${loc}/:path((?!resources/vibe-coding-visual-website-builders$).+)`,
+        source: archiveLocaleCatchallSource(loc),
         destination: '/:path*',
         permanent: true,
       }]

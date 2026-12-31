@@ -181,7 +181,7 @@ Por eso el futuro no es elegir entre código y editor visual. Es un equipo peque
 
 - **Verifica y publica.** Comprueba móvil, teclado, datos reales y despliegue. Un agente puede ayudar con pruebas, pero el resultado se mide en el sitio, no en la promesa de la herramienta.
 
-Si esta distinción suena básica, es buena señal. También es la diferencia entre usar AI para producir más pantallas y construir un flujo de trabajo que puedas repetir. Para una mirada más amplia al papel del diseño cuando AI entra en el proceso, continúa con la [guía de campo para diseñar con AI](/en/posts/ai-design-field-guide). Para quienes construyen agentes como parte del proceso, la [guía del agent harness](/en/posts/pi-coding-agent-ai-agent-harness-local-models) explica cómo conectar un modelo a herramientas y archivos cambia el trabajo en la práctica.
+Si esta distinción suena básica, es buena señal. También es la diferencia entre usar AI para producir más pantallas y construir un flujo de trabajo que puedas repetir. Para una mirada más amplia al papel del diseño cuando AI entra en el proceso, continúa con la [guía de campo para diseñar con AI](/es/resources/ai-design-field-guide). Para quienes construyen agentes como parte del proceso, la [guía del agent harness](/es/resources/pi-coding-agent-ai-agent-harness-local-models) explica cómo conectar un modelo a herramientas y archivos cambia el trabajo en la práctica.
 
 ## Cómo crear un sitio web con vibe coding, paso a paso
 
